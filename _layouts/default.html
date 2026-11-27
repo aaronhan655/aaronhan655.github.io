@@ -9,14 +9,14 @@
 <meta property="og:title" content="{{ ptitle }}">
 <meta property="og:description" content="{{ page.summary | default: site.description | escape }}">
 <meta property="og:image" content="{{ page.cover | default: '/assets/img/unmeasured/puzzle-00.jpg' | absolute_url }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2348D1CC'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/ah.svg' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
 <header class="top"><nav>
-<a class="brand" href="{{ '/' | relative_url }}"><i></i>{{ site.name }} <span class="mute zh" style="font-weight:400">{{ site.name_zh }}</span></a>
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/ah.svg' | relative_url }}" alt="AH logo">{{ site.name }} <span class="mute zh" style="font-weight:400">{{ site.name_zh }}</span></a>
 <div class="links">
 <a href="{{ '/#work' | relative_url }}">Work</a>
 <a href="{{ '/#about' | relative_url }}">About</a>
