@@ -1,0 +1,11 @@
+# Each award: name + a short label shown on the right. Add a new "- name:" block to add one.
+- name: "National Second Prize, Milan Design Week competition (Interaction Design track)"
+  label: "National"
+- name: "Outstanding Student Paper Award, AHFE International Conference"
+  label: "2025"
+- name: "First Prize, China Good Idea Competition (Hubei)"
+  label: "Regional"
+- name: "Third Prize, Chinese Collegiate Computing Competition (Computer Design)"
+  label: "Provincial"
+- name: "National Innovation & Entrepreneurship Training Programme, funded and completed"
+  label: "2024–25"

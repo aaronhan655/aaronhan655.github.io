@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% assign items = site.projects | sort: "order" %}
+{% assign n = 0 %}{% assign nxt_i = 0 %}
+{% for p in items %}{% if p.url == page.url %}{% assign n = forloop.index %}{% assign nxt_i = forloop.index %}{% endif %}{% endfor %}
+{% if nxt_i >= items.size %}{% assign nxt_i = 0 %}{% endif %}
+{% assign nxt = items[nxt_i] %}
+<main class="wrap">
+<section class="cs-hero" style="padding-top:40px">
+<a class="back" href="{{ '/#work' | relative_url }}">← All work</a>
+<div class="mute" style="margin-top:40px;font-size:13px">{% if n < 10 %}0{% endif %}{{ n }} — {{ page.category }}</div>
+<h1 class="display">{{ page.title }}</h1>
+{% if page.title_zh %}<div class="zh mute" style="margin-top:12px;font-size:18px">{{ page.title_zh }}</div>{% endif %}
+{% if page.tagline %}<p class="sub">{{ page.tagline }}</p>{% endif %}
+<div class="cs-cover"><img src="{{ page.hero | default: page.cover | relative_url }}" alt="{{ page.title }} key visual"></div>
+<div class="cs-facts">
+{% if page.timeline %}<div><span>Timeline</span>{{ page.timeline }}</div>{% endif %}
+{% if page.role %}<div><span>Role</span>{{ page.role }}</div>{% endif %}
+{% if page.tools %}<div><span>Tools</span>{{ page.tools }}</div>{% endif %}
+{% if page.deliverables %}<div><span>Deliverables</span>{{ page.deliverables }}</div>{% endif %}
+</div>
+</section>
+
+{% if page.video and page.video != "" %}
+<section class="cs-sec"><h2 class="display"><small>Watch</small>Video</h2><div>
+{% if page.video contains "youtu" %}
+{% if page.video contains "v=" %}{% assign vid = page.video | split: "v=" | last | split: "&" | first %}{% else %}{% assign vid = page.video | split: "/" | last | split: "?" | first %}{% endif %}
+<iframe class="media" src="https://www.youtube.com/embed/{{ vid }}" title="{{ page.title }} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+{% elsif page.video contains "vimeo.com" %}
+{% assign vid = page.video | split: "/" | last %}
+<iframe class="media" src="https://player.vimeo.com/video/{{ vid }}" title="{{ page.title }} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+{% else %}
+<p><a href="{{ page.video }}" target="_blank" rel="noopener" style="text-decoration:underline">Watch the video ↗</a></p>
+{% endif %}
+</div></section>
+{% endif %}
+
+{% if page.play and page.play != "" %}
+<section class="cs-sec"><h2 class="display"><small>Play</small>Try it</h2><div>
+<p>Play it directly below, or <a href="{{ page.play }}" target="_blank" rel="noopener" style="text-decoration:underline">open it in a new tab ↗</a>.</p>
+<iframe class="media" src="{{ page.play }}" title="{{ page.title }}, playable" loading="lazy"></iframe>
+</div></section>
+{% endif %}
+
+<div class="cs-body">
+{{ content }}
+</div>
+
+{% if page.gallery and page.gallery.size > 0 %}
+<section class="gallery{% if page.gallery_columns == 2 %} cols{% endif %}">
+{% for g in page.gallery %}
+<figure><a href="{{ g.image | relative_url }}" target="_blank" rel="noopener"><img src="{{ g.image | relative_url }}" alt="{{ g.caption | default: page.title }}" loading="lazy"></a>{% if g.caption and g.caption != "" %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+{% endfor %}
+</section>
+{% endif %}
+
+<div class="next"><a class="back" href="{{ '/#work' | relative_url }}" style="font-size:15px">← All work</a><a class="display" href="{{ nxt.url | relative_url }}">Next: {{ nxt.title }} →</a></div>
+</main>

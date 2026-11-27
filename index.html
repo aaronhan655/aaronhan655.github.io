@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign items = site.projects | sort: "order" %}
+<main>
+<section class="wrap hero" style="padding-top:56px;padding-bottom:96px">
+<div class="meta">
+<div><span>Discipline</span>Interaction &amp; Game Design</div>
+<div><span>Focus</span>Puzzle &amp; narrative games, 3D film, installations</div>
+<div><span>Education</span>BA Digital Media Arts, Wuhan University of Technology</div>
+<div><span>Status</span><i class="dot"></i>{{ site.status }}</div>
+</div>
+<h1 class="display">Designing games and interactive experiences people <span class="mark">feel</span>, not just play.</h1>
+<div class="hero-foot">
+<p>I prototype in Unreal Engine, Unity and TouchDesigner, animate in 3D, and ground every decision in research. Looking to join studios in games, film &amp; post-production, and interactive media.</p>
+<div class="row"><a class="btn solid" href="#work">View work ↓</a><a class="btn" href="{{ '/cv.html' | relative_url }}">Read CV</a></div>
+</div>
+</section>
+
+<section class="wrap" id="work" style="padding-bottom:120px">
+<div class="sec-head"><h2 class="display">Selected work <span style="color:#A3A39E">({% if items.size < 10 %}0{% endif %}{{ items.size }})</span></h2><span class="mute" style="font-size:14px">Games · Film · Installations · UX research</span></div>
+<div class="grid">
+{% for p in items %}
+<a class="card" href="{{ p.url | relative_url }}">
+<div class="cv"><img src="{{ p.cover | relative_url }}" alt="{{ p.title }} cover"><span class="tag">{{ p.category }}</span></div>
+<h3 class="display"><span><span class="n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ p.title }} <span class="zh mute" style="font-size:15px">{{ p.title_zh }}</span></span><span class="arw">↗</span></h3>
+<p>{{ p.summary }}</p>
+<div class="facts"><div><span>Role</span>{{ p.role | split: "," | first }}</div><div><span>Tools</span>{{ p.tools }}</div><div><span>Year</span>{{ p.year }}</div></div>
+</a>
+{% endfor %}
+</div>
+</section>
+
+<section class="about" id="about"><div class="wrap">
+<div>
+<div class="mute" style="font-size:13px">About</div>
+<p class="lead display">Research finds the need. Craft makes it felt.</p>
+<p style="margin-top:28px;font-size:16px;line-height:1.7;color:var(--soft)">I’m a Digital Media Arts graduate from Wuhan University of Technology, working where game mechanics, human–computer interaction and behavioural research meet. Whether I’m building a body-tracking installation in TouchDesigner or a puzzle prototype in Unreal Engine, I start from evidence and finish with a polished, playable experience.</p>
+<p style="font-size:16px;line-height:1.7;color:var(--soft)">I move between game engines, 3D, editing and compositing (Premiere, After Effects, Final Cut Pro) and creative coding, choosing whichever medium best solves the problem.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:40px;font-size:14px">
+<div><div class="list-h">Toolkit</div><div class="two" style="margin-top:14px">
+{% for t in site.data.toolkit %}<div>{{ t }}</div>{% endfor %}
+</div></div>
+<div><div class="list-h">Recognition</div>
+{% for a in site.data.awards %}<div class="li"><span>{{ a.name }}</span><span>{{ a.label }}</span></div>{% endfor %}
+</div>
+<div class="two"><div><span class="mute">Education</span><br>BA Digital Media Arts<br>Wuhan University of Technology, 2022–2026</div><div><span class="mute">Languages</span><br>English (IELTS 7.5)<br>Mandarin (native)</div></div>
+</div>
+</div></section>
+</main>
