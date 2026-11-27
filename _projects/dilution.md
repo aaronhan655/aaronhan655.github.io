@@ -15,7 +15,7 @@ deliverables: "Playable demo, level design document, asset library"
 video: "https://www.youtube.com/watch?v=iSMA2z60eZc"
 play: ""
 gallery_columns: 1
-gallery:
+gallery: []
 ---
 
 ## Goal
