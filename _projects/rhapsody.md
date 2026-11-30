@@ -70,7 +70,7 @@ A drop of oil draws a rat, and through the rat’s eyes Juan slips into the banq
 ## My role
 
 1. Built the 3D models and assembled the banquet-hall levels
-2. Scripted interactions and camera sequences in Unreal Engine Blueprints
+2. Wrote the Unreal Engine Blueprints
 3. Part of Daydreamer Studio, a five-person team (Aaron, Leo, Maxine, Peiyi and Yanqi)
 
 ## Process
