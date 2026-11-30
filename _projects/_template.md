@@ -5,7 +5,7 @@ published: false
 
 title: "Project Title"                 # 英文标题
 title_zh: "中文名"                      # 中文名（可留空 ""）
-order: 8                               # 在首页的排列顺序，数字越小越靠前
+order: 9                               # 在首页的排列顺序，数字越小越靠前
 category: "Game · Unreal Engine"       # 封面左上角的小标签
 summary: "One or two sentences shown on the homepage card."
 tagline: "A one-line hook shown under the title on the project page."

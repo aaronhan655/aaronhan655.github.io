@@ -21,7 +21,7 @@
 打开 `_projects/` 里对应的 `.md` 文件 → 点铅笔图标 → 修改 → **Commit changes**。
 
 - **调整顺序**：改每个项目的 `order` 数字，数字越小越靠前。
-- **加视频**：把 YouTube 或 Vimeo 链接粘贴到 `video: ""` 的引号里，会自动嵌入播放器。
+- **加视频**：把 YouTube 或 Vimeo 链接粘贴到 `video: ""` 的引号里，会自动嵌入播放器。也可以把 mp4 文件（建议小于 50 MB）传到 `assets/video/`，再写 `video: "/assets/video/文件名.mp4"`，可选 `poster:` 填一张封面图路径。
 - **暂时隐藏一个项目**：在它的开头加一行 `published: false`。
 
 ## 改个人信息、链接、奖项、工具
@@ -29,7 +29,7 @@
 - `_config.yml`：名字、邮箱、求职状态，以及 LinkedIn / itch.io / Vimeo 链接（留空 `""` 就不显示）。
 - `_data/awards.yml`：奖项列表。
 - `_data/toolkit.yml`：工具列表。
-- `cv.html`：简历页（HTML 格式，直接改里面的英文文字即可）。
+- **更换简历 PDF**：进入 `assets/cv/` → **Add file → Upload files**，上传新的 PDF 并**命名为 `Aaron-Han-CV.pdf`**（覆盖旧文件）→ Commit。简历页的查看、下载和打印会自动用新文件。手机上显示的预览图是 `assets/cv/cv-preview.jpg`，也可以用同名图片替换。
 
 ## 出错了怎么办
 

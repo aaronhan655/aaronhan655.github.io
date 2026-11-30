@@ -1,7 +1,7 @@
 ---
 title: "Intrusive Thoughts"
 title_zh: "侵入性思维"
-order: 5
+order: 6
 category: "Immersive installation"
 summary: "An immersive interactive experience that gives form to intrusive thoughts, guiding participants towards self-awareness and release."
 tagline: "Turning invisible mental activity into a space you can feel and interact with."

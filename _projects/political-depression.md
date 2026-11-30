@@ -1,7 +1,7 @@
 ---
 title: "Political Depression"
 title_zh: "城市迷雾"
-order: 3
+order: 4
 category: "Web game · Branching narrative"
 summary: "A branching-narrative web game and critical artwork about the “political depression” that spreads across social media after long-term systemic failure."
 tagline: "From silence and helplessness to speaking up: a psychological journey through fictional news."

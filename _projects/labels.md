@@ -1,7 +1,7 @@
 ---
 title: "Labels"
 title_zh: "标签化"
-order: 6
+order: 7
 category: "Interactive installation"
 summary: "An interactive installation exploring how the traces we leave online loop back to shape and label who we are offline."
 tagline: "Every label we leave in the digital world reshapes who we are in the real one."

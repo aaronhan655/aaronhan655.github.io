@@ -1,7 +1,7 @@
 ---
 title: "The Dilution of Internet Memories"
 title_zh: "记忆消解"
-order: 4
+order: 5
 category: "Experimental game"
 summary: "An experimental game about how social media weakens the value of individual voices and discourages people from speaking up about the events that matter."
 tagline: "In the noise of the internet, does our voice still count?"

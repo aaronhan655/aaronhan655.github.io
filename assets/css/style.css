@@ -142,3 +142,12 @@ img{display:block;max-width:100%}
 .btn.solid{background:var(--ink)}
 .btn.solid:hover{background:var(--accent-ink)}
 .foot{background:#13201F}
+
+/* CV viewer */
+.cv-bar{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.cv-frame{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.cv-frame iframe{display:block;width:100%;height:min(1300px,calc(100vh - 160px));min-height:720px;border:0}
+.cv-mobile{display:none}
+.cv-mobile img{width:100%;border-radius:6px;border:1px solid var(--line)}
+@media (max-width:760px){.cv-frame{display:none}.cv-mobile{display:block}}
+video.media{display:block;background:#000}

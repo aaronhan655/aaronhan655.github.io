@@ -1,7 +1,7 @@
 ---
 title: "Beneath the Red Bricks"
 title_zh: "红砖之下"
-order: 7
+order: 8
 category: "UX research · AR"
 summary: "A research-led AR gamified city-exploration experience for Wuhan’s red-brick heritage districts, connecting industrial memory with today’s visitors."
 tagline: "Finding the overlooked folds between Wuhan’s red-brick buildings, and the soul of the city."

@@ -27,6 +27,8 @@ layout: default
 {% if page.video contains "youtu" %}
 {% if page.video contains "v=" %}{% assign vid = page.video | split: "v=" | last | split: "&" | first %}{% else %}{% assign vid = page.video | split: "/" | last | split: "?" | first %}{% endif %}
 <iframe class="media" src="https://www.youtube.com/embed/{{ vid }}" title="{{ page.title }} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+{% elsif page.video contains ".mp4" %}
+<video class="media" src="{{ page.video | relative_url }}" {% if page.poster %}poster="{{ page.poster | relative_url }}"{% endif %} controls playsinline preload="metadata"></video>
 {% elsif page.video contains "vimeo.com" %}
 {% assign vid = page.video | split: "/" | last %}
 <iframe class="media" src="https://player.vimeo.com/video/{{ vid }}" title="{{ page.title }} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
