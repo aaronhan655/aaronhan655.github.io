@@ -9,8 +9,8 @@ cover: "/assets/img/unmeasured/puzzle-00.jpg"
 hero: "/assets/img/unmeasured/puzzle-08.jpg"
 timeline: "2026"
 year: "2026"
-role: "Game & level design"
-tools: "Unreal Engine, 3D modelling"
+role: "Level design, 3D modelling, Unreal Blueprints"
+tools: "Unreal Engine 5 (Blueprints), 3D modelling"
 deliverables: "Game design deck, two designed levels, UE whitebox prototype"
 video: ""
 play: ""
@@ -61,6 +61,12 @@ gallery:
 ## Goal
 
 Turn an unbuilt architectural model into a playable spatial system. Le Corbusier’s Governor’s Palace (Raj Bhavan) for Chandigarh was designed in 1951–53 but never built; the starting point was the wooden model of it made by Edward Cullinan Architects in 1987, now held by the V&A.
+
+## My role
+
+1. Built the 3D models of the palace and its levels
+2. Designed the levels, including the route studies for The Fall and The Crossing
+3. Scripted the gameplay in Unreal Engine Blueprints
 
 ## Process
 

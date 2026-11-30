@@ -9,8 +9,8 @@ cover: "/assets/img/rhapsody/rhapsody-21.jpg"
 hero: "/assets/img/rhapsody/rhapsody-00.jpg"
 timeline: "2026"
 year: "2026"
-role: "Co-creator, Daydreamer Studio"
-tools: "3D animation, stereoscopic VR rendering"
+role: "3D modelling, level building, Unreal Blueprints"
+tools: "Unreal Engine (Blueprints), 3D modelling, stereoscopic VR"
 deliverables: "VR immersive film: monoscopic, stereoscopic and headset versions"
 video: "/assets/video/rhapsody-clip.mp4"
 poster: "/assets/img/rhapsody/clip-poster.jpg"
@@ -69,7 +69,9 @@ A drop of oil draws a rat, and through the rat’s eyes Juan slips into the banq
 
 ## My role
 
-1. Co-creator in Daydreamer Studio, a five-person team (Aaron, Leo, Maxine, Peiyi and Yanqi)
+1. Built the 3D models and assembled the banquet-hall levels
+2. Scripted interactions and camera sequences in Unreal Engine Blueprints
+3. Part of Daydreamer Studio, a five-person team (Aaron, Leo, Maxine, Peiyi and Yanqi)
 
 ## Process
 
