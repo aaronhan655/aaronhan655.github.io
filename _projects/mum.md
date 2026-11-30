@@ -5,14 +5,14 @@ order: 2
 category: "3D short film · Team project"
 summary: "A retro-futurist 3D short film, inspired by the 1926 Frankfurt Kitchen, about a working mother slowly consumed by her automated kitchen."
 tagline: "The Frankfurt Kitchen meets science fiction: a mother who gradually becomes the kitchen she runs."
-cover: "/assets/img/mum/mum-14.jpg"
-hero: "/assets/img/mum/mum-14.jpg"
+cover: "https://i.ytimg.com/vi/KIA1THoRh8I/maxresdefault.jpg"
+hero: "https://i.ytimg.com/vi/KIA1THoRh8I/maxresdefault.jpg"
 timeline: "In production"
 year: "In progress"
 role: "3D Animator, 2D Motion Graphics, Post-production"
 tools: "3D animation, motion graphics, compositing"
 deliverables: "Short film (in production): storyboard, 3D set and assets, screen and audio tests"
-video: ""
+video: "https://www.youtube.com/watch?v=KIA1THoRh8I"
 play: ""
 gallery_columns: 2
 gallery:
