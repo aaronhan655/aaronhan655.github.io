@@ -47,7 +47,7 @@ A working mother is consumed gradually by the demands of her family, society and
 ## My role
 
 1. 3D animation
-2. 2D motion graphics
+2. Camera Shooting
 3. Post-production
 4. Part of a five-person team at Spilled Milk Studio, alongside Yingchu Liu, Adithi Shenoy, Reem (Ryma) Alshatti and Ana Bolintineanu
 
