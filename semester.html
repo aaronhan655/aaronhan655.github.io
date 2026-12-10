@@ -69,6 +69,12 @@ projects:
 </header>
 
 <main>
+  {% assign first_group = page.projects | first %}
+  {% assign first_url = '/projects/' | append: first_group.slug | append: '.html' %}
+  {% assign first_project = site.projects | where: 'url', first_url | first %}
+  {% assign first_lens = first_group.lenses | first %}
+  {% assign first_image_index = first_lens.images | first %}
+  {% assign first_asset = first_project.gallery[first_image_index] %}
   <section class="calendar-shell" id="calendar" aria-labelledby="term-title">
     <div class="calendar-panel">
       <div class="calendar-heading">
@@ -89,24 +95,26 @@ projects:
           <div class="wheel" data-wheel="entry" role="group" aria-label="Process entry wheel"></div>
         </div>
       </div>
-      <p class="wheel-help">Scroll or select a wheel to move through the archive. <a href="#index">See the full index ↓</a></p>
-      <div class="calendar-reading" hidden>
-        <p class="eyebrow" data-selection></p>
-        <h2 data-entry-title></h2>
-        <a data-reflection href="#read">Read the reflection ↘</a>
+      <p class="wheel-help"><span data-wheel-hint hidden>Scroll or select a wheel to move through the archive. </span><a href="#index">See the full index ↓</a></p>
+      <div class="calendar-reading">
+        <p class="eyebrow" data-selection>{{ first_project.title }} / {{ first_lens.label }}</p>
+        <h2 data-entry-title>{{ first_asset.caption | escape }}</h2>
+        <a data-reflection href="#{{ first_group.key }}-{{ first_lens.key }}">Read the reflection ↘</a>
       </div>
     </div>
-    <div class="viewer" hidden>
+    <div class="viewer">
       <div class="viewer-bar">
         <span>Process archive</span><span data-count aria-live="polite"></span>
       </div>
       <figure class="viewer-figure">
-        <a data-original target="_blank" rel="noopener" aria-label="Open the original image in a new tab"><img alt="" data-image></a>
+        <a data-original href="{{ first_asset.image | relative_url }}" target="_blank" rel="noopener" aria-label="Open the original image in a new tab">
+          <img src="{{ first_asset.image | relative_url }}" alt="{{ first_asset.caption | escape }}" data-image>
+        </a>
       </figure>
       <div class="viewer-controls">
-        <button type="button" data-step="-1">← Previous</button>
-        <a data-original target="_blank" rel="noopener">Original image ↗</a>
-        <button type="button" data-step="1">Next →</button>
+        <button type="button" data-step="-1" hidden>← Previous</button>
+        <a data-original href="{{ first_asset.image | relative_url }}" target="_blank" rel="noopener">Original image ↗</a>
+        <button type="button" data-step="1" hidden>Next →</button>
       </div>
     </div>
   </section>
@@ -114,7 +122,7 @@ projects:
   <section class="term-index" id="index" aria-labelledby="index-title">
     <p class="eyebrow">Process archive</p>
     <h2 id="index-title">Index</h2>
-    <p>Select a study to set the wheels and open its full image.</p>
+    <p>Select a study to view its full image.</p>
     {% assign entry = 0 %}
     {% for group in page.projects %}
       {% assign project_url = '/projects/' | append: group.slug | append: '.html' %}

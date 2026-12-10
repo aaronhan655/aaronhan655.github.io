@@ -1,4 +1,8 @@
 <!doctype html>
+{% assign asset_revision = site.github.build_revision %}
+{% unless asset_revision %}
+  {% assign asset_revision = site.time | date: '%s' %}
+{% endunless %}
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
@@ -9,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/semester.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/semester.css' | relative_url }}?v={{ asset_revision | url_encode }}">
 </head>
 <body class="term-page">
   {{ content }}
-  <script src="{{ '/assets/js/semester.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/semester.js' | relative_url }}?v={{ asset_revision | url_encode }}" defer></script>
 </body>
 </html>

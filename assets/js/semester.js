@@ -135,8 +135,7 @@
     }
   });
   select(current);
-  document.querySelectorAll('.wheel-bank, .calendar-reading, .viewer').forEach((panel) => {
-    panel.hidden = false;
+  document.querySelectorAll('.wheel-bank, [data-wheel-hint], [data-step]').forEach((control) => {
+    control.hidden = false;
   });
-  document.documentElement.classList.add('calendar-ready');
 })();
