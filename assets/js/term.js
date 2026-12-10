@@ -13,7 +13,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const PR = raw.projects.map(p => ({
   ...p, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: l.entries.map(e => ({ img: abs(e.img), cap: e.cap })) }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', cap: x.cap, note: x.note || '' }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -64,10 +64,12 @@ function paintWheels() {
 const rp = $('rp'); let lastKey = '', lastPL = '0.0', infoOpen = false;
 function showImage(it) {
   const old = [...rp.querySelectorAll('.im')];
-  const im = new Image(); im.className = 'im'; im.alt = it.cap || ''; im.src = it.img; im.decoding = 'async';
+  let im;
+  if (it.vid) { im = document.createElement('video'); im.className = 'im vid'; im.src = it.vid; im.poster = it.img; im.muted = true; im.loop = true; im.autoplay = true; im.playsInline = true; im.setAttribute('playsinline', ''); im.preload = 'auto'; im.play && im.play().catch(() => {}); }
+  else { im = new Image(); im.className = 'im'; im.alt = it.cap || ''; im.src = it.img; im.decoding = 'async'; }
   rp.insertBefore(im, rp.firstChild);
   requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in')));
-  old.forEach(o => { o.classList.remove('in'); o.classList.add('out'); setTimeout(() => o.remove(), 900); });
+  old.forEach(o => { o.classList.remove('in'); o.classList.add('out'); setTimeout(() => { if (o.pause) o.pause(); o.remove(); }, 900); });
 }
 const lensLine = (p, li) => p.lenses.map((l, i) => `<b class="${i === li ? 'on' : ''}">${esc(l.label)}</b>`).join(' / ');
 function update() {
@@ -75,8 +77,8 @@ function update() {
   const key = s.join('.');
   $('dn').textContent = `[${pad(n)}/${N}]`; $('ctr').textContent = `${pad(n)}/${N}`;
   $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = Day ${pad(n)}`;
-  $('cap').textContent = it.cap;
-  $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p><p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
+  $('cap').textContent = (it.vid ? '▶ ' : '') + it.cap;
+  $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
   if (key !== lastKey) { lastKey = key; showImage(it); }
 }
 function commit() {
@@ -163,7 +165,8 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
       <div class="cols rv"><div><p class="prem">${esc(p.summary)}</p><p class="prem" style="color:var(--mute);margin-top:10px">${esc(p.tagline)}</p></div>
         <div class="seatbox"><h3>My seat</h3><dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><p class="key"><a href="${esc(p.url)}">Full case study ↗</a></p></div></div>
       ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)}</h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
-        <div class="grid">${l.entries.map((e, j) => `<figure><img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy"><figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}</figcaption></figure>`).join('')}</div></div>`).join('')}
+        <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
+      ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
 }

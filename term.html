@@ -6,17 +6,28 @@ summary: "A one-term portfolio of Mum, The Unmeasured and Rhapsody de Juan. Thre
 projects:
   - key: mum
     slug: mum
+    bridge: "What Mum taught me about the frame, The Unmeasured had to turn into a rule: if a camera can argue by composition, a level can argue by what it lets a body do."
     lenses:
       - key: frame
         label: Frame
         images: [0, 1, 2, 6]
         title: "The kitchen frame begins as order and slowly becomes a trap."
         reflection: "Composition can carry an argument before dialogue begins. The Frankfurt Kitchen’s efficient geometry gave us rigid sightlines, repeated surfaces and a shrinking field of action—visual order that gradually absorbs the mother into the machines around her."
+        extras:
+          - cap: "On set: filming day 3"
+            vid: "/assets/video/term/mum-filming-day-3.mp4"
+            img: "/assets/img/term/mum-filming-day-3.jpg"
+            note: "The frame is built physically before it is built digitally. On the green-screen stage the camera, lights and costume are set up so the kitchen can later be composed around the performer."
       - key: rules
         label: Rules
         images: [3, 4, 5, 7, 8]
         title: "A film also has rules: repeat, accelerate, merge."
         reflection: "Thinking like a level designer helped structure a linear film. Each cycle asks more of the mother; movement accelerates, domestic tasks accumulate, and the boundary between body and appliance weakens. Repetition becomes both narrative rule and visual pressure."
+        extras:
+          - cap: "Post: keying the performer"
+            vid: "/assets/video/term/mum-post-keying.mp4"
+            img: "/assets/img/term/mum-post-keying.jpg"
+            note: "In post the same frame is rebuilt as layers. Keying and matte views separate the performer from the stage, which is what lets repetition, speed and merging become editable rules."
       - key: presence
         label: Presence
         images: [9, 10]
@@ -24,24 +35,48 @@ projects:
         reflection: "Immersion is also emotional and sonic. Close camera positions, mechanical rhythms and escalating domestic sound make invisible labour feel physical. The aim is not to observe her from a safe distance, but to inhabit the tempo that consumes her."
   - key: unmeasured
     slug: the-unmeasured
+    bridge: "The Unmeasured gave the player a borrowed body, a drop of water. Rhapsody de Juan takes the idea into VR, where the body that borrows is the viewer’s own."
     lenses:
       - key: frame
         label: Frame
         images: [0, 1, 3, 5, 7]
         title: "Architecture is not a backdrop. It is a camera, a route and a question."
         reflection: "I learned to read Le Corbusier’s unbuilt Raj Bhavan as a sequence of views: vertical hierarchy, ramps, pools, shadow and thresholds. Framing became a way to make a vast building legible from the scale of a raindrop."
+        extras:
+          - cap: "Route sketches: four beats of the drop"
+            img: "/assets/img/term/unm-route-sketches.jpg"
+            note: "Before any engine work the building was drawn as a route: the drop enters at the roof, runs along the curved gutter, falls through the levels and leaves by the pool."
       - key: rules
         label: Rules
         images: [2, 4, 8, 9, 10, 11, 12, 13, 15, 16, 17]
         title: "One rotation creates two consequences: movement and survival."
         reflection: "A strong level rule should be simple to state and rich to explore. Indoors, the maze turns in 90° steps and gravity redirects the drop. Outdoors, the site rotates beneath a fixed sun, so every move also changes exposure and the risk of evaporation."
+        extras:
+          - cap: "Process: water volumes in the whitebox, 29 Oct"
+            vid: "/assets/video/term/unm-water-volume-test.mp4"
+            img: "/assets/img/term/unm-water-volume-test.jpg"
+            note: "The earliest test of the rule inside the engine: a whitebox maze with water volumes and gates blocked out, before any rotation existed."
+          - cap: "Process: Blueprint rotation and doors, 5 Nov"
+            vid: "/assets/video/term/unm-blueprint-rotation.mp4"
+            img: "/assets/img/term/unm-blueprint-rotation.jpg"
+            note: "The rule becomes logic. Blueprints drive the rotating maze and the door hinges, so one 90° turn changes both movement and what is reachable."
+          - cap: "Process: maze collision and retopo, 5 Nov"
+            vid: "/assets/video/term/unm-maze-collision.mp4"
+            img: "/assets/img/term/unm-maze-collision.jpg"
+            note: "Collision is checked against the maze mesh so that every rotation stays predictable for the body inside it."
       - key: presence
         label: Presence
         images: [6, 14, 18, 19]
         title: "Changing the player’s body changes what the building means."
         reflection: "Presence begins with embodiment, not realism. Becoming water makes slope, drainage, heat and shade immediately meaningful. The player does not simply look at architecture; they feel its forces through the vulnerability of the drop."
+        extras:
+          - cap: "Process: Niagara water on the architecture"
+            vid: "/assets/video/term/unm-niagara-water.mp4"
+            img: "/assets/img/term/unm-niagara-water.jpg"
+            note: "Water is built as a Niagara system laid over the architectural model, so the player's new body reads as fluid moving through the building."
   - key: juan
     slug: rhapsody
+    bridge: "Three projects, one question: what does a frame, a rule or a body ask of the person inside it?"
     lenses:
       - key: frame
         label: Frame
@@ -53,23 +88,37 @@ projects:
         images: [8, 9, 10, 11, 13, 14, 15, 16, 17]
         title: "Every borrowed body grants access—and imposes a limit."
         reflection: "Rat, cat and fly are not just camera effects; they are a progression system. Each body changes movement, colour, lens and route. The sequence climbs from floor to table to ceiling to host, translating Juan’s social exclusion into spatial rules."
+        extras:
+          - cap: "Process: early test build"
+            vid: "/assets/video/term/juan-test-build.mp4"
+            img: "/assets/img/term/juan-test-build.jpg"
+            note: "An early test build with placeholder textures: space and route were checked on their own before the borrowed bodies and colour were layered in."
       - key: presence
         label: Presence
         images: [18, 19]
         title: "To be present is to feel where you are allowed to stand."
         reflection: "VR made social hierarchy bodily. The viewer shifts from the kitchen threshold to the floor, table and air before briefly occupying the host’s place. Presence is produced by contrast: the exhilaration of access and the certainty of being called back."
+        extras:
+          - cap: "Capture: the banquet through the animals' eyes"
+            vid: "/assets/video/term/juan-vr-capture.mp4"
+            img: "/assets/img/term/juan-vr-capture.jpg"
+            note: "A near-final capture of the experience. Viewpoint, colour and subtitles change together as the viewer borrows each body in turn."
 ---
 {%- capture term_json -%}
 {"projects":[
 {%- for group in page.projects -%}
   {%- assign project_url = '/projects/' | append: group.slug | append: '.html' -%}
   {%- assign project = site.projects | where: 'url', project_url | first -%}
-  {"key":{{ group.key | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
+  {"key":{{ group.key | jsonify }},"bridge":{{ group.bridge | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
   {%- for lens in group.lenses -%}
     {"key":{{ lens.key | jsonify }},"label":{{ lens.label | jsonify }},"title":{{ lens.title | jsonify }},"reflection":{{ lens.reflection | jsonify }},"entries":[
     {%- for image_index in lens.images -%}
       {%- assign asset = project.gallery[image_index] -%}
       {"img":{{ asset.image | jsonify }},"cap":{{ asset.caption | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ],"extras":[
+    {%- for x in lens.extras -%}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
