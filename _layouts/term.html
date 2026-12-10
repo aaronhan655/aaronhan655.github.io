@@ -1,0 +1,21 @@
+<!doctype html>
+{% assign asset_revision = site.github.build_revision %}
+{% unless asset_revision %}
+  {% assign asset_revision = site.time | date: '%s' %}
+{% endunless %}
+<html lang="en-GB" data-base="{{ site.baseurl }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ site.name }}</title>
+  <meta name="description" content="{{ page.summary | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/term.css' | relative_url }}?v={{ asset_revision | url_encode }}">
+</head>
+<body class="term-calendar">
+  {{ content }}
+  <script src="{{ '/assets/js/term.js' | relative_url }}?v={{ asset_revision | url_encode }}" defer></script>
+</body>
+</html>

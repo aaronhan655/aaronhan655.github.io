@@ -1,0 +1,113 @@
+---
+layout: term
+title: "Term one · Frame, Rules, Presence"
+summary: "A one-term portfolio of Mum, The Unmeasured and Rhapsody de Juan. Three wheels (project, lens, entry) combine like a perpetual calendar into one day of the process archive."
+# The lens groups below say which gallery images belong to which lens. Image numbers count from 0 in each project's gallery.
+projects:
+  - key: mum
+    slug: mum
+    lenses:
+      - key: frame
+        label: Frame
+        images: [0, 1, 2, 6]
+        title: "The kitchen frame begins as order and slowly becomes a trap."
+        reflection: "Composition can carry an argument before dialogue begins. The Frankfurt Kitchen’s efficient geometry gave us rigid sightlines, repeated surfaces and a shrinking field of action—visual order that gradually absorbs the mother into the machines around her."
+      - key: rules
+        label: Rules
+        images: [3, 4, 5, 7, 8]
+        title: "A film also has rules: repeat, accelerate, merge."
+        reflection: "Thinking like a level designer helped structure a linear film. Each cycle asks more of the mother; movement accelerates, domestic tasks accumulate, and the boundary between body and appliance weakens. Repetition becomes both narrative rule and visual pressure."
+      - key: presence
+        label: Presence
+        images: [9, 10]
+        title: "Presence can be built from rhythm, sound and bodily exhaustion."
+        reflection: "Immersion is also emotional and sonic. Close camera positions, mechanical rhythms and escalating domestic sound make invisible labour feel physical. The aim is not to observe her from a safe distance, but to inhabit the tempo that consumes her."
+  - key: unmeasured
+    slug: the-unmeasured
+    lenses:
+      - key: frame
+        label: Frame
+        images: [0, 1, 3, 5, 7]
+        title: "Architecture is not a backdrop. It is a camera, a route and a question."
+        reflection: "I learned to read Le Corbusier’s unbuilt Raj Bhavan as a sequence of views: vertical hierarchy, ramps, pools, shadow and thresholds. Framing became a way to make a vast building legible from the scale of a raindrop."
+      - key: rules
+        label: Rules
+        images: [2, 4, 8, 9, 10, 11, 12, 13, 15, 16, 17]
+        title: "One rotation creates two consequences: movement and survival."
+        reflection: "A strong level rule should be simple to state and rich to explore. Indoors, the maze turns in 90° steps and gravity redirects the drop. Outdoors, the site rotates beneath a fixed sun, so every move also changes exposure and the risk of evaporation."
+      - key: presence
+        label: Presence
+        images: [6, 14, 18, 19]
+        title: "Changing the player’s body changes what the building means."
+        reflection: "Presence begins with embodiment, not realism. Becoming water makes slope, drainage, heat and shade immediately meaningful. The player does not simply look at architecture; they feel its forces through the vulnerability of the drop."
+  - key: juan
+    slug: rhapsody
+    lenses:
+      - key: frame
+        label: Frame
+        images: [0, 1, 2, 3, 4, 5, 6, 7, 12, 20]
+        title: "In VR, the frame is no longer an edge. It is a choreography of attention."
+        reflection: "Without a fixed screen, scale, light, motion and sound must guide the gaze. The Torrijos Ceiling remains the visual anchor while each animal viewpoint reveals it from another height, speed and social position."
+      - key: rules
+        label: Rules
+        images: [8, 9, 10, 11, 13, 14, 15, 16, 17]
+        title: "Every borrowed body grants access—and imposes a limit."
+        reflection: "Rat, cat and fly are not just camera effects; they are a progression system. Each body changes movement, colour, lens and route. The sequence climbs from floor to table to ceiling to host, translating Juan’s social exclusion into spatial rules."
+      - key: presence
+        label: Presence
+        images: [18, 19]
+        title: "To be present is to feel where you are allowed to stand."
+        reflection: "VR made social hierarchy bodily. The viewer shifts from the kitchen threshold to the floor, table and air before briefly occupying the host’s place. Presence is produced by contrast: the exhilaration of access and the certainty of being called back."
+---
+{%- capture term_json -%}
+{"projects":[
+{%- for group in page.projects -%}
+  {%- assign project_url = '/projects/' | append: group.slug | append: '.html' -%}
+  {%- assign project = site.projects | where: 'url', project_url | first -%}
+  {"key":{{ group.key | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
+  {%- for lens in group.lenses -%}
+    {"key":{{ lens.key | jsonify }},"label":{{ lens.label | jsonify }},"title":{{ lens.title | jsonify }},"reflection":{{ lens.reflection | jsonify }},"entries":[
+    {%- for image_index in lens.images -%}
+      {%- assign asset = project.gallery[image_index] -%}
+      {"img":{{ asset.image | jsonify }},"cap":{{ asset.caption | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}
+{%- endcapture -%}
+<script id="term-data" type="application/json">{{ term_json }}</script>
+
+<div class="nav"><a href="#top">Aaron Han</a><a href="#index">Index</a><a href="#read">Long read</a><a href="#lenses-sec">Lenses</a><a href="{{ '/' | relative_url }}">Portfolio ↗</a></div>
+
+<section class="stage" id="top">
+  <div class="lp" id="lp">
+    <div class="wheels" id="wheels" role="group" aria-label="Perpetual calendar: project, lens and entry wheels">
+      <div class="wh" id="wh0" aria-label="Project wheel"></div><div class="wh" id="wh1" aria-label="Lens wheel"></div><div class="wh" id="wh2" aria-label="Entry wheel"></div>
+    </div>
+    <div class="dl"></div>
+    <div class="tick"><span id="dn"></span><u id="infoBtn" role="button" tabindex="0">Info</u></div>
+    <div class="bt"><div class="inf" id="inf"></div><div class="fm" id="fm"></div><div class="cap" id="cap"></div></div>
+  </div>
+  <div class="rp" id="rp" title="Next day"><div class="ctr" id="ctr"></div><div class="nx">Next ›</div></div>
+</section>
+
+<section class="sec wrap" id="index">
+  <div class="sh"><span>Index</span><span id="idxSub"></span></div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="sec wrap" id="read">
+  <div class="sh"><span>The long read</span><span>Frame · Rules · Presence</span></div>
+  <p style="max-width:56ch;color:var(--mute)">One term, three projects. The same material told straight through, one project at a time, with every lens and every image in order.</p>
+  <div id="pjs"></div>
+</section>
+
+<section class="sec wrap" id="lenses-sec">
+  <div class="sh"><span>One lens, three projects</span><span>Term one, 2026</span></div>
+  <div class="lenses rv" id="lenses"></div>
+  <div class="cl"><blockquote class="rv">Across a game, a short film and a VR experience, my focus shifted from what a scene shows to what it asks a body to do.</blockquote></div>
+</section>
+<footer><span>Aaron Han · Interaction &amp; Game Designer · {{ site.email }}</span><span><a href="{{ '/semester.html' | relative_url }}">Term review ↗</a> · <a href="{{ '/' | relative_url }}">Full portfolio ↗</a></span></footer>
+<img id="peek" alt="" aria-hidden="true">
