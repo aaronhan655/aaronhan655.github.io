@@ -35,14 +35,21 @@ const labelsFor = k => {
   return PR[s[0]].lenses[s[1]].entries.map((e, i) => `<span class="n">${pad(i + 1)}</span>${esc(e.cap)}`);
 };
 
-const stage = $('top');
+const stage = $('top'), rp = $('rp'), sv = $('sv'), strip = $('strip');
+let dtgt = 0, dpos = 0, pitch = 700, TW = 26;                  /* picture strip + day scale: day position */
 const pool = [0, 1, 2].map(k => {
   const el = $('wh' + k), nodes = [];
   for (let i = 0; i < 9; i++) { const n = document.createElement('div'); n.className = 'it'; el.appendChild(n); nodes.push({ n, t: null, j: 0 }); }
   return { el, nodes };
 });
 let slot = 78;
-const readSlot = () => { const m = innerWidth < 860; slot = Math.round(Math.min(m ? 70 : 86, Math.max(m ? 54 : 60, innerHeight * (m ? .085 : .094)))); };
+const readSlot = () => {
+  const m = innerWidth < 860; slot = Math.round(Math.min(m ? 60 : 64, Math.max(46, innerHeight * (m ? .07 : .072))));
+  const H = sv.clientHeight || innerHeight * .6, W = sv.clientWidth || innerWidth * .66;
+  let sh = Math.max(170, H * .78); const sw = Math.min(sh * 1.62, W * (m ? .8 : .6)); sh = Math.min(sh, sw / 1.4);
+  strip.style.setProperty('--sw', sw.toFixed(0) + 'px'); strip.style.setProperty('--sh', sh.toFixed(0) + 'px');
+  pitch = sw + (m ? 18 : 36); TW = m ? 22 : 26;
+};
 
 function paintWheels() {
   const R = slot * 6.2, L = [0, 1, 2].map(labelsFor);
@@ -60,26 +67,65 @@ function paintWheels() {
   });
 }
 
-/* ---------- picture + info ---------- */
-const rp = $('rp'); let lastKey = '', lastPL = '0.0', infoOpen = false;
-function showImage(it) {
-  const old = [...rp.querySelectorAll('.im')];
-  let im;
-  if (it.vid) { im = document.createElement('video'); im.className = 'im vid'; im.src = it.vid; im.poster = it.img; im.muted = true; im.loop = true; im.autoplay = true; im.playsInline = true; im.setAttribute('playsinline', ''); im.preload = 'auto'; im.play && im.play().catch(() => {}); }
-  else { im = new Image(); im.className = 'im'; im.alt = it.cap || ''; im.src = it.img; im.decoding = 'async'; }
-  rp.insertBefore(im, rp.firstChild);
-  requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in')));
-  old.forEach(o => { o.classList.remove('in'); o.classList.add('out'); setTimeout(() => { if (o.pause) o.pause(); o.remove(); }, 900); });
+/* ---------- picture strip: seven pooled slides sliding sideways ---------- */
+const SL = 7;
+const slides = Array.from({ length: SL }, () => { const el = document.createElement('div'); el.className = 'sl'; strip.appendChild(el); return { el, j: null, v: null }; });
+function paintStrip() {
+  const c = Math.round(dpos);
+  for (let k = -3; k <= 3; k++) {
+    const j = c + k, sl = slides[mod(j, SL)], d = j - dpos, a = Math.abs(d);
+    const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
+    if (sl.j !== j) { sl.j = j; sl.v = null; sl.el.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`; }
+    sl.el.style.transform = `translateX(${(d * pitch).toFixed(1)}px) scale(${(1 - Math.min(a, 1.4) * .12).toFixed(3)})`;
+    sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.2) * .42).toFixed(3);
+    sl.el.style.zIndex = 10 - Math.round(a);
+    if (it.vid) {                                            /* only the centred film plays */
+      if (a < .35 && !sl.v) { const v = document.createElement('video'); v.src = it.vid; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; sl.el.appendChild(v); sl.v = v; v.play && v.play().catch(() => {}); }
+      else if (a > .6 && sl.v) { sl.v.pause(); sl.v.remove(); sl.v = null; }
+    }
+  }
 }
+
+/* ---------- day scale: one tick per day, project and lens starts taller and labelled ---------- */
+const ticks = [];
+function buildRuler() {
+  const rt = $('rt'); let h = '';
+  for (let c = -1; c <= 1; c++) days.forEach(([p, l, e], i) => {
+    const g = c * N + i, it = PR[p].lenses[l].entries[e], first = e === 0;
+    h += `<i class="tk${first && l === 0 ? ' pj' : first ? ' l' : ''}${it.note ? ' pr' : ''}" data-i="${i}" style="left:${g}px"></i>`;
+    if (first) {
+      const len = PR[p].lenses[l].entries.length;
+      if (l === 0) h += `<span class="tl pj" style="left:${g}px;width:${PR[p].lenses.reduce((a, x) => a + x.entries.length, 0)}px;top:5px">${esc(PR[p].name)}</span>`;
+      h += `<span class="tl" style="left:${g}px;width:${len}px;top:18px">${esc(PR[p].lenses[l].label)}</span>`;
+    }
+  });
+  rt.innerHTML = h;
+  rt.querySelectorAll('.tk,.tl').forEach(n => { n._x = parseFloat(n.style.left); if (n.classList.contains('tl')) n._w = parseFloat(n.style.width); });
+  ticks.length = 0; rt.querySelectorAll('.tk').forEach(n => ticks.push(n));
+  layoutRuler();
+}
+function layoutRuler() {
+  $('rt').querySelectorAll('.tk').forEach(n => { n.style.left = n._x * TW + 'px'; });
+  $('rt').querySelectorAll('.tl').forEach(n => { n.style.left = n._x * TW + 'px'; n.style.width = Math.max(10, n._w * TW - 6) + 'px'; });
+}
+let lastTick = -1;
+function paintRuler() {
+  $('rt').style.transform = `translateX(${(-mod(dpos, N) * TW).toFixed(1)}px)`;
+  const a = mod(Math.round(dpos), N);
+  if (a !== lastTick) { lastTick = a; ticks.forEach(n => n.classList.toggle('on', +n.dataset.i === a)); }
+}
+
+/* ---------- info ---------- */
+let lastKey = '', lastPL = '0.0', infoOpen = false;
 const lensLine = (p, li) => p.lenses.map((l, i) => `<b class="${i === li ? 'on' : ''}">${esc(l.label)}</b>`).join(' / ');
 function update() {
   const s = sel(), p = PR[s[0]], l = p.lenses[s[1]], it = l.entries[s[2]], n = dayOf(s) + 1;
-  const key = s.join('.');
+  lastKey = s.join('.');
+  dtgt += near(n - 1, mod(dtgt, N), N);
   $('dn').textContent = `[${pad(n)}/${N}]`; $('ctr').textContent = `${pad(n)}/${N}`;
   $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = Day ${pad(n)}`;
   $('cap').textContent = (it.vid ? '▶ ' : '') + it.cap;
   $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
-  if (key !== lastKey) { lastKey = key; showImage(it); }
 }
 function commit() {
   const s = sel(), pl = s[0] + '.' + s[1];
@@ -88,7 +134,7 @@ function commit() {
 }
 
 /* ---------- motion ---------- */
-let raf = 0, tPrev = 0, dragging = -1;
+let raf = 0, tPrev = 0, dragging = -1, scrub = false;
 function frame(t) {
   const dt = Math.min(.05, (t - tPrev) / 1000 || .016); tPrev = t; let moving = false;
   for (let k = 0; k < 3; k++) {
@@ -96,8 +142,9 @@ function frame(t) {
     const dlt = tgt[k] - pos[k];
     if (Math.abs(dlt) > .002) { pos[k] += dlt * (1 - Math.exp(-dt * 9)); moving = true; } else pos[k] = tgt[k];
   }
-  paintWheels();
-  raf = (moving || dragging >= 0) ? requestAnimationFrame(frame) : 0;
+  if (!scrub) { const dd = dtgt - dpos; if (Math.abs(dd) > .002) { dpos += dd * (1 - Math.exp(-dt * 7)); moving = true; } else dpos = dtgt; }
+  paintWheels(); paintStrip(); paintRuler();
+  raf = (moving || dragging >= 0 || scrub) ? requestAnimationFrame(frame) : 0;
 }
 const kick = () => { if (!raf) { tPrev = performance.now(); raf = requestAnimationFrame(frame); } };
 function setWheel(k, v) { tgt[k] = v; commit(); kick(); }
@@ -127,7 +174,26 @@ pool.forEach((w, k) => {
   let acc = 0, last = 0;
   w.el.addEventListener('wheel', e => { e.preventDefault(); acc += e.deltaY; const now = performance.now(); if (Math.abs(acc) > 40 && now - last > 110) { setWheel(k, Math.round(tgt[k]) + Math.sign(acc)); acc = 0; last = now; } }, { passive: false });
 });
-rp.addEventListener('click', () => step(1));
+/* sideways scrubbing: the picture strip and the day scale move the same day position */
+function bindScrub(el, tap) {
+  let sd = null;
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.inf')) return; sd = { x: e.clientX, base: dpos, moved: false }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!sd) return; const dx = e.clientX - sd.x, sc = el === sv ? pitch : TW;
+    if (!sd.moved && Math.abs(dx) > 6) { sd.moved = true; scrub = true; kick(); }
+    if (sd.moved) { dpos = sd.base - dx / sc; const r = Math.round(dpos); if (mod(r, N) !== dayOf(sel())) goDay(r); }
+  });
+  const end = e => {
+    if (!sd) return; const q = sd; sd = null; scrub = false;
+    if (q.moved) { const dx = e.clientX - q.x, sc = el === sv ? pitch : TW; let t = Math.round(q.base - dx / sc); if (t === Math.round(q.base) && Math.abs(dx) > 40) t += dx < 0 ? 1 : -1; goDay(t); kick(); return; }
+    if (e.type !== 'pointercancel' && !infoOpen) tap(e);
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+bindScrub(sv, e => { const n = e.target.closest && e.target.closest('.sl'), node = n && slides.find(x => x.el === n); if (node && node.j !== Math.round(dpos)) goDay(node.j); else step(1); });
+bindScrub($('ruler'), e => { const r = $('ruler').getBoundingClientRect(); goDay(Math.round(dpos + (e.clientX - r.left - r.width / 2) / TW)); });
+sv.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 30) { e.preventDefault(); step(Math.sign(e.deltaX)); } }, { passive: false });
+$('prevBtn').addEventListener('click', () => step(-1)); $('nextBtn').addEventListener('click', () => step(1));
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,video')) return;
   const r = stage.getBoundingClientRect(); if (r.bottom < innerHeight * .4 || r.top > innerHeight * .6) return;
@@ -179,8 +245,8 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
 
 const navEl = document.querySelector('.nav'); const onS = () => navEl.classList.toggle('solid', scrollY > innerHeight * .7); addEventListener('scroll', onS, { passive: true }); onS();
 /* ---------- boot ---------- */
-readSlot(); addEventListener('resize', () => { readSlot(); paintWheels(); });
-update(); paintWheels();
+readSlot(); addEventListener('resize', () => { readSlot(); layoutRuler(); paintWheels(); paintStrip(); paintRuler(); });
+buildRuler(); update(); dpos = dtgt; paintWheels(); paintStrip(); paintRuler();
 {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
