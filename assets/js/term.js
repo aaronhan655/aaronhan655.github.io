@@ -48,7 +48,7 @@ const readSlot = () => {
   const H = sv.clientHeight || innerHeight * .6, W = sv.clientWidth || innerWidth * .66;
   let sh = Math.max(170, H * .78); const sw = Math.min(sh * 1.62, W * (m ? .8 : .6)); sh = Math.min(sh, sw / 1.4);
   strip.style.setProperty('--sw', sw.toFixed(0) + 'px'); strip.style.setProperty('--sh', sh.toFixed(0) + 'px');
-  pitch = sw + (m ? 18 : 36); TW = m ? 22 : 26;
+  pitch = sw + (m ? 18 : 36); TW = m ? 22 : 26; ARC = m ? 7 : 4.6;
 };
 
 function paintWheels() {
@@ -69,18 +69,24 @@ function paintWheels() {
 
 /* ---------- picture strip: seven pooled slides sliding sideways ---------- */
 const SL = 7;
-const slides = Array.from({ length: SL }, () => { const el = document.createElement('div'); el.className = 'sl'; strip.appendChild(el); return { el, j: null, v: null }; });
+let ARC = 4.6;                                           /* circle radius in slide widths: bigger = gentler curve */
+const slides = Array.from({ length: SL }, () => { const el = document.createElement('div'); el.className = 'sl'; el.innerHTML = '<div class="si"></div><div class="sn"></div>'; strip.appendChild(el); return { el, si: el.firstChild, sn: el.lastChild, j: null, v: null }; });
 function paintStrip() {
-  const c = Math.round(dpos);
+  const c = Math.round(dpos), R = pitch * ARC;               /* frames ride on a very large circle, only a short stretch of it shows */
   for (let k = -3; k <= 3; k++) {
     const j = c + k, sl = slides[mod(j, SL)], d = j - dpos, a = Math.abs(d);
     const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
-    if (sl.j !== j) { sl.j = j; sl.v = null; sl.el.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`; }
-    sl.el.style.transform = `translateX(${(d * pitch).toFixed(1)}px) scale(${(1 - Math.min(a, 1.4) * .12).toFixed(3)})`;
-    sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.2) * .42).toFixed(3);
+    if (sl.j !== j) {
+      sl.j = j; sl.v = null;
+      sl.si.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
+      sl.sn.textContent = `${pad(mod(j, N) + 1)} · ${PR[p].name}`;
+    }
+    const th = d * pitch / R, x = R * Math.sin(th), y = R * (1 - Math.cos(th)), sc = 1 - Math.min(a, 1.4) * .07;
+    sl.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${th.toFixed(4)}rad) scale(${sc.toFixed(3)})`;
+    sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.4) * .38).toFixed(3);
     sl.el.style.zIndex = 10 - Math.round(a);
     if (it.vid) {                                            /* only the centred film plays */
-      if (a < .35 && !sl.v) { const v = document.createElement('video'); v.src = it.vid; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; sl.el.appendChild(v); sl.v = v; v.play && v.play().catch(() => {}); }
+      if (a < .35 && !sl.v) { const v = document.createElement('video'); v.src = it.vid; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; sl.si.appendChild(v); sl.v = v; v.play && v.play().catch(() => {}); }
       else if (a > .6 && sl.v) { sl.v.pause(); sl.v.remove(); sl.v = null; }
     }
   }
