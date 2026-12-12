@@ -346,3 +346,15 @@ body{background:var(--wash);font:15px/1.75 var(--serif);letter-spacing:0}
 .jr-path .sk.v{opacity:.88}.jr-path .sk.f.v{opacity:.75}
 .jr-path line{display:none}
 @media(max-width:900px){.rolegrid{grid-template-columns:1fr}}
+
+/* free clusters: separate pictures at their own shapes, loosely scattered; no sheet behind them */
+.grid figure.cl{grid-column:1/-1!important;margin-top:clamp(12px,2vw,28px)!important}
+.cluster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.cluster .pt{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cluster .pt img{width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cluster .pt:hover img{transform:scale(1.02)}
+.cluster .pt span{font:12px/1.5 var(--serif);color:#6f6f6b}
+.grid figure.cl>figcaption{margin-top:clamp(14px,2vw,24px)}
+@media(max-width:700px){.cluster{grid-template-columns:repeat(2,minmax(0,1fr))}.cluster .pt{grid-column:auto!important;margin-top:0!important}.cluster .pt.w{grid-column:1/-1!important}}
+
+.grid figure.free img{aspect-ratio:auto;background:none;object-fit:contain;max-height:78vh}

@@ -14,7 +14,7 @@ const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
   ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', cap: x.cap, note: x.note || '' }))] }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -122,6 +122,23 @@ function paintRuler() {
   if (a !== lastTick) { lastTick = a; ticks.forEach(n => n.classList.toggle('on', +n.dataset.i === a)); }
 }
 
+/* loose arrangement of separate pictures: spans follow each picture's shape, offsets vary, nothing is boxed into a sheet */
+const cluster = (parts, seed) => {
+  let z = 9301 + seed * 977; const rnd = () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
+  let col = 1, row = 0, h = '';
+  parts.forEach((q, i) => {
+    let span = q.r > 2.2 ? 6 : q.r > 1.5 ? 5 : q.r > .95 ? 4 : q.r > .6 ? 3 : 2;
+    if (parts.length > 5) span = Math.max(2, span - 1);
+    if (i === 0 && parts.length < 8) span = Math.min(7, span + 1);
+    span = Math.max(2, Math.min(7, span + (rnd() < .25 ? 1 : 0)));
+    const gap = Math.floor(rnd() * 2);
+    if (col + gap + span > 13) { col = 1; row++; }
+    const start = Math.min(col + gap, 13 - span), off = Math.round(rnd() * 44) * (i % 2 ? 1 : .4);
+    h += `<div class="pt${q.r > 1.5 ? ' w' : ''}" style="grid-column:${start}/span ${span};margin-top:${off}px"><img src="${esc(q.img)}" alt="${esc(q.cap)}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
+    col = start + span;
+  });
+  return h;
+};
 const PERSON = on => `<svg viewBox="0 0 20 44" class="pp ${on ? 'mi' : ''}" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M3 18h14l1.5 15h-3.5v10h-4.5v-10h-1v10H5V33H1.5z"/></svg>`;
 /* ---------- info ---------- */
 let lastKey = '', lastPL = '0.0', infoOpen = false, lastProj = -1;
@@ -280,7 +297,7 @@ const needsViewer = [];
         ${models ? `<div class="mdl"><p class="k">3D models</p><div class="slots">${models}</div></div>` : ''}
       </div>
       ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
-        <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
+        <div class="grid">${l.entries.map((e, j) => e.parts && e.parts.length > 1 ? `<figure class="cl"><div class="cluster">${cluster(e.parts, i * 40 + j)}</div><figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>` : `<figure class="${e.note ? 'proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');

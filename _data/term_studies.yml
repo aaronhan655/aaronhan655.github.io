@@ -75,11 +75,11 @@ projects:
     team: { studio: Daydreamer Studio, members: [Aaron Han, Leo, Maxine, Peiyi, Yanqi] }
     mine: [3D models and banquet-hall levels, Unreal Engine Blueprints, "Path implementation and VR testing", "Part of the story and shot design"]
     pipeline:
-      - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false, img: /assets/img/rhapsody/rhapsody-01.jpg }
-      - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false, img: /assets/img/rhapsody/rhapsody-06.jpg }
-      - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true, img: /assets/img/rhapsody/rhapsody-08.jpg }
-      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints, img: /assets/img/rhapsody/rhapsody-12.jpg }
-      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true, img: /assets/img/rhapsody/rhapsody-13.jpg }
+      - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false, img: /assets/img/term/juan/ceiling.jpg }
+      - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false, img: /assets/img/term/juan/art-style.jpg }
+      - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true, img: /assets/img/term/juan/environment-refs.jpg }
+      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints, img: /assets/img/term/juan/animal-eyes.jpg }
+      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true, img: /assets/img/term/juan/storyboard.jpg }
       - { step: Paths and VR testing, text: "Camera paths implemented, then monoscopic and stereoscopic renders tested in a headset.", mine: true, img: /assets/img/term/juan-test-build.jpg }
     decision:
       q: "How can a servant who is never allowed into the hall experience it?"
