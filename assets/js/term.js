@@ -231,20 +231,16 @@ const DOT = v => v === 2 ? '<i class="dt f"></i>' : v === 1 ? '<i class="dt h"><
   const evid = PR.map(p => p.lenses.map(l => l.entries.length));
   const maxE = Math.max(...evid.map(e => e.reduce((a, b) => a + b, 0)));
   const mine = i => ROLES.rows.filter(r => r.v[i] === 2).length, part = i => ROLES.rows.filter(r => r.v[i] === 1).length;
+  const tot = i => evid[i].reduce((x, y) => x + y, 0);
   $('rolegrid').innerHTML = `
-  <div class="card rm rv"><h3>Contribution map</h3>
-    <div class="mx" style="--n:${n}"><span></span>${cols.map((c, i) => `<b class="ch">${esc(c)}</b>`).join('')}
-      ${ROLES.rows.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}
-      <span class="rn tot">Parts I carried</span>${cols.map((c, i) => `<span class="c tot"><b>${mine(i)}</b>${part(i) ? `<em>+${part(i)} shared</em>` : ''}</span>`).join('')}
-    </div>
+  <div class="rm rv"><div class="mx" style="--n:${n}"><span></span>${cols.map(c => `<b class="ch">${esc(c)}</b>`).join('')}
+      ${ROLES.rows.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}</div>
     <p class="lg"><i class="dt f"></i> mine <i class="dt h"></i> part of <i class="dt"></i> team or not mine</p></div>
-  <div class="card rm rv"><h3>Toolkit</h3>
-    <div class="mx" style="--n:${n}"><span></span>${cols.map(c => `<b class="ch">${esc(c)}</b>`).join('')}
-      ${ROLES.tools.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}</div>
-    <p class="lg">Software seen in the project files and recordings.</p></div>
-  <div class="card rm rv"><h3>Evidence on file</h3>
-    <div class="ev">${PR.map((p, i) => `<div class="er"><span class="rn">${esc(p.name)}</span><div class="bar" style="width:${(evid[i].reduce((a, b) => a + b, 0) / maxE * 100).toFixed(1)}%">${p.lenses.map((l, k) => `<span class="s${k}" style="flex:${evid[i][k]}" title="${esc(l.label)}: ${evid[i][k]}"><b>${evid[i][k]}</b></span>`).join('')}</div><span class="tt">${evid[i].reduce((a, b) => a + b, 0)}</span></div>`).join('')}</div>
-    <p class="lg"><i class="sw s0"></i> Frame <i class="sw s1"></i> Rules <i class="sw s2"></i> Presence · images, plates and process films</p></div>`;
+  <div class="ev rv"><p class="k">Evidence on file</p>
+    ${PR.map((p, i) => `<div class="er"><span class="rn">${esc(p.name)}</span><div class="ebar" style="width:${(tot(i) / maxE * 100).toFixed(1)}%">${p.lenses.map((l, k) => `<span class="s${k}" style="flex:${evid[i][k]}" title="${esc(l.label)}: ${evid[i][k]}"></span>`).join('')}</div><span class="etot">${tot(i)}</span></div>`).join('')}
+    <p class="lg"><i class="sw s0"></i> Frame <i class="sw s1"></i> Rules <i class="sw s2"></i> Presence</p>
+    <p class="k tls">Tools</p>
+    ${cols.map((c, i) => `<p class="tools"><b>${esc(c)}</b> ${esc(ROLES.tools.filter(t => t.v[i]).map(t => t.label).join(', '))}</p>`).join('')}</div>`;
 }
 
 /* ---------- long read: one board per project ---------- */
@@ -270,18 +266,17 @@ const needsViewer = [];
       <header class="ph rv"><span class="no">${ROMAN[i] || i + 1}.</span><h2>${esc(p.name)}</h2><ul class="meta"><li>${esc(p.category)}</li><li>${esc(p.year)}</li>${st.status ? `<li>${esc(st.status)}</li>` : ''}</ul></header>
       <div class="hero rv">${hero}</div>
       <div class="board rv">
-        <div class="card c-brief"><h3>Brief</h3><p class="ser">${esc(st.brief || p.summary)}</p><p class="tag">${esc(p.tagline)}</p></div>
-        <div class="card c-seat"><h3>My seat</h3>
-          <ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          ${team.members.length ? `<div class="team"><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p>1 of ${team.members.length} · ${esc(team.studio || '')}</p><p class="nm">${team.members.map(esc).join(', ')}</p></div>` : ''}
-          <dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl></div>
-        <div class="card c-proc"><h3>Process and where I sit in it</h3>
-          <ol class="spine">${pipe.map(x => `<li class="${x.mine ? 'mine' : ''}"><i></i><b>${esc(x.step)}${x.mine ? `<em>${esc(x.tag || 'Mine')}</em>` : ''}</b><span>${esc(x.text)}</span></li>`).join('')}</ol></div>
-        ${dec ? `<div class="card c-dec${st.outcome ? '' : ' wide'}"><h3>Key decision</h3><p class="q">${esc(dec.q)}</p>
-          <div class="br"><span class="stem"></span><div class="opts">${dec.options.map(o => `<div class="op ${o.chosen ? 'ch' : ''}"><b>${esc(o.k)}</b>${esc(o.t)}</div>`).join('')}</div></div>
-          <p class="why"><b>Why.</b> ${esc(dec.why)}</p><p class="why"><b>Result.</b> ${esc(dec.result)}</p></div>` : `<div class="card c-dec wide"><h3>Where it stands</h3><ul class="out">${(st.outcome || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`}
-        ${dec && st.outcome ? `<div class="card c-out"><h3>Outcome</h3><ul class="out">${st.outcome.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-        ${models ? `<div class="card c-3d"><h3>3D models</h3><div class="slots">${models}</div></div>` : ''}
+        <div class="bt"><p class="ser">${esc(st.brief || p.summary)}</p>
+          <ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="dg">
+          ${team.members.length ? `<div class="team"><p class="k">Team</p><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${team.members.length} · ${esc(team.studio || '')}</p></div>` : ''}
+          <div class="pr"><p class="k">Process · <i class="sq"></i> my part</p>
+            <ol class="spine">${pipe.map(x => `<li class="${x.mine ? 'mine' : ''}" title="${esc(x.text)}"><i></i>${esc(x.step)}</li>`).join('')}</ol></div>
+          ${dec ? `<div class="dc"><p class="k">Key decision</p><p class="q">${esc(dec.q)}</p>
+            <div class="opts">${dec.options.map(o => `<span class="op ${o.chosen ? 'ch' : ''}"><b>${esc(o.k)}</b>${esc(o.t)}</span>`).join('')}</div>
+            <p class="why">${esc(dec.why)}</p></div>` : `<div class="dc"><p class="k">Where it stands</p><ul class="out">${(st.outcome || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`}
+        </div>
+        ${models ? `<div class="slots">${models}</div>` : ''}
       </div>
       ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)}</h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
         <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
