@@ -31,14 +31,14 @@ projects:
     team: { studio: Spilled Milk Studio, members: [Aaron Han, Yingchu Liu, Adithi Shenoy, Reem (Ryma) Alshatti, Ana Bolintineanu] }
     mine: [3D animation, Camera shooting, "Post-production: keying and roto, colour, compositing"]
     pipeline:
-      - { step: Research, text: "Visited and documented the Frankfurt Kitchen, designed in 1926 by Margarete Schütte-Lihotzky to make the kitchen a highly functional space for housewives.", mine: false }
-      - { step: Theme and look, text: "The woman-in-the-kitchen stereotype, told through a retro-futurist look built from mid-century sci-fi illustration.", mine: false }
-      - { step: Storyboard and script, text: "Storyboard and script proposal, adjusted frame by frame.", mine: false }
-      - { step: 3D set and assets, text: "The kitchen model, an appliance asset library and test renders.", mine: true }
-      - { step: Filming, text: "Green-screen shoots with the performer in costume.", mine: true, tag: Camera }
-      - { step: Keying and roto, text: "Separating the performer from the stage so she can be placed inside the 3D kitchen.", mine: true }
-      - { step: Colour and compositing, text: "Matching the performer to the set and compositing the layers.", mine: true }
-      - { step: Sound, text: "Voice edit and audio timeline tests.", mine: false }
+      - { step: Research, text: "Visited and documented the Frankfurt Kitchen, designed in 1926 by Margarete Schütte-Lihotzky to make the kitchen a highly functional space for housewives.", mine: false, img: /assets/img/term/mum/frankfurt-archive.jpg }
+      - { step: Theme and look, text: "The woman-in-the-kitchen stereotype, told through a retro-futurist look built from mid-century sci-fi illustration.", mine: false, img: /assets/img/term/mum/retro-moodboard.jpg }
+      - { step: Storyboard and script, text: "Storyboard and script proposal, adjusted frame by frame.", mine: false, img: /assets/img/term/mum/storyboard-photoshop.jpg }
+      - { step: 3D set and assets, text: "The kitchen model, an appliance asset library and test renders.", mine: true, img: /assets/img/term/mum/kitchen-3d.jpg }
+      - { step: Filming, text: "Green-screen shoots with the performer in costume.", mine: true, tag: Camera, img: /assets/img/term/mum/filming-days.jpg }
+      - { step: Keying and roto, text: "Separating the performer from the stage so she can be placed inside the 3D kitchen.", mine: true, img: /assets/img/term/mum-post-keying.jpg }
+      - { step: Colour and compositing, text: "Matching the performer to the set and compositing the layers.", mine: true, img: /assets/img/term/mum/screen-test.jpg }
+      - { step: Sound, text: "Voice edit and audio timeline tests.", mine: false, img: /assets/img/term/mum/sound.jpg }
     outcome: ["Short film in production", "Storyboard, 3D set and assets, screen test and audio test completed"]
     models:
       - { title: The kitchen set, need: "The full 3D Frankfurt-style kitchen as one scene (the six-view plate), with materials baked.", src: "", poster: "" }
@@ -51,13 +51,13 @@ projects:
     team: { studio: Mini Studio, members: [Aaron Han, Ben, Jade, Serena, Sharon] }
     mine: [3D models of the palace and its levels, "Level design: route studies for The Fall and The Crossing", Unreal Engine Blueprints]
     pipeline:
-      - { step: Architectural research, text: "Capitol plan, palace sections and the V&A model: hierarchy, walls and circulation, ramps and pools, sunlight and shadow.", mine: false }
-      - { step: Puzzle references, text: "How Monument Valley, Manifold Garden, Gorogoa, Viewfinder, Superliminal and Baba Is You turn space into rules.", mine: false }
-      - { step: Research synthesis, text: "Hierarchy to gravity, walls to rotation, ramps and pools to water movement, sunlight to conditions.", mine: false }
-      - { step: Concept, text: "What if the player were not human? Raj Bhavan’s rainwater systems led to a raindrop.", mine: false }
-      - { step: Core loop and Blueprints, text: "Observe the route, rotate the maze or the site, flow downwards, survive or retry, scripted in Blueprints.", mine: true }
-      - { step: Level design, text: "Level 01 The Fall (indoor, vertical rotation) and Level 02 The Crossing (outdoor, horizontal rotation), with route studies.", mine: true }
-      - { step: Whitebox and water, text: "Whitebox, materials and water VFX built in Unreal Engine.", mine: true }
+      - { step: Architectural research, text: "Capitol plan, palace sections and the V&A model: hierarchy, walls and circulation, ramps and pools, sunlight and shadow.", mine: false, img: /assets/img/term/unm/spatial-analysis.jpg }
+      - { step: Puzzle references, text: "How Monument Valley, Manifold Garden, Gorogoa, Viewfinder, Superliminal and Baba Is You turn space into rules.", mine: false, img: /assets/img/term/unm/game-references.jpg }
+      - { step: Research synthesis, text: "Hierarchy to gravity, walls to rotation, ramps and pools to water movement, sunlight to conditions.", mine: false, img: /assets/img/term/unm/synthesis-sketches.jpg }
+      - { step: Concept, text: "What if the player were not human? Raj Bhavan’s rainwater systems led to a raindrop.", mine: false, img: /assets/img/term/unm/final-concept.jpg }
+      - { step: Core loop and Blueprints, text: "Observe the route, rotate the maze or the site, flow downwards, survive or retry, scripted in Blueprints.", mine: true, img: /assets/img/term/unm/rotation-rule.jpg }
+      - { step: Level design, text: "Level 01 The Fall (indoor, vertical rotation) and Level 02 The Crossing (outdoor, horizontal rotation), with route studies.", mine: true, img: /assets/img/term/unm/route-studies.jpg }
+      - { step: Whitebox and water, text: "Whitebox, materials and water VFX built in Unreal Engine.", mine: true, img: /assets/img/term/unm/ue-whitebox.jpg }
     decision:
       q: "What body should the player inhabit?"
       options: [{ k: A, t: "A human visitor walking the palace", chosen: false }, { k: B, t: "A raindrop moving through it", chosen: true }]
@@ -75,12 +75,12 @@ projects:
     team: { studio: Daydreamer Studio, members: [Aaron Han, Leo, Maxine, Peiyi, Yanqi] }
     mine: [3D models and banquet-hall levels, Unreal Engine Blueprints, "Path implementation and VR testing", "Part of the story and shot design"]
     pipeline:
-      - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false }
-      - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false }
-      - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true }
-      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints }
-      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true }
-      - { step: Paths and VR testing, text: "Camera paths implemented, then monoscopic and stereoscopic renders tested in a headset.", mine: true }
+      - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false, img: /assets/img/rhapsody/rhapsody-01.jpg }
+      - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false, img: /assets/img/rhapsody/rhapsody-06.jpg }
+      - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true, img: /assets/img/rhapsody/rhapsody-08.jpg }
+      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints, img: /assets/img/rhapsody/rhapsody-12.jpg }
+      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true, img: /assets/img/rhapsody/rhapsody-13.jpg }
+      - { step: Paths and VR testing, text: "Camera paths implemented, then monoscopic and stereoscopic renders tested in a headset.", mine: true, img: /assets/img/term/juan-test-build.jpg }
     decision:
       q: "How can a servant who is never allowed into the hall experience it?"
       options: [{ k: A, t: "One human viewpoint", chosen: false }, { k: B, t: "Borrowed viewpoints that change as he climbs", chosen: true }]

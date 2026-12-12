@@ -260,7 +260,7 @@ const needsViewer = [];
       : `<img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">${yt ? `<a class="lk" href="${esc(p.video)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}`;
     const facts = [['Role', list(p.role).join(' · ')], ['Tools', p.tools], ['Deliverables', p.deliverables]].filter(f => f[1]);
     const team = st.team || { members: [] };
-    const pipe = st.pipeline || [];
+    const pipe = (st.pipeline || []).map(x => { const base = String(x.img || '').split('/').pop(); const d = days.findIndex(([a, b, c]) => a === i && String((PR[a].lenses[b].entries[c].img || '')).split('/').pop() === base); return { ...x, day: d }; });
     const dec = st.decision;
     const models = (st.models || []).map((m, k) => {
       if (m.src) needsViewer.push(1);
@@ -272,16 +272,23 @@ const needsViewer = [];
       <div class="hero rv">${hero}</div>
       <div class="board rv">
         <div class="bt"><p class="ser">${esc(st.brief || p.summary)}</p>
-          <ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div class="dg">
-          ${team.members.length ? `<div class="team"><p class="k">Team</p><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${team.members.length} · ${esc(team.studio || '')}</p></div>` : ''}
-          <div class="pr"><p class="k">Process · <i class="sq"></i> my part</p>
-            <ol class="spine">${pipe.map(x => `<li class="${x.mine ? 'mine' : ''}" title="${esc(x.text)}"><i></i>${esc(x.step)}</li>`).join('')}</ol></div>
-          ${dec ? `<div class="dc"><p class="k">Key decision</p><p class="q">${esc(dec.q)}</p>
-            <div class="opts">${dec.options.map(o => `<span class="op ${o.chosen ? 'ch' : ''}"><b>${esc(o.k)}</b>${esc(o.t)}</span>`).join('')}</div>
-            <p class="why">${esc(dec.why)}</p></div>` : `<div class="dc"><p class="k">Where it stands</p><ul class="out">${(st.outcome || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`}
+          <div><p class="k">What I did</p><ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          ${team.members.length ? `<div class="who"><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${team.members.length} · ${esc(team.studio || '')}</p></div>` : ''}</div></div>
+        <section class="jr" aria-label="Design journey of ${esc(p.name)}"><nav class="pbar" aria-label="Steps"><span class="pk">Pipeline</span>${pipe.map((x, k) => `<a class="ps ${x.mine ? 'mine' : ''} ${k ? '' : 'on'}" href="#" data-k="${k}"><i></i><span>${esc(x.step)}</span></a>`).join('')}</nav><div class="jr-in">
+          <div class="jr-l"><h3 class="jt">Design journey <span class="jk"><i class="sq"></i> my part <i class="sq g"></i> team</span></h3>
+            <ol class="st">${pipe.map((x, k) => `<li class="stg ${x.mine ? 'mine' : ''}" data-k="${k}"><figure class="orb"><img src="${esc(abs(x.img))}" alt="${esc(x.step)}" loading="lazy" decoding="async"></figure>
+              <div class="stx"><h4><span class="no">Step ${k + 1}${x.day >= 0 ? ` · <a class="oc" href="#top" data-n="${x.day}" title="Open calendar day ${pad(x.day + 1)}">Cal. ${pad(x.day + 1)}</a>` : ''}</span>${esc(x.step)}</h4><p>${esc(x.text)}</p>${x.mine ? `<em class="mt"><i class="sq"></i>My part${x.tag ? ' · ' + esc(x.tag) : ''}</em>` : ''}</div></li>`).join('')}</ol></div>
+          <div class="jr-big" aria-hidden="true">${pipe.map((x, k) => `<figure class="bg${k ? '' : ' on'}"><img src="${esc(abs(x.img))}" alt="" loading="lazy" decoding="async"><figcaption>Step ${k + 1} · ${esc(x.step)}</figcaption></figure>`).join('')}</div>
+          <svg class="jr-path" aria-hidden="true"></svg>
+        </div></section>
+        <div class="endrow">
+          ${dec ? `<div class="fk"><p class="k">Key decision</p><h4 class="fq">${esc(dec.q)}</h4>
+            <div class="fo"><svg class="fan" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">${dec.options.map((o, k) => `<path class="${o.chosen ? 'ch' : ''}" d="M0 50 C30 50 30 ${k ? 75 : 25} 60 ${k ? 75 : 25}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+              <div class="fb-l">${dec.options.map(o => `<div class="fb ${o.chosen ? 'ch' : ''}"><b>${esc(o.k)}</b><span>${esc(o.t)}</span>${o.chosen ? '<em>chosen</em>' : ''}</div>`).join('')}</div></div>
+            <p class="fw"><b>Why.</b> ${esc(dec.why)}</p><p class="fw"><b>Result.</b> ${esc(dec.result)}</p></div>` : ''}
+          ${(st.outcome || []).length ? `<div class="oc2"><p class="k">${dec ? 'Where it ends up' : 'Where it stands'}</p><ul class="out">${st.outcome.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         </div>
-        ${models ? `<div class="slots">${models}</div>` : ''}
+        ${models ? `<div class="mdl"><p class="k">3D models</p><div class="slots">${models}</div></div>` : ''}
       </div>
       ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
         <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
@@ -289,6 +296,44 @@ const needsViewer = [];
     </article>`;
   }).join('');
   if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
+}
+
+/* ---------- journeys: a pipeline bar that follows you, and loose short strokes that trail from one step to the next ---------- */
+{
+  const J = [...document.querySelectorAll('.jr')].map((el, ji) => ({ el, ji, inn: el.querySelector('.jr-in'), svg: el.querySelector('.jr-path'), li: [...el.querySelectorAll('.stg')], bg: [...el.querySelectorAll('.bg')], ps: [...el.querySelectorAll('.ps')], seg: [], on: -1 }));
+  const rng = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const NS = 'http://www.w3.org/2000/svg';
+  const build = j => {
+    const r0 = j.inn.getBoundingClientRect(); if (!r0.width) return;
+    const rnd = rng(7919 * (j.ji + 3)); j.svg.innerHTML = ''; j.seg = [];
+    const C = j.li.map(l => { const r = l.querySelector('.orb').getBoundingClientRect(); return { x: r.left - r0.left + r.width / 2, y: r.top - r0.top + r.height / 2, r: r.width / 2 }; });
+    for (let i = 0; i < C.length - 1; i++) {
+      const a = C[i], b = C[i + 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      let t = a.r + 16 + rnd() * 26; const end = L - b.r - 16;
+      while (t < end - 8) {
+        const len = Math.min(8 + rnd() * 36, end - t), off = (rnd() - .5) * 10, ang = (rnd() - .5) * .22, ca = Math.cos(ang), sa = Math.sin(ang);
+        const vx = ux * ca - uy * sa, vy = ux * sa + uy * ca, x1 = a.x + ux * t - uy * off, y1 = a.y + uy * t + ux * off;
+        const ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1)); ln.setAttribute('x2', (x1 + vx * len).toFixed(1)); ln.setAttribute('y2', (y1 + vy * len).toFixed(1));
+        ln.setAttribute('stroke-width', (.8 + rnd() * .8).toFixed(2)); j.svg.appendChild(ln); j.seg.push({ ln, y: y1, on: false });
+        t += len + 12 + rnd() * 44;
+      }
+    }
+  };
+  const tick = () => {
+    const vh = innerHeight;
+    J.forEach(j => {
+      const r = j.el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const ri = j.inn.getBoundingClientRect(), line = vh * .62;
+      j.seg.forEach(s => { const on = ri.top + s.y < line; if (on !== s.on) { s.on = on; s.ln.classList.toggle('v', on); } });
+      let best = 0, bd = 1e9; j.li.forEach((l, k) => { const q = l.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - vh * .5); if (dd < bd) { bd = dd; best = k; } });
+      if (best !== j.on) { j.on = best; j.li.forEach((l, k) => l.classList.toggle('on', k === best)); j.bg.forEach((b, k) => b.classList.toggle('on', k === best)); j.ps.forEach((b, k) => b.classList.toggle('on', k === best)); }
+    });
+  };
+  J.forEach(j => j.ps.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); const q = j.li[k].getBoundingClientRect(); scrollTo({ top: scrollY + q.top + q.height / 2 - innerHeight * .5, behavior: 'smooth' }); })));
+  const rebuild = () => { J.forEach(build); J.forEach(j => { j.on = -1; }); tick(); };
+  if (window.ResizeObserver) { const ro = new ResizeObserver(rebuild); J.forEach(j => ro.observe(j.inn)); }
+  addEventListener('resize', rebuild); addEventListener('load', rebuild); addEventListener('scroll', tick, { passive: true }); rebuild();
 }
 
 /* ---------- the three lenses across the term ---------- */
