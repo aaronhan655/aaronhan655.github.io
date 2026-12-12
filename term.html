@@ -225,7 +225,7 @@ projects:
 {%- endcapture -%}
 <script id="term-data" type="application/json">{{ term_json }}</script>
 
-<div class="nav"><a href="#top">Aaron Han</a><a href="#index">Index</a><a href="#roles">Roles</a><a href="#read">Long read</a><a href="#lenses-sec">Lenses</a><a href="{{ '/' | relative_url }}">Portfolio ↗</a></div>
+<div class="nav" id="nav"><a href="#top" data-s="top">Aaron Han</a><a href="#roles" data-s="roles">Roles</a><a href="#read" data-s="read">Projects</a><a href="#lenses-sec" data-s="lenses-sec">Lenses</a><a href="#index" data-s="index">Index</a><a href="{{ '/' | relative_url }}">Portfolio ↗</a></div>
 
 <section class="stage" id="top">
   <div class="lp" id="lp">
@@ -233,6 +233,7 @@ projects:
       <div class="wh" id="wh0" aria-label="Project wheel"></div><div class="wh" id="wh1" aria-label="Lens wheel"></div><div class="wh" id="wh2" aria-label="Entry wheel"></div>
     </div>
     <div class="dl"></div>
+    <div class="me" id="me"></div>
   </div>
   <div class="rp" id="rp">
     <div class="sv" id="sv">
@@ -245,24 +246,20 @@ projects:
       <div class="rl" id="ruler" aria-label="Day scale, drag sideways"><div class="rt" id="rt"></div><div class="cm"></div></div>
       <div class="tx"><div class="tick"><span id="dn"></span><u id="infoBtn" role="button" tabindex="0">Info</u></div><div class="fm" id="fm"></div></div>
       <div class="cap" id="cap"></div>
+      <div class="ml" id="ml"></div>
     </div>
   </div>
 </section>
 
-<section class="sec wrap" id="index">
-  <div class="sh"><span>Index</span><span id="idxSub"></span></div>
-  <div class="rows" id="rows"></div>
-</section>
-
 <section class="sec wrap" id="roles">
   <div class="sh"><span>Roles and contribution</span><span>Where my hands were</span></div>
-  <p class="lede">Three projects, three studios of five. A quick key to which parts of each project I carried, and how much evidence sits behind each lens.</p>
+  <p class="lede">Three projects, three studios of five. A quick key to which parts of each project I carried, and how much evidence sits behind each lens. The same role card follows the calendar above.</p>
   <div class="rolegrid" id="rolegrid"></div>
 </section>
 
 <section class="sec wrap" id="read">
-  <div class="sh"><span>The long read</span><span>Frame · Rules · Presence</span></div>
-  <p style="max-width:56ch;color:var(--mute)">One term, three projects. The same material told straight through, one project at a time, with every lens and every image in order.</p>
+  <div class="sh"><span>Projects</span><span>Frame · Rules · Presence</span></div>
+  <p style="max-width:56ch;color:var(--mute)">One term, three projects. Each one starts with what it is and what I did, then walks through Frame, Rules and Presence in order. “Open in calendar” puts the wheels back on that moment.</p>
   <div id="pjs"></div>
 </section>
 
@@ -270,6 +267,10 @@ projects:
   <div class="sh"><span>One lens, three projects</span><span>Term one, 2026</span></div>
   <div class="lenses rv" id="lenses"></div>
   <div class="cl"><blockquote class="rv">Across a game, a short film and a VR experience, my focus shifted from what a scene shows to what it asks a body to do.</blockquote></div>
+</section>
+<section class="sec wrap" id="index">
+  <div class="sh"><span>Index · every day of the calendar</span><span id="idxSub"></span></div>
+  <div class="rows" id="rows"></div>
 </section>
 <footer><span>Aaron Han · Interaction &amp; Game Designer · {{ site.email }}</span><span><a href="{{ '/semester.html' | relative_url }}">Term review ↗</a> · <a href="{{ '/' | relative_url }}">Full portfolio ↗</a></span></footer>
 <img id="peek" alt="" aria-hidden="true">

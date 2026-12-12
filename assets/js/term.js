@@ -122,8 +122,9 @@ function paintRuler() {
   if (a !== lastTick) { lastTick = a; ticks.forEach(n => n.classList.toggle('on', +n.dataset.i === a)); }
 }
 
+const PERSON = on => `<svg viewBox="0 0 20 44" class="pp ${on ? 'mi' : ''}" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M3 18h14l1.5 15h-3.5v10h-4.5v-10h-1v10H5V33H1.5z"/></svg>`;
 /* ---------- info ---------- */
-let lastKey = '', lastPL = '0.0', infoOpen = false;
+let lastKey = '', lastPL = '0.0', infoOpen = false, lastProj = -1;
 const lensLine = (p, li) => p.lenses.map((l, i) => `<b class="${i === li ? 'on' : ''}">${esc(l.label)}</b>`).join(' / ');
 function update() {
   const s = sel(), p = PR[s[0]], l = p.lenses[s[1]], it = l.entries[s[2]], n = dayOf(s) + 1;
@@ -132,6 +133,11 @@ function update() {
   $('dn').textContent = `[${pad(n)}/${N}]`; $('ctr').textContent = `${pad(n)}/${N}`;
   $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = Day ${pad(n)}`;
   $('cap').textContent = (it.vid ? '▶ ' : '') + it.cap;
+  if (s[0] !== lastProj) {
+    lastProj = s[0]; const st = p.study || {}, mine = st.mine || [], tm = (st.team || {}).members || [];
+    $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}</p><ul class="mine">${mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${tm.length ? `<div class="pps">${tm.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${tm.length} · ${esc(st.team.studio || '')}</p>` : ''}<p class="hint">Turn a wheel or slide the pictures. Scroll for roles and projects ↓</p>`;
+    $('ml').innerHTML = `<b>My part</b> ${mine.map(esc).join(' · ')}${tm.length ? ` <span>· 1 of ${tm.length}</span>` : ''}`;
+  }
   $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
 }
 function commit() {
@@ -218,8 +224,8 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
     h += `<a class="row${e === 0 && l === 0 && p ? ' first' : ''}" href="#top" data-n="${n}" data-img="${esc(it.img)}"><span>${pad(n + 1)}</span><span>${esc(P.name)}</span><span>${esc(L.label)}</span><span class="t">${esc(it.cap)}</span></a>`;
   });
   $('rows').innerHTML = h;
-  $('idxSub').textContent = `${N} days · tap a row to set the wheels`;
-  $('rows').addEventListener('click', ev => { const r = ev.target.closest('.row'); if (!r) return; ev.preventDefault(); goDay(+r.dataset.n); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('idxSub').textContent = `${N} days · tap a row to jump the calendar there`;
+  document.addEventListener('click', ev => { const r = ev.target.closest('.row,.oc'); if (!r) return; ev.preventDefault(); goDay(+r.dataset.n); scrollTo({ top: 0, behavior: 'smooth' }); });
   $('rows').addEventListener('pointermove', ev => { const r = ev.target.closest('.row'); if (!r || ev.pointerType === 'touch') { peek.style.opacity = 0; return; } if (peek.dataset.s !== r.dataset.img) { peek.src = r.dataset.img; peek.dataset.s = r.dataset.img; } peek.style.opacity = 1; peek.style.transform = `translate(${Math.min(ev.clientX + 24, innerWidth - 250)}px,${Math.max(8, ev.clientY - 80)}px)`; });
   $('rows').addEventListener('pointerleave', () => peek.style.opacity = 0);
 }
@@ -244,7 +250,6 @@ const DOT = v => v === 2 ? '<i class="dt f"></i>' : v === 1 ? '<i class="dt h"><
 }
 
 /* ---------- long read: one board per project ---------- */
-const PERSON = on => `<svg viewBox="0 0 20 44" class="pp ${on ? 'me' : ''}" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M3 18h14l1.5 15h-3.5v10h-4.5v-10h-1v10H5V33H1.5z"/></svg>`;
 const CUBE = '<svg viewBox="0 0 64 64" class="cube" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>';
 const needsViewer = [];
 {
@@ -263,7 +268,7 @@ const needsViewer = [];
         : `<div class="ph3">${CUBE}<span>Model slot ${pad(k + 1)}</span></div>`}<div class="sc"><b>${esc(m.title)}</b><span>${m.src ? 'Drag to orbit' : esc(m.need)}</span></div></div>`;
     }).join('');
     return `<article class="pj" id="${esc(p.key)}">
-      <header class="ph rv"><span class="no">${ROMAN[i] || i + 1}.</span><h2>${esc(p.name)}</h2><ul class="meta"><li>${esc(p.category)}</li><li>${esc(p.year)}</li>${st.status ? `<li>${esc(st.status)}</li>` : ''}</ul></header>
+      <header class="ph rv"><span class="no">${ROMAN[i] || i + 1}.</span><h2>${esc(p.name)}</h2><ul class="meta"><li>${esc(p.category)}</li><li>${esc(p.year)}</li>${st.status ? `<li>${esc(st.status)}</li>` : ''}<li><a class="oc" href="#top" data-n="${dayIndex(i, 0, 0)}">Open in calendar ↑</a></li></ul></header>
       <div class="hero rv">${hero}</div>
       <div class="board rv">
         <div class="bt"><p class="ser">${esc(st.brief || p.summary)}</p>
@@ -278,7 +283,7 @@ const needsViewer = [];
         </div>
         ${models ? `<div class="slots">${models}</div>` : ''}
       </div>
-      ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)}</h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
+      ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
         <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
@@ -292,6 +297,9 @@ const needsViewer = [];
   $('lenses').innerHTML = names.map((nm, li) => `<div><div class="w">${esc(nm)}</div>${PR.map(p => { const l = p.lenses[li]; return l ? `<p><b>${esc(p.name)}.</b> <a href="#${esc(p.key)}-${esc(l.key)}">${esc(l.title)}</a></p>` : ''; }).join('')}</div>`).join('');
 }
 
+const navLinks = [...document.querySelectorAll('#nav a[data-s]')], navSecs = navLinks.map(a => $(a.dataset.s));
+const markNav = () => { let c = 0; navSecs.forEach((e, i) => { if (e && e.getBoundingClientRect().top < innerHeight * .4) c = i; }); navLinks.forEach((a, i) => a.classList.toggle('cur', i === c)); };
+addEventListener('scroll', markNav, { passive: true }); markNav();
 const navEl = document.querySelector('.nav'); const onS = () => navEl.classList.toggle('solid', scrollY > innerHeight * .7); addEventListener('scroll', onS, { passive: true }); onS();
 /* ---------- boot ---------- */
 readSlot(); addEventListener('resize', () => { readSlot(); layoutRuler(); paintWheels(); paintStrip(); paintRuler(); });
