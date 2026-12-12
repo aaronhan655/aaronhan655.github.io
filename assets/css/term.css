@@ -304,3 +304,45 @@ footer a{color:var(--ink)}
 .jr-path line.v{opacity:.85}
 .stx .no .oc{margin:0;color:inherit;border-bottom-color:transparent}.stx .no .oc:hover{color:var(--acc);border-color:var(--acc)}
 @media(max-width:700px){.pk{display:none}.pbar{margin-left:118px}.ps span{display:none}.ps.on span{display:block;position:absolute;left:118px;top:36px;max-width:60vw}}
+
+/* ====== one visual system ======
+   serif (IBM Plex Serif) = everything you read; mono = the instrument layer (calendar, labels, numbers);
+   one soft grey-to-white wash across the whole page, no boxes, thin rules only where a list needs them. */
+:root{--wash:linear-gradient(90deg,#e3e2de 0%,#eeede9 30%,#f9f9f7 64%,#fff 100%)}
+html{background:#fff}
+body{background:var(--wash);font:15px/1.75 var(--serif);letter-spacing:0}
+.stage,.nav,.sh,footer,.k,.oc,.meta,.hero .lk,.lg{font-family:var(--mono)}
+.stage{font-size:12.5px;line-height:1.6;letter-spacing:.01em}
+.lp{background:transparent}
+.rp{background:#e7e6e2}
+.rb{background:rgba(250,250,249,.92)}
+.nav.solid{background:rgba(250,250,249,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;padding:8px 12px}
+.me{background:linear-gradient(to bottom,rgba(233,232,228,0),rgba(233,232,228,.97) 42px)}
+.ml{font-family:var(--serif);font-size:13px}
+.jr::before{display:none}
+.jr{padding:clamp(36px,5vw,72px) 0}
+.sh{font-size:12px}
+.lede{font:400 clamp(15px,1.3vw,17px)/1.75 var(--serif);color:#55554f;max-width:58ch;margin:0 0 clamp(26px,3vw,44px)}
+/* my role */
+.rolegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px);font:inherit}
+.rcol h3{font:700 clamp(22px,2.4vw,32px)/1.1 var(--serif);text-transform:none;color:var(--ink);margin:6px 0 18px;letter-spacing:-.01em}
+.rcol h3 a{text-decoration:none}.rcol h3 a:hover{color:var(--acc)}
+.rcol .mine{font-size:15px}
+.rcol .who{margin-top:18px}
+/* index, lenses, closing line, bridge: same voice */
+.row{font:15px/1.5 var(--serif);text-transform:none;align-items:baseline}
+.row span:nth-child(1),.row span:nth-child(3){font:11px var(--mono);text-transform:uppercase;color:#8d8d8a;letter-spacing:.04em}
+.row span:nth-child(2){font-weight:600}.row .t{color:#55554f}
+.lenses{border-top:1px solid var(--ink)}
+.lenses .w{font:700 clamp(26px,3vw,40px)/1 var(--serif);letter-spacing:-.01em;text-transform:uppercase}
+.lenses p{font:15px/1.7 var(--serif)}.lenses p b{font-weight:600}
+.cl blockquote{font:italic 400 clamp(22px,2.6vw,36px)/1.35 var(--serif);letter-spacing:-.005em;max-width:28ch}
+.bridge{font:italic 400 16px/1.7 var(--serif);color:#34342f;border-top:0}
+.lens-row h3{font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8d8d8a}
+.hero{background:#e7e6e2}
+/* brush strokes between steps: bending, swelling, thinning; some short and fine, some with a dot */
+.jr-path .sk{fill:#3b3b38;opacity:0;transition:opacity .9s ease}
+.jr-path .sk.f{fill:#6b6b67}.jr-path .sk.d{fill:#3b3b38}
+.jr-path .sk.v{opacity:.88}.jr-path .sk.f.v{opacity:.75}
+.jr-path line{display:none}
+@media(max-width:900px){.rolegrid{grid-template-columns:1fr}}

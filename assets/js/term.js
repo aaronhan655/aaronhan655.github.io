@@ -230,24 +230,13 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
   $('rows').addEventListener('pointerleave', () => peek.style.opacity = 0);
 }
 
-/* ---------- roles: contribution matrix, toolkit, evidence bars ---------- */
-const DOT = v => v === 2 ? '<i class="dt f"></i>' : v === 1 ? '<i class="dt h"></i>' : '<i class="dt"></i>';
-{
-  const cols = ROLES.projects, n = cols.length;
-  const evid = PR.map(p => p.lenses.map(l => l.entries.length));
-  const maxE = Math.max(...evid.map(e => e.reduce((a, b) => a + b, 0)));
-  const mine = i => ROLES.rows.filter(r => r.v[i] === 2).length, part = i => ROLES.rows.filter(r => r.v[i] === 1).length;
-  const tot = i => evid[i].reduce((x, y) => x + y, 0);
-  $('rolegrid').innerHTML = `
-  <div class="rm rv"><div class="mx" style="--n:${n}"><span></span>${cols.map(c => `<b class="ch">${esc(c)}</b>`).join('')}
-      ${ROLES.rows.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}</div>
-    <p class="lg"><i class="dt f"></i> mine <i class="dt h"></i> part of <i class="dt"></i> team or not mine</p></div>
-  <div class="ev rv"><p class="k">Evidence on file</p>
-    ${PR.map((p, i) => `<div class="er"><span class="rn">${esc(p.name)}</span><div class="ebar" style="width:${(tot(i) / maxE * 100).toFixed(1)}%">${p.lenses.map((l, k) => `<span class="s${k}" style="flex:${evid[i][k]}" title="${esc(l.label)}: ${evid[i][k]}"></span>`).join('')}</div><span class="etot">${tot(i)}</span></div>`).join('')}
-    <p class="lg"><i class="sw s0"></i> Frame <i class="sw s1"></i> Rules <i class="sw s2"></i> Presence</p>
-    <p class="k tls">Tools</p>
-    ${cols.map((c, i) => `<p class="tools"><b>${esc(c)}</b> ${esc(ROLES.tools.filter(t => t.v[i]).map(t => t.label).join(', '))}</p>`).join('')}</div>`;
-}
+/* ---------- my role: plain words, one column per project ---------- */
+$('rolegrid').innerHTML = PR.map((p, i) => {
+  const st = p.study || {}, tm = (st.team || {}).members || [];
+  return `<article class="rcol rv"><p class="k">${ROMAN[i] || i + 1} · ${esc(p.category || '')}</p><h3><a href="#${esc(p.key)}">${esc(p.name)}</a></h3>
+    <ul class="mine">${(st.mine || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${tm.length ? `<div class="who"><div class="pps">${tm.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${tm.length} · ${esc((st.team || {}).studio || '')}</p></div>` : ''}</article>`;
+}).join('');
 
 /* ---------- long read: one board per project ---------- */
 const CUBE = '<svg viewBox="0 0 64 64" class="cube" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>';
@@ -307,17 +296,31 @@ const needsViewer = [];
     const r0 = j.inn.getBoundingClientRect(); if (!r0.width) return;
     const rnd = rng(7919 * (j.ji + 3)); j.svg.innerHTML = ''; j.seg = [];
     const C = j.li.map(l => { const r = l.querySelector('.orb').getBoundingClientRect(); return { x: r.left - r0.left + r.width / 2, y: r.top - r0.top + r.height / 2, r: r.width / 2 }; });
-    for (let i = 0; i < C.length - 1; i++) {
-      const a = C[i], b = C[i + 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-      let t = a.r + 16 + rnd() * 26; const end = L - b.r - 16;
-      while (t < end - 8) {
-        const len = Math.min(8 + rnd() * 36, end - t), off = (rnd() - .5) * 10, ang = (rnd() - .5) * .22, ca = Math.cos(ang), sa = Math.sin(ang);
-        const vx = ux * ca - uy * sa, vy = ux * sa + uy * ca, x1 = a.x + ux * t - uy * off, y1 = a.y + uy * t + ux * off;
-        const ln = document.createElementNS(NS, 'line');
-        ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1)); ln.setAttribute('x2', (x1 + vx * len).toFixed(1)); ln.setAttribute('y2', (y1 + vy * len).toFixed(1));
-        ln.setAttribute('stroke-width', (.8 + rnd() * .8).toFixed(2)); j.svg.appendChild(ln); j.seg.push({ ln, y: y1, on: false });
-        t += len + 12 + rnd() * 44;
+    const add = (el, y) => { j.svg.appendChild(el); j.seg.push({ ln: el, y, on: false }); };
+    /* a brush-like stroke: bends gently, swells and thins along its length */
+    const stroke = (a, b, t0, t1, bend, wmax, peak, ph) => {
+      const L = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, nx = -uy, ny = ux;
+      const P = (t, o) => [a.x + ux * t + nx * o, a.y + uy * t + ny * o];
+      const p0 = P(t0, 0), p2 = P(t1, 0), p1 = P((t0 + t1) / 2, bend * 2), n = 26, L1 = [], R1 = [];
+      for (let i = 0; i <= n; i++) {
+        const s = i / n, q = [(1 - s) * (1 - s) * p0[0] + 2 * (1 - s) * s * p1[0] + s * s * p2[0], (1 - s) * (1 - s) * p0[1] + 2 * (1 - s) * s * p1[1] + s * s * p2[1]];
+        const tx = 2 * (1 - s) * (p1[0] - p0[0]) + 2 * s * (p2[0] - p1[0]), ty = 2 * (1 - s) * (p1[1] - p0[1]) + 2 * s * (p2[1] - p1[1]), tl = Math.hypot(tx, ty) || 1;
+        const env = Math.pow(Math.sin(Math.PI * Math.pow(s, Math.log(.5) / Math.log(peak))), .9);
+        const w = Math.max(.35, wmax * env * (1 + .22 * Math.sin(s * 9 + ph))) / 2;
+        L1.push([q[0] - ty / tl * w, q[1] + tx / tl * w]); R1.push([q[0] + ty / tl * w, q[1] - tx / tl * w]);
       }
+      const pts = L1.concat(R1.reverse()), el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z'); return [el, p0[1], p2];
+    };
+    for (let i = 0; i < C.length - 1; i++) {
+      const a = C[i], b = C[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y), free0 = a.r + 14, free1 = L - b.r - 14, span = free1 - free0; if (span < 40) continue;
+      const side = rnd() < .5 ? -1 : 1;
+      const t0 = free0 + rnd() * span * .12, t1 = free1 - rnd() * span * .22;
+      const [m, y0, end] = stroke(a, b, t0, t1, side * (8 + rnd() * 22), 2.2 + rnd() * 2.4, .3 + rnd() * .4, rnd() * 6); m.setAttribute('class', 'sk'); add(m, y0);
+      const u0 = free0 + span * (.35 + rnd() * .3), u1 = Math.min(free1, u0 + span * (.2 + rnd() * .25));      /* a shorter, finer companion, off to one side */
+      const [h, hy] = stroke(a, b, u0, u1, -side * (6 + rnd() * 14), .9 + rnd() * .5, .5, rnd() * 6); const off = side * -(9 + rnd() * 9);
+      h.setAttribute('class', 'sk f'); h.setAttribute('transform', `translate(${(off * (b.y - a.y) / L * -1).toFixed(1)} ${(off * (b.x - a.x) / L).toFixed(1)})`); add(h, hy);
+      if (rnd() < .6) { const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('cx', end[0].toFixed(1)); dot.setAttribute('cy', end[1].toFixed(1)); dot.setAttribute('r', (1.6 + rnd() * 1.4).toFixed(1)); dot.setAttribute('class', 'sk d'); add(dot, end[1]); }
     }
   };
   const tick = () => {
