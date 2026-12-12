@@ -498,7 +498,7 @@ projects:
     {%- endfor -%}
     ],"extras":[
     {%- for x in lens.extras -%}
-      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}

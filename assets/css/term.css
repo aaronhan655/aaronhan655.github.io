@@ -387,3 +387,102 @@ body{background:var(--wash);font:15px/1.75 var(--serif);letter-spacing:0}
 footer{margin-top:clamp(48px,6vw,80px)}
 #index{margin-top:clamp(44px,6vw,88px)}
 .sec{padding-top:clamp(44px,6vw,84px)}
+
+/* ===== composition: a lead picture, a few supporting ones, the rest folded; no frames anywhere ===== */
+.grid{display:block}
+.grid>figure,.grid>.cp{margin:0}
+.grid>*+*{margin-top:clamp(56px,7vw,104px)}
+/* single pictures keep to three sizes: big (films, process drawings), a, b */
+.grid .sg{width:100%}
+.grid .sg.big{width:min(100%,980px)}
+.grid .sg.a{width:62%}.grid .sg.b{width:46%;margin-left:auto}
+.grid .sg img,.grid .sg video{width:100%;height:auto;aspect-ratio:auto!important;max-height:80vh;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(12,12,12,.16))}
+.grid .sg video{filter:none;background:#0e0e0e}
+.grid .sg figcaption{margin-top:12px}
+.grid .sg.big figcaption{margin-top:14px}
+@media(max-width:760px){.grid .sg.a,.grid .sg.b{width:100%}}
+
+.cp{position:relative;display:flex;gap:clamp(22px,3.6vw,56px);align-items:stretch;flex-wrap:wrap}
+.cp.fl{flex-direction:row-reverse}
+.cp-p{margin:0;min-width:0}
+.cp-p img{display:block;max-width:100%;height:auto;aspect-ratio:auto!important;background:none!important;filter:drop-shadow(0 14px 18px rgba(12,12,12,.17));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cp-p:hover img{transform:scale(1.015)}
+.cp-p span{display:block;margin-top:8px;font:12px/1.5 var(--serif);color:#77776f;max-width:34ch}
+.cp-h{min-width:0}
+.cp-h .lead img{width:100%;max-height:82vh;object-fit:contain;object-position:left top}
+.cp.fl .cp-h .lead img{object-position:right top}
+.cp-r{min-width:0;display:flex;flex-direction:column;gap:clamp(22px,3vw,40px)}
+.cp-t{display:block;max-width:34ch}
+.cp-t b{display:block;font:400 11px var(--mono);letter-spacing:.06em;color:var(--acc);margin-bottom:8px}
+.cp-t h4{margin:0;font:600 clamp(17px,1.6vw,22px)/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink);text-transform:none}
+.cp-t .gd{display:block;width:64px;height:10px;margin:12px 0 2px;fill:#2e2e2b}
+.cp-t .nt{display:block;margin-top:10px;font:13px/1.65 var(--serif);color:#6a6a64;text-transform:none}
+.cp-s{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,30px)}
+.cp-s .cp-p img{max-height:clamp(170px,22vw,300px);width:auto}
+
+/* side: lead left ~60%, text and supports on the right, supports staggered with a little overlap */
+.cp.side>.cp-h{flex:0 0 clamp(300px,58%,720px)}
+.cp.side>.cp-r{flex:1 1 220px;justify-content:space-between}
+.cp.side .cp-s .q1{align-self:flex-end}
+.cp.side .cp-s .q2{align-self:flex-start;margin-left:-4%}
+/* tall lead: narrower lead, supports sit in two columns beside it */
+.cp.tall>.cp-h{flex:0 0 clamp(220px,34%,420px)}
+.cp.tall>.cp-r{flex:1 1 260px}
+.cp.tall .cp-s{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:clamp(18px,2.4vw,34px)}
+.cp.tall .cp-s .cp-p{flex:0 1 46%}
+.cp.tall .cp-s .q1{margin-top:clamp(20px,4vw,56px)}
+.cp.tall .cp-s .cp-p img{width:100%;max-height:clamp(170px,24vw,320px);object-fit:contain;object-position:left top}
+/* top: a very wide lead across the page; text left, supports to the right underneath, pulled up a little onto the lead's edge */
+.cp.top>.cp-h{flex:0 0 100%}
+.cp.top>.cp-r{flex:1 1 100%;flex-direction:row;align-items:flex-start;gap:clamp(22px,4vw,64px);margin-top:calc(clamp(22px,3.6vw,56px) * -.4)}
+.cp.top .cp-t{flex:0 0 min(30%,300px);padding-top:clamp(18px,2.4vw,30px)}
+.cp.top .cp-s{flex:1;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:clamp(16px,2.4vw,34px)}
+.cp.top .cp-s .cp-p img{max-height:clamp(140px,17vw,240px)}
+.cp.top .cp-s .q1{margin-top:clamp(10px,2vw,28px)}
+.cp.top.k0 .cp-t{flex-basis:100%}
+.cp.fl.top>.cp-r{flex-direction:row-reverse}
+/* the rest, folded */
+.cp-m{flex:0 0 100%}
+.cp-m summary{display:inline-block;cursor:pointer;font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6a6a64;list-style:none;padding:3px 0;border-bottom:1px solid #b9b8b2}
+.cp-m summary::-webkit-details-marker{display:none}
+.cp-m summary:hover{color:var(--acc);border-color:var(--acc)}
+.cp-m[open] summary{color:var(--acc);border-color:var(--acc)}
+.cp-m[open] summary::after{content:" ×"}
+.cp-mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;align-items:start;margin-top:22px}
+.cp-mg .cp-p img{width:100%;max-height:200px;object-fit:contain;object-position:left top;filter:drop-shadow(0 8px 12px rgba(12,12,12,.14))}
+@media(max-width:760px){
+  .cp,.cp.fl{flex-direction:column;gap:22px}
+  .cp.side>.cp-h,.cp.tall>.cp-h,.cp.top>.cp-h{flex:none;width:100%}
+  .cp.top>.cp-r,.cp.fl.top>.cp-r{flex-direction:column;margin-top:0}
+  .cp.top .cp-t{flex:none;padding-top:0}
+  .cp-s,.cp.tall .cp-s,.cp.top .cp-s{flex-direction:row;flex-wrap:wrap;gap:16px;justify-content:flex-start}
+  .cp-s .cp-p{flex:1 1 40%}.cp-s .cp-p img{width:100%;max-height:220px;object-fit:contain;object-position:left top}
+  .cp.side .cp-s .q2{margin-left:0}
+}
+
+/* lens header: statement on the left, reflection on the right */
+.lens-row>h3{margin-bottom:8px}
+.lens-row .lh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,64px);align-items:start}
+.lens-row .lh .stmt{margin:0;max-width:24ch;font-size:clamp(22px,2.6vw,36px);line-height:1.2}
+.lens-row .lh .rf{margin:4px 0 0;max-width:56ch}
+@media(max-width:760px){.lens-row .lh{grid-template-columns:1fr;gap:10px}}
+
+/* team line replaces the figures */
+.nm{margin:12px 0 0;font:11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#8d8d8a}
+.me .nm{margin-top:4px}
+.rcol .nm{margin-top:14px}
+.bt .nm{margin-top:14px}
+
+/* calendar slide: no frame, a lead picture with two supporting ones laid on it */
+.si img.a{inset:auto;width:auto;height:auto;position:absolute;object-fit:contain}
+.si img.hw{left:0;top:0;width:66%;height:100%;object-position:left center}
+.si img.ht{left:0;top:0;width:50%;height:100%;object-position:left center}
+.si img.q{width:32%;height:46%;right:0;object-position:right top;filter:drop-shadow(0 12px 16px rgba(12,12,12,.28))}
+.si img.q0{top:0}
+.si img.q1{bottom:0;right:7%;object-position:right bottom}
+.si img.q.one{top:auto;bottom:0;height:58%;width:36%;right:0;object-position:right bottom}
+.si img.ht~img.q{width:40%}
+.cp-h .lead img{max-height:72vh}
+.cp.top>.cp-h{flex:0 0 100%}
+.cp.top .cp-h .lead img{width:min(100%,1060px)}
+@media(max-width:760px){.cp-h{margin-bottom:6px}.cp-r{gap:20px}.cp-s .cp-p{margin-bottom:4px}}

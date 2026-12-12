@@ -79,7 +79,7 @@ function paintStrip() {
     const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
     if (sl.j !== j) {
       sl.j = j; sl.v = null;
-      sl.si.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
+      sl.si.innerHTML = slideHTML(it);
       sl.sn.textContent = `${pad(mod(j, N) + 1)} · ${PR[p].name}`;
     }
     const th = d * pitch / R, x = R * Math.sin(th), y = R * (1 - Math.cos(th)), sc = 1 - Math.min(a, 1.4) * .07;
@@ -122,28 +122,26 @@ function paintRuler() {
   if (a !== lastTick) { lastTick = a; ticks.forEach(n => n.classList.toggle('on', +n.dataset.i === a)); }
 }
 
-/* loose arrangement of separate pictures: spans follow each picture's shape, offsets vary, nothing is boxed into a sheet */
-const cluster = (parts, seed) => {
-  let z = 9301 + seed * 977; const rnd = () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const wt = q => q.r > 2.2 ? 5 : q.r > 1.5 ? 4 : q.r > .95 ? 3.2 : q.r > .6 ? 2.6 : 2;
-  const rows = []; let cur = [], sum = 0;
-  parts.forEach(q => { const w = wt(q); if (cur.length && sum + w > 12.5) { rows.push(cur); cur = []; sum = 0; } cur.push({ q, w }); sum += w; });
-  if (cur.length) rows.push(cur);
-  let h = '', n = 0;
-  rows.forEach((row, ri) => {
-    const tot = row.reduce((a, x) => a + x.w, 0), last = ri === rows.length - 1;
-    let span; if (row.length === 1) span = [Math.max(4, Math.min(8, Math.round(row[0].w * 1.6)))];
-    else { const want = last && tot < 8 ? Math.min(12, Math.round(tot * 1.6)) : 12; span = row.map(x => Math.max(2, Math.floor(x.w / tot * want))); let rem = want - span.reduce((a, b) => a + b, 0), k = 0; while (rem > 0) { span[k % span.length]++; rem--; k++; } }
-    let col = row.length === 1 ? (ri % 2 ? 13 - span[0] : 1 + Math.round(rnd() * 2)) : 1;
-    row.forEach((x, i) => {
-      const q = x.q, off = Math.round(rnd() * 34) * (i % 2 ? 1 : .35);
-      h += `<div class="pt${q.r > 1.5 ? ' w' : ''}" style="grid-column:${col}/span ${span[i]};margin-top:${off}px"><img src="${esc(q.img)}" alt="${esc(q.cap)}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
-      col += span[i]; n++;
-    });
-  });
-  return h;
+/* a picture set is read as one composition: one lead picture, a few supporting ones, the rest folded away */
+const teamLine = st => { const t = (st && st.team) || {}, n = (t.members || []).length; return n ? `Team of ${n}${t.studio ? ' · ' + esc(t.studio) : ''}` : ''; };
+const STK = ['M2 9C24 1 44 13 94 4C46 10 26 5 2 11Z', 'M2 5C30 12 58 0 94 8C58 5 30 13 2 8Z', 'M2 7C20 3 50 11 94 6C52 12 22 9 2 9Z'];
+const stroke = seed => `<svg class="gd" viewBox="0 0 96 14" aria-hidden="true"><path d="${STK[seed % 3]}"/></svg>`;
+const pic = (q, c) => `<div class="cp-p ${c || ''}"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
+const compose = (e, seed, num) => {
+  const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
+  const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
+  return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}"><div class="cp-h">${pic(H, 'lead')}</div>
+    <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${stroke(seed)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
+    <div class="cp-s">${sup.map((q, k) => pic(q, 'q' + k)).join('')}</div></div>
+    ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
 };
-const PERSON = on => `<svg viewBox="0 0 20 44" class="pp ${on ? 'mi' : ''}" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M3 18h14l1.5 15h-3.5v10h-4.5v-10h-1v10H5V33H1.5z"/></svg>`;
+/* the calendar slide: same idea in small, lead picture large, two supporting ones, no frame */
+const slideHTML = it => {
+  const P = it.parts; if (!P || P.length < 2) return `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
+  const hi = Math.min(P.length - 1, it.hero || 0), H = P[hi], S = P.filter((_, k) => k !== hi).slice(0, 2);
+  const im = (q, c) => `<img class="a ${c}" src="${esc(q.img)}" alt="" decoding="async" draggable="false">`;
+  return im(H, 'h ' + (H.r >= 1.2 ? 'hw' : 'ht')) + S.map((q, k) => im(q, 'q q' + k + (S.length === 1 ? ' one' : ''))).join('');
+};
 /* ---------- info ---------- */
 let lastKey = '', lastPL = '0.0', infoOpen = false, lastProj = -1;
 const lensLine = (p, li) => p.lenses.map((l, i) => `<b class="${i === li ? 'on' : ''}">${esc(l.label)}</b>`).join(' / ');
@@ -156,8 +154,8 @@ function update() {
   $('cap').textContent = (it.vid ? '▶ ' : '') + it.cap;
   if (s[0] !== lastProj) {
     lastProj = s[0]; const st = p.study || {}, mine = st.mine || [], tm = (st.team || {}).members || [];
-    $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}</p><ul class="mine">${mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${tm.length ? `<div class="pps">${tm.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${tm.length} · ${esc(st.team.studio || '')}</p>` : ''}<p class="hint">Turn a wheel or slide the pictures. Scroll for roles and projects ↓</p>`;
-    $('ml').innerHTML = `<b>My part</b> ${mine.map(esc).join(' · ')}${tm.length ? ` <span>· 1 of ${tm.length}</span>` : ''}`;
+    $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}</p><ul class="mine">${mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${tm.length ? `<p class="nm">${teamLine(st)}</p>` : ''}<p class="hint">Turn a wheel or slide the pictures. Scroll for roles and projects ↓</p>`;
+    $('ml').innerHTML = `<b>My part</b> ${mine.map(esc).join(' · ')}${tm.length ? ` <span>· ${teamLine(st)}</span>` : ''}`;
   }
   $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
 }
@@ -256,7 +254,7 @@ $('rolegrid').innerHTML = PR.map((p, i) => {
   const st = p.study || {}, tm = (st.team || {}).members || [];
   return `<article class="rcol rv"><p class="k">${ROMAN[i] || i + 1} · ${esc(p.category || '')}</p><h3><a href="#${esc(p.key)}">${esc(p.name)}</a></h3>
     <ul class="mine">${(st.mine || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    ${tm.length ? `<div class="who"><div class="pps">${tm.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${tm.length} · ${esc((st.team || {}).studio || '')}</p></div>` : ''}</article>`;
+    ${tm.length ? `<p class="nm">${teamLine(st)}</p>` : ''}</article>`;
 }).join('');
 
 /* ---------- long read: one board per project ---------- */
@@ -283,7 +281,7 @@ const needsViewer = [];
       <div class="board rv">
         <div class="bt"><p class="ser">${esc(st.brief || p.summary)}</p>
           <div><p class="k">What I did</p><ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          ${team.members.length ? `<div class="who"><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p class="nm">1 of ${team.members.length} · ${esc(team.studio || '')}</p></div>` : ''}</div></div>
+          ${team.members.length ? `<p class="nm">${teamLine(st)}</p>` : ''}</div></div>
         <section class="jr" aria-label="Design journey of ${esc(p.name)}"><nav class="pbar" aria-label="Steps"><span class="pk">Pipeline</span>${pipe.map((x, k) => `<a class="ps ${x.mine ? 'mine' : ''} ${k ? '' : 'on'}" href="#" data-k="${k}"><i></i><span>${esc(x.step)}</span></a>`).join('')}</nav><div class="jr-in">
           <div class="jr-l"><h3 class="jt">Design journey <span class="jk"><i class="sq"></i> my part <i class="sq g"></i> team</span></h3>
             <ol class="st">${pipe.map((x, k) => `<li class="stg ${x.mine ? 'mine' : ''}" data-k="${k}"><figure class="orb"><img src="${esc(abs(x.img))}" alt="${esc(x.step)}" loading="lazy" decoding="async"></figure>
@@ -300,8 +298,11 @@ const needsViewer = [];
         </div>
         ${models ? `<div class="mdl"><p class="k">3D models</p><div class="slots">${models}</div></div>` : ''}
       </div>
-      ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
-        <div class="grid">${l.entries.map((e, j) => e.parts && e.parts.length > 1 ? `<figure class="cl"><div class="cluster">${cluster(e.parts, i * 40 + j)}</div><figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>` : `<figure class="${e.note ? 'proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
+      ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><div class="lh"><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p></div>
+        <div class="grid">${(() => { let sg = 0; return l.entries.map((e, j) => { const num = pad(j + 1);
+          if (e.parts && e.parts.length > 1) return compose(e, i * 40 + j, num);
+          const big = e.vid || e.note, cls = big ? 'big' : (sg++ % 2 ? 'b' : 'a');
+          return `<figure class="sg ${cls}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`; }).join(''); })()}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
