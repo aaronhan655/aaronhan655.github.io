@@ -486,3 +486,18 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .cp.top>.cp-h{flex:0 0 100%}
 .cp.top .cp-h .lead img{width:min(100%,1060px)}
 @media(max-width:760px){.cp-h{margin-bottom:6px}.cp-r{gap:20px}.cp-s .cp-p{margin-bottom:4px}}
+
+/* the spine: one thin line per lens like a calendar scale; a square for the lens, a small node and a day number for each piece */
+.lens-row.spn{--g:clamp(46px,5vw,72px);position:relative;padding-left:var(--g)}
+.lens-row.spn::before{content:"";position:absolute;left:6px;top:4px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--acc) calc(100% - 80px),rgba(255,74,28,0))}
+.lens-row.spn:has(+ .lens-row.spn)::before{bottom:calc(-1 * clamp(28px,3.4vw,48px));background:var(--acc)}
+.lens-row.spn>h3{position:relative}
+.lens-row.spn>h3::before{content:"";position:absolute;left:calc(-1 * var(--g) + 1px);top:0;width:11px;height:11px;background:var(--acc)}
+.lens-row.spn>h3::after{content:"";position:absolute;left:calc(-1 * var(--g) + 12px);top:5px;width:calc(var(--g) - 22px);height:1px;background:var(--acc)}
+.grid>*+*{margin-top:clamp(40px,4.6vw,66px)}
+.sp-e{position:relative}
+.sp-n{position:absolute;left:calc(-1 * var(--g) + 3px);top:3px;width:7px;height:7px;background:var(--acc)}
+.sp-n::after{content:"";position:absolute;left:7px;top:3px;width:calc(var(--g) - 22px);height:1px;background:var(--acc);opacity:.55}
+.sp-e .sp-d{position:absolute;left:calc(-1 * var(--g) + 14px);top:-13px;margin:0;border:0;font:400 9.5px/1 var(--mono);letter-spacing:.04em;color:var(--acc);white-space:nowrap}
+.sp-e .sp-d:hover{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.lens-row.spn{--g:30px}.sp-e .sp-d{left:0;top:-14px}.lens-row.spn>h3::after,.sp-n::after{display:none}}

@@ -298,11 +298,12 @@ const needsViewer = [];
         </div>
         ${models ? `<div class="mdl"><p class="k">3D models</p><div class="slots">${models}</div></div>` : ''}
       </div>
-      ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><div class="lh"><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p></div>
+      ${p.lenses.map(l => `<div class="lens-row spn rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><div class="lh"><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p></div>
         <div class="grid">${(() => { let sg = 0; return l.entries.map((e, j) => { const num = pad(j + 1);
-          if (e.parts && e.parts.length > 1) return compose(e, i * 40 + j, num);
+          const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open calendar day ${pad(dn + 1)}">Day ${pad(dn + 1)}</a>`;
+          if (e.parts && e.parts.length > 1) return `<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`;
           const big = e.vid || e.note, cls = big ? 'big' : (sg++ % 2 ? 'b' : 'a');
-          return `<figure class="sg ${cls}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`; }).join(''); })()}</div></div>`).join('')}
+          return `<div class="sp-e">${node}<figure class="sg ${cls}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`; }).join(''); })()}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
