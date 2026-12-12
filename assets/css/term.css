@@ -366,3 +366,24 @@ body{background:var(--wash);font:15px/1.75 var(--serif);letter-spacing:0}
 .grid figure img.contain{background:none!important;padding:0!important}
 .grid figure video{aspect-ratio:auto}
 .hero{background:none}
+
+/* tighter rhythm: less empty page */
+.pj{margin-top:clamp(56px,7vw,96px)}
+.board{margin-top:clamp(20px,2.4vw,32px)}
+.jr{margin-top:clamp(28px,4vw,56px);padding:clamp(20px,3vw,40px) 0}
+.st{margin-top:clamp(20px,2.6vw,34px);gap:clamp(24px,3.4vw,52px)}
+.stg{--o:clamp(76px,7.4vw,108px)}.stg.mine{--o:clamp(108px,11vw,160px)}
+.jr-big{top:10vh;height:70vh}
+.endrow{margin-top:clamp(28px,4vw,56px)}
+.mdl{margin-top:clamp(28px,4vw,52px)}
+.slots{gap:clamp(14px,2.4vw,34px);margin-top:10px}
+.slot{width:clamp(110px,12vw,150px)}
+.slot:nth-child(2){margin-top:0}
+.sc{padding:10px 2px 0}.sc b{font-size:13px}.sc span{font-size:12px}
+.lens-row{margin-top:clamp(28px,3.4vw,48px)}
+.lens-row .grid{margin-top:clamp(16px,2vw,26px)}
+.grid{gap:clamp(18px,2.4vw,32px) clamp(14px,2vw,28px)}
+.bridge{margin-top:clamp(28px,4vw,48px)}
+footer{margin-top:clamp(48px,6vw,80px)}
+#index{margin-top:clamp(44px,6vw,88px)}
+.sec{padding-top:clamp(44px,6vw,84px)}

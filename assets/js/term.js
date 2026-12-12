@@ -125,17 +125,21 @@ function paintRuler() {
 /* loose arrangement of separate pictures: spans follow each picture's shape, offsets vary, nothing is boxed into a sheet */
 const cluster = (parts, seed) => {
   let z = 9301 + seed * 977; const rnd = () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
-  let col = 1, row = 0, h = '';
-  parts.forEach((q, i) => {
-    let span = q.r > 2.2 ? 6 : q.r > 1.5 ? 5 : q.r > .95 ? 4 : q.r > .6 ? 3 : 2;
-    if (parts.length > 5) span = Math.max(2, span - 1);
-    if (i === 0 && parts.length < 8) span = Math.min(7, span + 1);
-    span = Math.max(2, Math.min(7, span + (rnd() < .25 ? 1 : 0)));
-    const gap = Math.floor(rnd() * 2);
-    if (col + gap + span > 13) { col = 1; row++; }
-    const start = Math.min(col + gap, 13 - span), off = Math.round(rnd() * 44) * (i % 2 ? 1 : .4);
-    h += `<div class="pt${q.r > 1.5 ? ' w' : ''}" style="grid-column:${start}/span ${span};margin-top:${off}px"><img src="${esc(q.img)}" alt="${esc(q.cap)}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
-    col = start + span;
+  const wt = q => q.r > 2.2 ? 5 : q.r > 1.5 ? 4 : q.r > .95 ? 3.2 : q.r > .6 ? 2.6 : 2;
+  const rows = []; let cur = [], sum = 0;
+  parts.forEach(q => { const w = wt(q); if (cur.length && sum + w > 12.5) { rows.push(cur); cur = []; sum = 0; } cur.push({ q, w }); sum += w; });
+  if (cur.length) rows.push(cur);
+  let h = '', n = 0;
+  rows.forEach((row, ri) => {
+    const tot = row.reduce((a, x) => a + x.w, 0), last = ri === rows.length - 1;
+    let span; if (row.length === 1) span = [Math.max(4, Math.min(8, Math.round(row[0].w * 1.6)))];
+    else { const want = last && tot < 8 ? Math.min(12, Math.round(tot * 1.6)) : 12; span = row.map(x => Math.max(2, Math.floor(x.w / tot * want))); let rem = want - span.reduce((a, b) => a + b, 0), k = 0; while (rem > 0) { span[k % span.length]++; rem--; k++; } }
+    let col = row.length === 1 ? (ri % 2 ? 13 - span[0] : 1 + Math.round(rnd() * 2)) : 1;
+    row.forEach((x, i) => {
+      const q = x.q, off = Math.round(rnd() * 34) * (i % 2 ? 1 : .35);
+      h += `<div class="pt${q.r > 1.5 ? ' w' : ''}" style="grid-column:${col}/span ${span[i]};margin-top:${off}px"><img src="${esc(q.img)}" alt="${esc(q.cap)}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
+      col += span[i]; n++;
+    });
   });
   return h;
 };
