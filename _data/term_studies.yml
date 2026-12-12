@@ -1,0 +1,93 @@
+# Content for term.html: roles, process diagrams, decisions and empty 3D model slots.
+# Edit freely. mine: true highlights a step as my work; roles use 2 = mine, 1 = part of, 0 = team / not mine.
+# A model slot becomes a live viewer as soon as it has src: /assets/models/<file>.glb (see assets/models/README.md).
+
+roles:
+  projects: [Mum, The Unmeasured, Rhapsody de Juan]
+  rows:
+    - { label: Camera and filming,        v: [2, 0, 0] }
+    - { label: Shot and story design,     v: [0, 0, 1] }
+    - { label: "3D modelling and animation", v: [2, 2, 2] }
+    - { label: "Level design and building", v: [0, 2, 2] }
+    - { label: Blueprint scripting,       v: [0, 2, 2] }
+    - { label: Path implementation,       v: [0, 0, 2] }
+    - { label: Keying and roto,           v: [2, 0, 0] }
+    - { label: Colour and compositing,    v: [2, 0, 0] }
+    - { label: VR testing and output,     v: [0, 0, 2] }
+  tools:
+    - { label: Blender,         v: [2, 2, 0] }
+    - { label: Photoshop,       v: [2, 0, 0] }
+    - { label: After Effects,   v: [2, 0, 0] }
+    - { label: Audacity,        v: [2, 0, 0] }
+    - { label: Unreal Engine,   v: [0, 2, 2] }
+    - { label: Blueprints,      v: [0, 2, 2] }
+    - { label: Niagara,         v: [0, 2, 0] }
+    - { label: VR headset,      v: [0, 0, 2] }
+
+projects:
+  mum:
+    brief: "A working mother is consumed gradually by the demands of her family, society and capitalist machinery. As she moves faster, scrubs harder and wipes quicker, her colours and features merge with the appliances until we cannot tell her apart from the machines she operates. She is the kitchen."
+    status: "In production"
+    team: { studio: Spilled Milk Studio, members: [Aaron Han, Yingchu Liu, Adithi Shenoy, Reem (Ryma) Alshatti, Ana Bolintineanu] }
+    mine: [3D animation, Camera shooting, "Post-production: keying and roto, colour, compositing"]
+    pipeline:
+      - { step: Research, text: "Visited and documented the Frankfurt Kitchen, designed in 1926 by Margarete Schütte-Lihotzky to make the kitchen a highly functional space for housewives.", mine: false }
+      - { step: Theme and look, text: "The woman-in-the-kitchen stereotype, told through a retro-futurist look built from mid-century sci-fi illustration.", mine: false }
+      - { step: Storyboard and script, text: "Storyboard and script proposal, adjusted frame by frame.", mine: false }
+      - { step: 3D set and assets, text: "The kitchen model, an appliance asset library and test renders.", mine: true }
+      - { step: Filming, text: "Green-screen shoots with the performer in costume.", mine: true, tag: Camera }
+      - { step: Keying and roto, text: "Separating the performer from the stage so she can be placed inside the 3D kitchen.", mine: true }
+      - { step: Colour and compositing, text: "Matching the performer to the set and compositing the layers.", mine: true }
+      - { step: Sound, text: "Voice edit and audio timeline tests.", mine: false }
+    outcome: ["Short film in production", "Storyboard, 3D set and assets, screen test and audio test completed"]
+    models:
+      - { title: The kitchen set, need: "The full 3D Frankfurt-style kitchen as one scene (the six-view plate), with materials baked.", src: "", poster: "" }
+      - { title: Hero appliance, need: "One appliance with its final material, e.g. the green toaster or the rice pot.", src: "", poster: "" }
+      - { title: The mother becomes the machine, need: "Any model or turntable that shows the performer merging with an appliance, if one exists.", src: "", poster: "" }
+
+  unmeasured:
+    brief: "Turn an unbuilt architectural model into a playable spatial system. Le Corbusier’s Governor’s Palace (Raj Bhavan) for Chandigarh was designed in 1951–53 but never built; the starting point was the wooden model made by Edward Cullinan Architects in 1987, now held by the V&A. The player is a raindrop."
+    status: "Playable whitebox prototype"
+    team: { studio: Mini Studio, members: [Aaron Han, Ben, Jade, Serena, Sharon] }
+    mine: [3D models of the palace and its levels, "Level design: route studies for The Fall and The Crossing", Unreal Engine Blueprints]
+    pipeline:
+      - { step: Architectural research, text: "Capitol plan, palace sections and the V&A model: hierarchy, walls and circulation, ramps and pools, sunlight and shadow.", mine: false }
+      - { step: Puzzle references, text: "How Monument Valley, Manifold Garden, Gorogoa, Viewfinder, Superliminal and Baba Is You turn space into rules.", mine: false }
+      - { step: Research synthesis, text: "Hierarchy to gravity, walls to rotation, ramps and pools to water movement, sunlight to conditions.", mine: false }
+      - { step: Concept, text: "What if the player were not human? Raj Bhavan’s rainwater systems led to a raindrop.", mine: false }
+      - { step: Core loop and Blueprints, text: "Observe the route, rotate the maze or the site, flow downwards, survive or retry, scripted in Blueprints.", mine: true }
+      - { step: Level design, text: "Level 01 The Fall (indoor, vertical rotation) and Level 02 The Crossing (outdoor, horizontal rotation), with route studies.", mine: true }
+      - { step: Whitebox and water, text: "Whitebox, materials and water VFX built in Unreal Engine.", mine: true }
+    decision:
+      q: "What body should the player inhabit?"
+      options: [{ k: A, t: "A human visitor walking the palace", chosen: false }, { k: B, t: "A raindrop moving through it", chosen: true }]
+      why: "The palace’s rainwater systems suggested a non-human perspective: gravity, drainage and the environment reveal another way through the building."
+      result: "One architectural action has two physical consequences, movement and survival. Indoors the upright maze turns in 90° steps; outdoors the whole site rotates under a fixed sun, so shadow protects the drop from evaporating."
+    outcome: ["Two fully designed levels: The Fall and The Crossing", "A playable whitebox prototype in Unreal Engine with materials, a water-drop character study and water VFX"]
+    models:
+      - { title: The palace model, need: "The Raj Bhavan model used in the game (the building, pools and ramps), exported without the maze floors.", src: "", poster: "" }
+      - { title: Level 01 maze, need: "The Level 01 maze mesh (rotating part) with its doors, as one clean mesh.", src: "", poster: "" }
+      - { title: Level 02 outdoor site, need: "The Level 02 outdoor site that rotates under the sun, with the water channel.", src: "", poster: "" }
+
+  juan:
+    brief: "A VR film set beneath the Torrijos Ceiling, now at the V&A. Juan is the lowest-ranking kitchen servant, and the plates come back to him to be washed. A drop of oil draws a rat, and through the rat’s eyes, then a cat’s and a fly’s, he slips into the banquet hall he can never enter."
+    status: "VR film: monoscopic, stereoscopic and headset versions"
+    team: { studio: Daydreamer Studio, members: [Aaron Han, Leo, Maxine, Peiyi, Yanqi] }
+    mine: [3D models and banquet-hall levels, Unreal Engine Blueprints, "Path implementation and VR testing", "Part of the story and shot design"]
+    pipeline:
+      - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false }
+      - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false }
+      - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true }
+      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints }
+      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true }
+      - { step: Paths and VR testing, text: "Camera paths implemented, then monoscopic and stereoscopic renders tested in a headset.", mine: true }
+    decision:
+      q: "How can a servant who is never allowed into the hall experience it?"
+      options: [{ k: A, t: "One human viewpoint", chosen: false }, { k: B, t: "Borrowed viewpoints that change as he climbs", chosen: true }]
+      why: "Animals let the audience observe the ceiling from different heights and angles, and the climb from rat to cat to fly to host mirrors Juan’s desire for power."
+      result: "Each animal sees the hall differently, and when it looks up, the ceiling keeps more of its original gold and pattern than the hall below."
+    outcome: ["VR immersive film: monoscopic, stereoscopic and headset versions"]
+    models:
+      - { title: The banquet hall, need: "The final banquet hall as one scene, with the ceiling and gallery.", src: "", poster: "" }
+      - { title: The Torrijos ceiling, need: "The ceiling model on its own, with its gold and star pattern.", src: "", poster: "" }
+      - { title: The animals, need: "Rat, cat and fly (low-poly) as a set, or the peacock platter and one piece of furniture.", src: "", poster: "" }

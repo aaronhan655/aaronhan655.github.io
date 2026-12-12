@@ -10,8 +10,9 @@ const BASE = (document.documentElement.dataset.base || '').replace(/\/$/, '');
 const abs = u => !u ? '' : /^(https?:)?\/\//.test(u) ? u : BASE + (u[0] === '/' ? u : '/' + u);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
+const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
-  ...p, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
+  ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
   lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', cap: x.cap, note: x.note || '' }))] }))
 }));
@@ -223,24 +224,71 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
   $('rows').addEventListener('pointerleave', () => peek.style.opacity = 0);
 }
 
-/* ---------- long read ---------- */
+/* ---------- roles: contribution matrix, toolkit, evidence bars ---------- */
+const DOT = v => v === 2 ? '<i class="dt f"></i>' : v === 1 ? '<i class="dt h"></i>' : '<i class="dt"></i>';
+{
+  const cols = ROLES.projects, n = cols.length;
+  const evid = PR.map(p => p.lenses.map(l => l.entries.length));
+  const maxE = Math.max(...evid.map(e => e.reduce((a, b) => a + b, 0)));
+  const mine = i => ROLES.rows.filter(r => r.v[i] === 2).length, part = i => ROLES.rows.filter(r => r.v[i] === 1).length;
+  $('rolegrid').innerHTML = `
+  <div class="card rm rv"><h3>Contribution map</h3>
+    <div class="mx" style="--n:${n}"><span></span>${cols.map((c, i) => `<b class="ch">${esc(c)}</b>`).join('')}
+      ${ROLES.rows.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}
+      <span class="rn tot">Parts I carried</span>${cols.map((c, i) => `<span class="c tot"><b>${mine(i)}</b>${part(i) ? `<em>+${part(i)} shared</em>` : ''}</span>`).join('')}
+    </div>
+    <p class="lg"><i class="dt f"></i> mine <i class="dt h"></i> part of <i class="dt"></i> team or not mine</p></div>
+  <div class="card rm rv"><h3>Toolkit</h3>
+    <div class="mx" style="--n:${n}"><span></span>${cols.map(c => `<b class="ch">${esc(c)}</b>`).join('')}
+      ${ROLES.tools.map(r => `<span class="rn">${esc(r.label)}</span>${r.v.map(DOT).map(d => `<span class="c">${d}</span>`).join('')}`).join('')}</div>
+    <p class="lg">Software seen in the project files and recordings.</p></div>
+  <div class="card rm rv"><h3>Evidence on file</h3>
+    <div class="ev">${PR.map((p, i) => `<div class="er"><span class="rn">${esc(p.name)}</span><div class="bar" style="width:${(evid[i].reduce((a, b) => a + b, 0) / maxE * 100).toFixed(1)}%">${p.lenses.map((l, k) => `<span class="s${k}" style="flex:${evid[i][k]}" title="${esc(l.label)}: ${evid[i][k]}"><b>${evid[i][k]}</b></span>`).join('')}</div><span class="tt">${evid[i].reduce((a, b) => a + b, 0)}</span></div>`).join('')}</div>
+    <p class="lg"><i class="sw s0"></i> Frame <i class="sw s1"></i> Rules <i class="sw s2"></i> Presence · images, plates and process films</p></div>`;
+}
+
+/* ---------- long read: one board per project ---------- */
+const PERSON = on => `<svg viewBox="0 0 20 44" class="pp ${on ? 'me' : ''}" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M3 18h14l1.5 15h-3.5v10h-4.5v-10h-1v10H5V33H1.5z"/></svg>`;
+const CUBE = '<svg viewBox="0 0 64 64" class="cube" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>';
+const needsViewer = [];
 {
   const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
   $('pjs').innerHTML = PR.map((p, i) => {
-    const yt = /youtu/.test(p.video || ''), mp4 = /\.mp4($|\?)/.test(p.video || '');
+    const st = p.study, yt = /youtu/.test(p.video || ''), mp4 = /\.mp4($|\?)/.test(p.video || '');
     const hero = mp4 ? `<video src="${esc(p.video)}" poster="${esc(p.poster)}" controls playsinline preload="none"></video>`
       : `<img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">${yt ? `<a class="lk" href="${esc(p.video)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}`;
     const facts = [['Role', list(p.role).join(' · ')], ['Tools', p.tools], ['Deliverables', p.deliverables]].filter(f => f[1]);
+    const team = st.team || { members: [] };
+    const pipe = st.pipeline || [];
+    const dec = st.decision;
+    const models = (st.models || []).map((m, k) => {
+      if (m.src) needsViewer.push(1);
+      return `<div class="slot ${m.src ? 'on' : ''}">${m.src ? `<model-viewer src="${esc(abs(m.src))}" ${m.poster ? `poster="${esc(abs(m.poster))}"` : ''} alt="${esc(m.title)}" camera-controls auto-rotate shadow-intensity="1" loading="lazy" interaction-prompt="none"></model-viewer>`
+        : `<div class="ph3">${CUBE}<span>Model slot ${pad(k + 1)}</span></div>`}<div class="sc"><b>${esc(m.title)}</b><span>${m.src ? 'Drag to orbit' : esc(m.need)}</span></div></div>`;
+    }).join('');
     return `<article class="pj" id="${esc(p.key)}">
-      <header class="ph rv"><span class="no">${ROMAN[i] || i + 1}.</span><h2>${esc(p.name)}</h2><ul class="meta"><li>${esc(p.category)}</li><li>${esc(p.year)}</li></ul></header>
+      <header class="ph rv"><span class="no">${ROMAN[i] || i + 1}.</span><h2>${esc(p.name)}</h2><ul class="meta"><li>${esc(p.category)}</li><li>${esc(p.year)}</li>${st.status ? `<li>${esc(st.status)}</li>` : ''}</ul></header>
       <div class="hero rv">${hero}</div>
-      <div class="cols rv"><div><p class="prem">${esc(p.summary)}</p><p class="prem" style="color:var(--mute);margin-top:10px">${esc(p.tagline)}</p></div>
-        <div class="seatbox"><h3>My seat</h3><dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><p class="key"><a href="${esc(p.url)}">Full case study ↗</a></p></div></div>
+      <div class="board rv">
+        <div class="card c-brief"><h3>Brief</h3><p class="ser">${esc(st.brief || p.summary)}</p><p class="tag">${esc(p.tagline)}</p></div>
+        <div class="card c-seat"><h3>My seat</h3>
+          <ul class="mine">${(st.mine || list(p.role)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          ${team.members.length ? `<div class="team"><div class="pps">${team.members.map((m, k) => `<span title="${esc(m)}">${PERSON(k === 0)}</span>`).join('')}</div><p>1 of ${team.members.length} · ${esc(team.studio || '')}</p><p class="nm">${team.members.map(esc).join(', ')}</p></div>` : ''}
+          <dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl></div>
+        <div class="card c-proc"><h3>Process and where I sit in it</h3>
+          <ol class="spine">${pipe.map(x => `<li class="${x.mine ? 'mine' : ''}"><i></i><b>${esc(x.step)}${x.mine ? `<em>${esc(x.tag || 'Mine')}</em>` : ''}</b><span>${esc(x.text)}</span></li>`).join('')}</ol></div>
+        ${dec ? `<div class="card c-dec${st.outcome ? '' : ' wide'}"><h3>Key decision</h3><p class="q">${esc(dec.q)}</p>
+          <div class="br"><span class="stem"></span><div class="opts">${dec.options.map(o => `<div class="op ${o.chosen ? 'ch' : ''}"><b>${esc(o.k)}</b>${esc(o.t)}</div>`).join('')}</div></div>
+          <p class="why"><b>Why.</b> ${esc(dec.why)}</p><p class="why"><b>Result.</b> ${esc(dec.result)}</p></div>` : `<div class="card c-dec wide"><h3>Where it stands</h3><ul class="out">${(st.outcome || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`}
+        ${dec && st.outcome ? `<div class="card c-out"><h3>Outcome</h3><ul class="out">${st.outcome.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${models ? `<div class="card c-3d"><h3>3D models</h3><div class="slots">${models}</div></div>` : ''}
+      </div>
       ${p.lenses.map(l => `<div class="lens-row rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)}</h3><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p>
         <div class="grid">${l.entries.map((e, j) => `<figure class="${e.note ? 'proc' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${pad(j + 1)}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure>`).join('')}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
+  if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
 }
 
 /* ---------- the three lenses across the term ---------- */

@@ -206,7 +206,7 @@ projects:
 {%- for group in page.projects -%}
   {%- assign project_url = '/projects/' | append: group.slug | append: '.html' -%}
   {%- assign project = site.projects | where: 'url', project_url | first -%}
-  {"key":{{ group.key | jsonify }},"bridge":{{ group.bridge | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
+  {"key":{{ group.key | jsonify }},"bridge":{{ group.bridge | jsonify }},"study":{{ site.data.term_studies.projects[group.key] | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
   {%- for lens in group.lenses -%}
     {"key":{{ lens.key | jsonify }},"label":{{ lens.label | jsonify }},"title":{{ lens.title | jsonify }},"reflection":{{ lens.reflection | jsonify }},"entries":[
     {%- for image_index in lens.images -%}
@@ -221,11 +221,11 @@ projects:
   {%- endfor -%}
   ]}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
-]}
+],"roles":{{ site.data.term_studies.roles | jsonify }}}
 {%- endcapture -%}
 <script id="term-data" type="application/json">{{ term_json }}</script>
 
-<div class="nav"><a href="#top">Aaron Han</a><a href="#index">Index</a><a href="#read">Long read</a><a href="#lenses-sec">Lenses</a><a href="{{ '/' | relative_url }}">Portfolio ↗</a></div>
+<div class="nav"><a href="#top">Aaron Han</a><a href="#index">Index</a><a href="#roles">Roles</a><a href="#read">Long read</a><a href="#lenses-sec">Lenses</a><a href="{{ '/' | relative_url }}">Portfolio ↗</a></div>
 
 <section class="stage" id="top">
   <div class="lp" id="lp">
@@ -252,6 +252,12 @@ projects:
 <section class="sec wrap" id="index">
   <div class="sh"><span>Index</span><span id="idxSub"></span></div>
   <div class="rows" id="rows"></div>
+</section>
+
+<section class="sec wrap" id="roles">
+  <div class="sh"><span>Roles and contribution</span><span>Where my hands were</span></div>
+  <p class="lede">Three projects, three studios of five. This page shows, in order: which parts of each project I carried, which tools I worked in, and how much evidence I can show for each lens.</p>
+  <div class="rolegrid" id="rolegrid"></div>
 </section>
 
 <section class="sec wrap" id="read">
