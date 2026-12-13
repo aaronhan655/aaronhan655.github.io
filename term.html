@@ -316,6 +316,11 @@ projects:
     title: In VR, the frame is no longer an edge. It is a choreography of attention.
     reflection: Without a fixed screen, scale, light, motion and sound must guide the gaze. The Torrijos Ceiling remains the visual anchor while each animal viewpoint reveals it from another height, speed and social position.
     extras:
+    - cap: 'The banquet hall, whole: the film set in grey'
+      img: /assets/img/term/juan/hall-model-grey.webp
+      glb: /assets/models/juan-hall-grey.glb
+      orbit: 0deg 75deg auto
+      note: 'The hall, the musicians’ gallery and the kitchen as one cut-away set, before any light or colour. What follows goes back to the ceiling it was built under, the people who fill it and the eyes Juan borrows to cross it. Drag to turn it.'
     - cap: "Research: the Torrijos Ceiling, near Toledo, c.1490"
       img: /assets/img/term/juan/ceiling.jpg
     - cap: "The craft of the ceiling"
@@ -504,6 +509,12 @@ projects:
       img: /assets/img/term/juan-film-cut.jpg
       vid: /assets/video/term/juan-film-cut.mp4
       note: "A short cut of the animation, shown flat before it was composed for the headset."
+    - cap: 'The banquet hall, lit: light baked in Cycles'
+      img: /assets/img/term/juan/hall-model-baked.webp
+      glb: /assets/models/juan-hall-baked.glb
+      m3: bake
+      bake: '{"maps": ["/assets/models/juan-bake-0.webp", "/assets/models/juan-bake-1.webp", "/assets/models/juan-bake-2.webp", "/assets/models/juan-bake-3.webp"], "mode": "full", "orbit": "0deg 76deg", "bright": 1.08}'
+      note: 'The finished set at night: candles, wall sconces and the warm hall light, computed in Cycles and baked into the model, figures included, so the browser shows the same light the film was rendered in. Drag to look into the hall.'
 ---
 {%- capture term_json -%}
 {"projects":[
@@ -519,7 +530,7 @@ projects:
     {%- endfor -%}
     ],"extras":[
     {%- for x in lens.extras -%}
-      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }},"orbit":{{ x.orbit | jsonify }},"m3":{{ x.m3 | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }},"orbit":{{ x.orbit | jsonify }},"m3":{{ x.m3 | jsonify }},"bake":{{ x.bake | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
