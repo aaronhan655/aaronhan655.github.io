@@ -126,7 +126,7 @@ function paintRuler() {
 const teamLine = st => { const t = (st && st.team) || {}, n = (t.members || []).length; return n ? `Team of ${n}${t.studio ? ' · ' + esc(t.studio) : ''}` : ''; };
 const STK = ['M2 9C24 1 44 13 94 4C46 10 26 5 2 11Z', 'M2 5C30 12 58 0 94 8C58 5 30 13 2 8Z', 'M2 7C20 3 50 11 94 6C52 12 22 9 2 9Z'];
 const stroke = seed => `<svg class="gd" viewBox="0 0 96 14" aria-hidden="true"><path d="${STK[seed % 3]}"/></svg>`;
-const pic = (q, c) => `<div class="cp-p ${c || ''}"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
+const pic = (q, c) => `<div class="cp-p ${c || ''}" data-r="${+q.r || 1.4}"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
 const compose = (e, seed, num) => {
   const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
   const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
@@ -299,15 +299,69 @@ const needsViewer = [];
         ${models ? `<div class="mdl"><p class="k">3D models</p><div class="slots">${models}</div></div>` : ''}
       </div>
       ${p.lenses.map(l => `<div class="lens-row spn rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><div class="lh"><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p></div>
-        <div class="grid">${(() => { let sg = 0; return l.entries.map((e, j) => { const num = pad(j + 1);
+        <div class="grid">${(() => { const out = [], buf = [];
+          const flush = () => { if (buf.length === 2) out.push(`<div class="pair">${buf[0]}${buf[1].replace('<i class="sp-n"', '<i class="sp-n lo"').replace('class="oc sp-d"', 'class="oc sp-d lo"').replace('<div class="sp-e">', '<div class="sp-e lo">')}</div>`); else if (buf.length) out.push(buf[0].replace('class="sg ', 'class="sg solo ')); buf.length = 0; };
+          l.entries.forEach((e, j) => { const num = pad(j + 1);
           const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open calendar day ${pad(dn + 1)}">Day ${pad(dn + 1)}</a>`;
-          if (e.parts && e.parts.length > 1) return `<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`;
-          const big = e.vid || e.note, cls = big ? 'big' : (sg++ % 2 ? 'b' : 'a');
-          return `<div class="sp-e">${node}<figure class="sg ${cls}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`; }).join(''); })()}</div></div>`).join('')}
+          if (e.parts && e.parts.length > 1) { flush(); out.push(`<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`); return; }
+          const big = e.vid || e.note;
+          const html = `<div class="sp-e">${node}<figure class="sg ${big ? 'big' : ''}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`;
+          if (big) { flush(); out.push(html); return; }
+          buf.push(html); if (buf.length === 2) flush(); });
+          flush(); return out.join(''); })()}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
   if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
+}
+
+/* ---------- picture sets: packed by the pictures' real shapes so empty space stays under a third and never sits as one block ---------- */
+{
+  const CPS = [...document.querySelectorAll('.cp')];
+  const unpack = el => { el.classList.remove('cpk'); el.style.paddingTop = ''; el.querySelectorAll('.cp-p,.cp-t').forEach(n => { n.style.left = n.style.top = n.style.width = ''; }); };
+  const packOne = el => {
+    if (innerWidth <= 760) { unpack(el); return; }
+    const W = el.clientWidth; if (!W) return;
+    const L = el.querySelector('.cp-h .cp-p'), T = el.querySelector('.cp-t'), S = [...el.querySelectorAll('.cp-s .cp-p')];
+    const rL = +L.dataset.r || 1.4, rS = S.map(x => +x.dataset.r || 1.4), cL = L.querySelector('span') ? 30 : 0, cS = S.map(x => x.querySelector('span') ? 34 : 0);
+    const fl = el.classList.contains('fl'), G = Math.round(Math.min(40, Math.max(18, W * .026))), maxH = innerHeight * .64;
+    el.classList.add('cpk');
+    const tH = {}, mT = w => { w = Math.round(w); if (!(w in tH)) { T.style.width = w + 'px'; tH[w] = T.offsetHeight; } return tH[w]; };
+    /* try every way of sending each supporting picture to the column under the lead or the one under the text, at three sizes; keep the tightest */
+    const KS = [1, .78, .58];
+    let best = null;
+    (rL > 1.6 ? [.56, .62, .68] : rL < .9 ? [.32, .4, .48] : [.44, .52, .6]).forEach(f => {
+      const wL = Math.min(f * W, maxH * (rL < .9 ? 1.25 : 1) * rL), hL = wL / rL + cL, wB = W - wL - G, wt = Math.min(wB, 380);
+      const wt2 = Math.min(wt, 300), rest = wB - wt2 - G, b2 = rest >= 200, nb = rest >= 2 * 230 + G ? 2 : 1, cw2 = (rest - (nb - 1) * G) / nb;
+      /* columns: 0 under the text, 1 under the lead, 2..3 beside the text; an option may span several of them */
+      const C = b2 ? [{ x: wL + G, w: wt2 }, { x: 0, w: wL }, ...Array.from({ length: nb }, (_, q) => ({ x: wL + 2 * G + wt2 + q * (cw2 + G), w: cw2 }))] : [{ x: wL + G, w: wB }, { x: 0, w: wL }];
+      const O = [[0], [1]]; if (b2) { O.push([2]); if (nb > 1) O.push([3], [2, 3]); O.push(nb > 1 ? [0, 2, 3] : [0, 2]); }
+      const OW = O.map(o => C[o[o.length - 1]].x + C[o[o.length - 1]].w - C[o[0]].x);
+      const tw = b2 ? wt2 : wt, th = mT(tw), NO = O.length, n = S.length, combos = Math.pow(NO, n) * Math.pow(3, n);
+      for (let m = 0; m < combos; m++) {
+        let mm = m; const ys = [th + G, hL + G, 0, 0], P = [{ n: L, x: 0, w: wL, cs: null, y: 0 }, { n: T, x: wL + G, w: tw, cs: [0], y: 0, t: 1 }]; let area = wL * hL + tw * th;
+        for (let i = 0; i < n; i++) {
+          const oi = mm % NO; mm = (mm - oi) / NO; const ki = mm % 3; mm = (mm - ki) / 3;
+          const o = O[oi], cw = OW[oi], cx = C[o[0]].x, y = Math.max(...o.map(c => ys[c]));
+          const ws = Math.max(Math.min(cw, 200), Math.min(cw * KS[ki], maxH * .95 * rS[i])), hs = ws / rS[i] + cS[i], x = cx + (ws < cw - 4 && (i + oi) % 2 ? cw - ws : 0);
+          P.push({ n: S[i], x, y, w: ws, cs: o }); o.forEach(c => { ys[c] = y + hs + G; }); area += ws * hs;
+        }
+        const bB = Math.max(ys[0], ys[2], ys[3]), H = Math.max(hL, bB - G, ys[1] - G), sc = 1 - area / (W * H) + Math.abs(bB - ys[1]) / H * .2 + H / innerHeight * .04 + Math.abs(f - .5) * .08;
+        if (!best || sc < best.sc) best = { P, H, sc };
+      }
+    });
+    /* apply widths, then stack the columns again with the real heights */
+    best.P.forEach(q => { q.n.style.width = q.w.toFixed(1) + 'px'; q.n.style.left = (fl ? W - q.x - q.w : q.x).toFixed(1) + 'px'; const im = q.n.querySelector && q.n.querySelector('img'); if (im && !q.t) im.style.setProperty('aspect-ratio', String(q.n.dataset.r), 'important'); });
+    const ys = {}; let H = 0;
+    best.P.forEach(q => { const y = !q.cs ? 0 : Math.max(q.y, ...q.cs.map(c => ys[c] || 0)); q.n.style.top = y.toFixed(1) + 'px'; const h = q.n.offsetHeight; if (q.cs) q.cs.forEach(c => { ys[c] = y + h + G; }); else ys[1] = y + h + G; H = Math.max(H, y + h); });
+    el.style.paddingTop = Math.ceil(H) + 'px';
+  };
+  const packAll = () => CPS.forEach(packOne);
+  packAll(); let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(packAll, 150); });
+  document.fonts && document.fonts.ready.then(packAll);
+  /* pairs of single pictures share a row at equal height */
+  const fit = im => { const pr = im.closest('.pair>.sp-e'); if (pr && im.naturalWidth) pr.style.flexGrow = (im.naturalWidth / im.naturalHeight).toFixed(3); };
+  document.querySelectorAll('.pair img').forEach(im => im.complete ? fit(im) : im.addEventListener('load', () => fit(im), { once: true }));
 }
 
 /* ---------- journeys: a pipeline bar that follows you, and loose short strokes that trail from one step to the next ---------- */

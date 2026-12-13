@@ -502,3 +502,42 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .sp-e .sp-d:hover{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.lens-row.spn{--g:30px}.sp-e .sp-d{left:0;top:-14px}.lens-row.spn>h3::after,.sp-n::after{display:none}}
 .cp-t .gd{display:none}.cp-t h4{margin-bottom:0}
+
+/* packed picture sets */
+.cp.cpk{display:block;position:relative;gap:0}
+.cp.cpk .cp-h,.cp.cpk .cp-r,.cp.cpk .cp-s{display:contents}
+.cp.cpk .cp-p,.cp.cpk .cp-t{position:absolute;margin:0!important;max-width:none}
+.cp.cpk .cp-p img{width:100%!important;height:auto!important;max-height:none!important;object-fit:cover}
+.cp.cpk .cp-t{padding-top:0}
+.cp.cpk .cp-m{margin-top:clamp(18px,2vw,28px)}
+
+/* single pictures: two share a row, the second set a little lower; one on its own gets its caption beside it */
+.pair{position:relative;display:flex;align-items:flex-start;gap:clamp(18px,2.6vw,40px)}
+.pair>.sp-e{position:static;flex:1 1 0;min-width:0}
+.pair>.sp-e.lo{margin-top:clamp(28px,4vw,60px)}
+.pair .sp-n.lo{top:calc(clamp(28px,4vw,60px) + 3px)}
+.pair .sp-d.lo{top:calc(clamp(28px,4vw,60px) - 13px)}
+.pair .sg{width:100%!important;margin:0!important}
+.pair .sg img{max-height:none!important}
+.grid .sg.solo,.grid .sg.big{width:100%!important;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(18px,3vw,44px);align-items:end}
+.grid .sg.solo>img,.grid .sg.big>img,.grid .sg.big>video{max-height:74vh}
+.grid .sg.solo figcaption,.grid .sg.big figcaption{margin:0;padding-bottom:4px;max-width:34ch}
+@media(max-width:760px){.pair{flex-direction:column}.pair>.sp-e{position:relative;flex:none!important;width:100%}.pair>.sp-e.lo{margin-top:40px}.pair .sp-n.lo{top:3px}.pair .sp-d.lo{top:-14px}.grid .sg.solo,.grid .sg.big{grid-template-columns:1fr}}
+
+/* the spine as a ruler: fine ticks every 8px, longer every 40px, nodes for the pieces, dashed leaders */
+.lens-row.spn::before{width:1px}
+.lens-row.spn::after{content:"";position:absolute;left:7px;top:4px;bottom:0;width:12px;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,var(--acc) 0 1px,transparent 1px 8px) 0 0/5px 100% no-repeat,
+             repeating-linear-gradient(to bottom,var(--acc) 0 1px,transparent 1px 40px) 0 0/11px 100% no-repeat;
+  opacity:.7;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent)}
+.lens-row.spn:has(+ .lens-row.spn)::after{bottom:calc(-1 * clamp(28px,3.4vw,48px));-webkit-mask-image:none;mask-image:none}
+.sp-n{z-index:1;box-shadow:0 0 0 3px #f1f0ec}
+.sp-n::after{left:12px;width:calc(var(--g) - 26px);background:repeating-linear-gradient(to right,var(--acc) 0 3px,transparent 3px 6px);opacity:.9}
+.lens-row.spn>h3::after{left:calc(-1 * var(--g) + 16px);width:calc(var(--g) - 26px);background:repeating-linear-gradient(to right,var(--acc) 0 4px,transparent 4px 7px)}
+.lens-row.spn>h3::before{box-shadow:0 0 0 3px #f1f0ec}
+.sp-e .sp-d{left:calc(-1 * var(--g) + 20px)}
+@media(max-width:760px){.lens-row.spn::after{width:7px;background-size:3px 100%,7px 100%}.sp-e .sp-d{left:0}}
+.grid .sg.big{grid-template-columns:minmax(0,7fr) minmax(0,3fr)}
+.grid .sg.big>video{width:100%;max-height:64vh}
+.grid .sg.solo>img{max-height:64vh;width:100%;object-fit:contain;object-position:left bottom}
+.grid .sg.free.solo>img{max-height:70vh}
