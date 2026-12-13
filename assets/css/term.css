@@ -501,3 +501,4 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .sp-e .sp-d{position:absolute;left:calc(-1 * var(--g) + 14px);top:-13px;margin:0;border:0;font:400 9.5px/1 var(--mono);letter-spacing:.04em;color:var(--acc);white-space:nowrap}
 .sp-e .sp-d:hover{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.lens-row.spn{--g:30px}.sp-e .sp-d{left:0;top:-14px}.lens-row.spn>h3::after,.sp-n::after{display:none}}
+.cp-t .gd{display:none}.cp-t h4{margin-bottom:0}

@@ -131,7 +131,7 @@ const compose = (e, seed, num) => {
   const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
   const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
   return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}"><div class="cp-h">${pic(H, 'lead')}</div>
-    <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${stroke(seed)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
+    <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
     <div class="cp-s">${sup.map((q, k) => pic(q, 'q' + k)).join('')}</div></div>
     ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
 };
@@ -339,11 +339,8 @@ const needsViewer = [];
       const a = C[i], b = C[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y), free0 = a.r + 14, free1 = L - b.r - 14, span = free1 - free0; if (span < 40) continue;
       const side = rnd() < .5 ? -1 : 1;
       const t0 = free0 + rnd() * span * .12, t1 = free1 - rnd() * span * .22;
-      const [m, y0, end] = stroke(a, b, t0, t1, side * (8 + rnd() * 22), 2.2 + rnd() * 2.4, .3 + rnd() * .4, rnd() * 6); m.setAttribute('class', 'sk'); add(m, y0);
-      const u0 = free0 + span * (.35 + rnd() * .3), u1 = Math.min(free1, u0 + span * (.2 + rnd() * .25));      /* a shorter, finer companion, off to one side */
-      const [h, hy] = stroke(a, b, u0, u1, -side * (6 + rnd() * 14), .9 + rnd() * .5, .5, rnd() * 6); const off = side * -(9 + rnd() * 9);
-      h.setAttribute('class', 'sk f'); h.setAttribute('transform', `translate(${(off * (b.y - a.y) / L * -1).toFixed(1)} ${(off * (b.x - a.x) / L).toFixed(1)})`); add(h, hy);
-      if (rnd() < .6) { const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('cx', end[0].toFixed(1)); dot.setAttribute('cy', end[1].toFixed(1)); dot.setAttribute('r', (1.6 + rnd() * 1.4).toFixed(1)); dot.setAttribute('class', 'sk d'); add(dot, end[1]); }
+      const [m, y0, end] = stroke(a, b, t0, t1, side * (8 + rnd() * 22), 1.1 + rnd() * .9, .3 + rnd() * .4, rnd() * 6); m.setAttribute('class', 'sk'); add(m, y0);
+      if (rnd() < .6) { const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('cx', end[0].toFixed(1)); dot.setAttribute('cy', end[1].toFixed(1)); dot.setAttribute('r', (1.4 + rnd() * .8).toFixed(1)); dot.setAttribute('class', 'sk d'); add(dot, end[1]); }
     }
   };
   const tick = () => {
