@@ -14,6 +14,10 @@ projects:
     title: The kitchen frame begins as order and slowly becomes a trap.
     reflection: Composition can carry an argument before dialogue begins. The Frankfurt Kitchen’s efficient geometry gave us rigid sightlines, repeated surfaces and a shrinking field of action—visual order that gradually absorbs the mother into the machines around her.
     extras:
+    - cap: 'The kitchen, whole: the 3D set in grey'
+      img: /assets/img/term/mum/kitchen-model.webp
+      glb: /assets/models/mum-kitchen.glb
+      note: 'The finished set as one object, before any shot is taken. Everything that follows (the archive, the site visit, the moodboard, the modelling, the storyboard) takes this room apart again. Drag to turn it.'
     - cap: 'Research: the Frankfurt Kitchen, 1926'
       img: /assets/img/term/mum/frankfurt-archive.jpg
       parts:
@@ -498,7 +502,7 @@ projects:
     {%- endfor -%}
     ],"extras":[
     {%- for x in lens.extras -%}
-      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}

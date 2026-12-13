@@ -14,7 +14,7 @@ const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
   ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -78,7 +78,7 @@ function paintStrip() {
     const j = c + k, sl = slides[mod(j, SL)], d = j - dpos, a = Math.abs(d);
     const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
     if (sl.j !== j) {
-      sl.j = j; sl.v = null;
+      sl.j = j; sl.v = null; sl.m = null; sl.si.classList.remove('has-mv');
       sl.si.innerHTML = slideHTML(it);
       sl.sn.textContent = `${pad(mod(j, N) + 1)} · ${PR[p].name}`;
     }
@@ -86,6 +86,10 @@ function paintStrip() {
     sl.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${th.toFixed(4)}rad) scale(${sc.toFixed(3)})`;
     sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.4) * .38).toFixed(3);
     sl.el.style.zIndex = 10 - Math.round(a);
+    if (it.glb) {                                            /* only the centred day turns into a live model */
+      if (a < .35 && !sl.m) { sl.si.insertAdjacentHTML('beforeend', `<model-viewer class="mv" src="${esc(it.glb)}" poster="${esc(it.img)}" ${MVA}></model-viewer>`); sl.m = sl.si.lastChild; sl.si.classList.add('has-mv'); }
+      else if (a > .6 && sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
+    } else if (sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
     if (it.vid) {                                            /* only the centred film plays */
       if (a < .35 && !sl.v) { const v = document.createElement('video'); v.src = it.vid; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; sl.si.appendChild(v); sl.v = v; v.play && v.play().catch(() => {}); }
       else if (a > .6 && sl.v) { sl.v.pause(); sl.v.remove(); sl.v = null; }
@@ -136,6 +140,7 @@ const compose = (e, seed, num) => {
     ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
 };
 /* the calendar slide: same idea in small, lead picture large, two supporting ones, no frame */
+const MVA = 'camera-controls disable-zoom tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" camera-orbit="135deg 64deg auto" interaction-prompt="none"';
 const slideHTML = it => {
   const P = it.parts; if (!P || P.length < 2) return `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
   const hi = Math.min(P.length - 1, it.hero || 0), H = P[hi], S = P.filter((_, k) => k !== hi).slice(0, 2);
@@ -151,13 +156,13 @@ function update() {
   dtgt += near(n - 1, mod(dtgt, N), N);
   $('dn').textContent = `[${pad(n)}/${N}]`; $('ctr').textContent = `${pad(n)}/${N}`;
   $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = Day ${pad(n)}`;
-  $('cap').textContent = (it.vid ? '▶ ' : '') + it.cap;
+  $('cap').textContent = (it.vid ? '▶ ' : it.glb ? '3D · ' : '') + it.cap;
   if (s[0] !== lastProj) {
     lastProj = s[0]; const st = p.study || {}, mine = st.mine || [], tm = (st.team || {}).members || [];
     $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}</p><ul class="mine">${mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${tm.length ? `<p class="nm">${teamLine(st)}</p>` : ''}<p class="hint">Turn a wheel or slide the pictures. Scroll for roles and projects ↓</p>`;
     $('ml').innerHTML = `<b>My part</b> ${mine.map(esc).join(' · ')}${tm.length ? ` <span>· ${teamLine(st)}</span>` : ''}`;
   }
-  $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
+  $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : it.glb ? '3D model' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
 }
 function commit() {
   const s = sel(), pl = s[0] + '.' + s[1];
@@ -209,7 +214,7 @@ pool.forEach((w, k) => {
 /* sideways scrubbing: the picture strip and the day scale move the same day position */
 function bindScrub(el, tap) {
   let sd = null;
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.inf')) return; sd = { x: e.clientX, base: dpos, moved: false }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.inf,model-viewer')) return; sd = { x: e.clientX, base: dpos, moved: false }; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => {
     if (!sd) return; const dx = e.clientX - sd.x, sc = el === sv ? pitch : TW;
     if (!sd.moved && Math.abs(dx) > 6) { sd.moved = true; scrub = true; kick(); }
@@ -304,6 +309,7 @@ const needsViewer = [];
           l.entries.forEach((e, j) => { const num = pad(j + 1);
           const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open calendar day ${pad(dn + 1)}">Day ${pad(dn + 1)}</a>`;
           if (e.parts && e.parts.length > 1) { flush(); out.push(`<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`); return; }
+          if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${MVA} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           const big = e.vid || e.note;
           const html = `<div class="sp-e">${node}<figure class="sg ${big ? 'big' : ''}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`;
           if (big) { flush(); out.push(html); return; }
@@ -364,6 +370,8 @@ const needsViewer = [];
   document.querySelectorAll('.pair img').forEach(im => im.complete ? fit(im) : im.addEventListener('load', () => fit(im), { once: true }));
 }
 
+document.addEventListener('pointerdown', e => { const m = e.target.closest && e.target.closest('model-viewer'); if (m) m.removeAttribute('disable-zoom'); }, true);
+document.addEventListener('pointerout', e => { const m = e.target.closest && e.target.closest('model-viewer'); if (m && !m.contains(e.relatedTarget)) m.setAttribute('disable-zoom', ''); }, true);
 /* ---------- journeys: a pipeline bar that follows you, and loose short strokes that trail from one step to the next ---------- */
 {
   const J = [...document.querySelectorAll('.jr')].map((el, ji) => ({ el, ji, inn: el.querySelector('.jr-in'), svg: el.querySelector('.jr-path'), li: [...el.querySelectorAll('.stg')], bg: [...el.querySelectorAll('.bg')], ps: [...el.querySelectorAll('.ps')], seg: [], on: -1 }));

@@ -41,7 +41,6 @@ projects:
       - { step: Sound, text: "Voice edit and audio timeline tests.", mine: false, img: /assets/img/term/mum/sound.jpg }
     outcome: ["Short film in production", "Storyboard, 3D set and assets, screen test and audio test completed"]
     models:
-      - { title: The kitchen set, need: "The full 3D Frankfurt-style kitchen as one scene (the six-view plate), with materials baked.", src: "", poster: "" }
       - { title: Hero appliance, need: "One appliance with its final material, e.g. the green toaster or the rice pot.", src: "", poster: "" }
       - { title: The mother becomes the machine, need: "Any model or turntable that shows the performer merging with an appliance, if one exists.", src: "", poster: "" }
 
