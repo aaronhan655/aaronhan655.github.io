@@ -22,7 +22,7 @@ const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
   ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', orbit: x.orbit || '', m3: x.m3 || '', bake: x.bake || '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', orbit: x.orbit || '', m3: x.m3 || '', bake: x.bake || '', size: x.size || '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -169,13 +169,29 @@ const STK = ['M2 9C24 1 44 13 94 4C46 10 26 5 2 11Z', 'M2 5C30 12 58 0 94 8C58 5
 const stroke = seed => `<svg class="gd" viewBox="0 0 96 14" aria-hidden="true"><path d="${STK[seed % 3]}"/></svg>`;
 const pic = (q, c) => `<div class="cp-p ${c || ''}" data-r="${+q.r || 1.4}"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
 const compose = (e, seed, num) => {
-  const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), nsup = P.length > 6 ? 2 : 3, sup = rest.slice(0, nsup), more = rest.slice(nsup);
+  const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
   const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
   return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}"><div class="cp-h">${pic(H, 'lead')}</div>
     <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
     <div class="cp-s">${sup.map((q, k) => pic(q, 'q' + k)).join('')}</div></div>
     ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
 };
+/* low-density sets (size: s in term.html): a contact sheet, caption on the left, small pictures in rows */
+const sheet = (e, num) => {
+  const P = e.parts, show = P.slice(0, 8), more = P.slice(8);
+  const th = q => `<div class="sh-p"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async" style="aspect-ratio:${+q.r || 1.4}">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
+  return `<figure class="sht"><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
+    <div class="sh-g">${show.map(th).join('')}${more.length ? `<details class="sh-m"><summary>+ ${more.length}</summary><div class="sh-g">${more.map(th).join('')}</div></details>` : ''}</div></figure>`;
+};
+/* a small picture opens full size; any click or Esc closes it */
+document.addEventListener('click', e => {
+  const im = e.target.closest && e.target.closest('.sh-p img'); if (!im) return;
+  const cap = im.parentElement.querySelector('span');
+  const ov = document.createElement('div'); ov.className = 'lbx';
+  ov.innerHTML = `<img src="${esc(im.currentSrc || im.src)}" alt=""><p>${cap ? esc(cap.textContent) : ''}</p>`;
+  const close = () => { ov.remove(); removeEventListener('keydown', k); }, k = ev => { if (ev.key === 'Escape') close(); };
+  ov.addEventListener('click', close); addEventListener('keydown', k); document.body.appendChild(ov);
+});
 /* the calendar slide: same idea in small, lead picture large, two supporting ones, no frame */
 const MVA0 = 'camera-controls disable-zoom tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" interaction-prompt="none"';
 const mva = e => `${MVA0} camera-orbit="${esc(e.orbit || '135deg 64deg auto')}"`;
@@ -365,7 +381,7 @@ document.addEventListener('click', e => {
           const flush = () => { if (buf.length === 2) out.push(`<div class="pair">${buf[0]}${buf[1].replace('<i class="sp-n"', '<i class="sp-n lo"').replace('class="oc sp-d"', 'class="oc sp-d lo"').replace('<div class="sp-e">', '<div class="sp-e lo">')}</div>`); else if (buf.length) out.push(buf[0].replace('class="sg ', 'class="sg solo ')); buf.length = 0; };
           l.entries.forEach((e, j) => { const num = pad(j + 1);
           const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open ${dlong(dn)} in the calendar">${dshort(dn)}</a>`;
-          if (e.parts && e.parts.length > 1) { flush(); out.push(`<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`); return; }
+          if (e.parts && e.parts.length > 1) { flush(); vflush(); out.push(`<div class="sp-e">${node}${e.size === 's' ? sheet(e, num) : compose(e, i * 40 + j, num)}</div>`); return; }
           if (e.glb && e.m3 === 'bake') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin baked"><div class="bk" data-glb="${esc(e.glb)}" data-bake="${esc(e.bake)}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<label class="bk-amb"><span>Ambient light</span><input type="range" min="0" max="1.6" step="0.05" aria-label="Ambient light"></label><em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           if (e.glb && e.m3 === 'fin') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin lit"><div class="lt" data-glb="${esc(e.glb)}" data-orbit="${esc(e.orbit || '')}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<span class="lt-read">Light</span><em class="m3h">Drag a ring or the sun to move the light · drag elsewhere to turn · <a href="#" class="lt-reset">reset light</a></em></figcaption></figure></div>`); return; }
           if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3 ${esc(e.m3)}"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${mva(e)} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
@@ -392,7 +408,7 @@ document.addEventListener('click', e => {
     const W = el.clientWidth; if (!W) return;
     const L = el.querySelector('.cp-h .cp-p'), T = el.querySelector('.cp-t'), S = [...el.querySelectorAll('.cp-s .cp-p')];
     const rL = +L.dataset.r || 1.4, rS = S.map(x => +x.dataset.r || 1.4), cL = L.querySelector('span') ? 30 : 0, cS = S.map(x => x.querySelector('span') ? 34 : 0);
-    const fl = el.classList.contains('fl'), G = Math.round(Math.min(40, Math.max(18, W * .026))), maxH = innerHeight * .5;
+    const fl = el.classList.contains('fl'), G = Math.round(Math.min(40, Math.max(18, W * .026))), maxH = innerHeight * .64;
     el.classList.add('cpk');
     const tH = {}, mT = w => { w = Math.round(w); if (!(w in tH)) { T.style.width = w + 'px'; tH[w] = T.offsetHeight; } return tH[w]; };
     /* try every way of sending each supporting picture to the column under the lead or the one under the text, at three sizes; keep the tightest */
