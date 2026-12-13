@@ -133,6 +133,11 @@ projects:
     title: Architecture is not a backdrop. It is a camera, a route and a question.
     reflection: 'I learned to read Le Corbusier’s unbuilt Raj Bhavan as a sequence of views: vertical hierarchy, ramps, pools, shadow and thresholds. Framing became a way to make a vast building legible from the scale of a raindrop.'
     extras:
+    - cap: 'The palace, whole: the game model in grey'
+      img: /assets/img/term/unm/palace-model-grey.webp
+      glb: /assets/models/unm-palace-grey.glb
+      orbit: 135deg 60deg auto
+      note: 'Le Corbusier’s unbuilt palace as the game holds it, before any rule is added. Everything that follows reads it as architecture, turns it into puzzles and walks it as a raindrop. Drag to turn it.'
     - cap: 'The Unmeasured: where a footstep ends, a drop continues'
       img: /assets/img/term/unm/cover.jpg
       note: Mini Studio project. The object is a model of Le Corbusier’s unbuilt Governor’s Palace (Raj Bhavan), Chandigarh.
@@ -220,6 +225,12 @@ projects:
       - { img: /assets/img/term/unm/p/5d7d0a90.jpg, r: 1.33 }
       - { img: /assets/img/term/unm/p/5859d40f.jpg, r: 1.5 }
       - { img: /assets/img/term/unm/p/1c9d4087.jpg, r: 1.52 }
+    - cap: 'Level 02 on its own: the maze in grey'
+      img: /assets/img/term/unm/level2-model.webp
+      glb: /assets/models/unm-level2-grey.glb
+      orbit: 135deg 45deg auto
+      m3: fl
+      note: 'One level lifted out of the palace: walls, gaps and the route the drop has to find. Drag to turn it.'
     - cap: Pen and blue route studies
       img: /assets/img/term/unm/route-studies.jpg
       parts:
@@ -289,6 +300,12 @@ projects:
       vid: /assets/video/term/unm-niagara-water.mp4
       img: /assets/img/term/unm-niagara-water.jpg
       note: Water is built as a Niagara system laid over the architectural model, so the player's new body reads as fluid moving through the building.
+    - cap: 'The palace, finished: concrete and weather'
+      img: /assets/img/term/unm/palace-model.webp
+      glb: /assets/models/unm-palace.glb
+      orbit: 135deg 60deg auto
+      m3: fin
+      note: 'The same model at the end, now in its concrete materials: the building the player finally moves through as a drop. Light matters here, so the sun is yours to move.'
 - key: juan
   slug: rhapsody
   bridge: 'Three projects, one question: what does a frame, a rule or a body ask of the person inside it?'
@@ -502,7 +519,7 @@ projects:
     {%- endfor -%}
     ],"extras":[
     {%- for x in lens.extras -%}
-      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }},"orbit":{{ x.orbit | jsonify }},"m3":{{ x.m3 | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}

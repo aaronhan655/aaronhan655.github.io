@@ -64,9 +64,7 @@ projects:
       result: "One architectural action has two physical consequences, movement and survival. Indoors the upright maze turns in 90° steps; outdoors the whole site rotates under a fixed sun, so shadow protects the drop from evaporating."
     outcome: ["Two fully designed levels: The Fall and The Crossing", "A playable whitebox prototype in Unreal Engine with materials, a water-drop character study and water VFX"]
     models:
-      - { title: The palace model, need: "The Raj Bhavan model used in the game (the building, pools and ramps), exported without the maze floors.", src: "", poster: "" }
       - { title: Level 01 maze, need: "The Level 01 maze mesh (rotating part) with its doors, as one clean mesh.", src: "", poster: "" }
-      - { title: Level 02 outdoor site, need: "The Level 02 outdoor site that rotates under the sun, with the water channel.", src: "", poster: "" }
 
   juan:
     brief: "A VR film set beneath the Torrijos Ceiling, now at the V&A. Juan is the lowest-ranking kitchen servant, and the plates come back to him to be washed. A drop of oil draws a rat, and through the rat’s eyes, then a cat’s and a fly’s, he slips into the banquet hall he can never enter."

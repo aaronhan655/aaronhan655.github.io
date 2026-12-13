@@ -14,7 +14,7 @@ const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
   ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', orbit: x.orbit || '', m3: x.m3 || '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -87,7 +87,7 @@ function paintStrip() {
     sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.4) * .38).toFixed(3);
     sl.el.style.zIndex = 10 - Math.round(a);
     if (it.glb) {                                            /* only the centred day turns into a live model */
-      if (a < .35 && !sl.m) { sl.si.insertAdjacentHTML('beforeend', `<model-viewer class="mv" src="${esc(it.glb)}" poster="${esc(it.img)}" ${MVA}></model-viewer>`); sl.m = sl.si.lastChild; sl.si.classList.add('has-mv'); }
+      if (a < .35 && !sl.m) { sl.si.insertAdjacentHTML('beforeend', `<model-viewer class="mv" src="${esc(it.glb)}" poster="${esc(it.img)}" ${mva(it)}></model-viewer>`); sl.m = sl.si.lastChild; sl.si.classList.add('has-mv'); }
       else if (a > .6 && sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
     } else if (sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
     if (it.vid) {                                            /* only the centred film plays */
@@ -140,7 +140,8 @@ const compose = (e, seed, num) => {
     ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
 };
 /* the calendar slide: same idea in small, lead picture large, two supporting ones, no frame */
-const MVA = 'camera-controls disable-zoom tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" camera-orbit="135deg 64deg auto" interaction-prompt="none"';
+const MVA0 = 'camera-controls disable-zoom tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" interaction-prompt="none"';
+const mva = e => `${MVA0} camera-orbit="${esc(e.orbit || '135deg 64deg auto')}"`;
 const slideHTML = it => {
   const P = it.parts; if (!P || P.length < 2) return `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
   const hi = Math.min(P.length - 1, it.hero || 0), H = P[hi], S = P.filter((_, k) => k !== hi).slice(0, 2);
@@ -309,7 +310,8 @@ const needsViewer = [];
           l.entries.forEach((e, j) => { const num = pad(j + 1);
           const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open calendar day ${pad(dn + 1)}">Day ${pad(dn + 1)}</a>`;
           if (e.parts && e.parts.length > 1) { flush(); out.push(`<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`); return; }
-          if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${MVA} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
+          if (e.glb && e.m3 === 'fin') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin lit"><div class="lt" data-glb="${esc(e.glb)}" data-orbit="${esc(e.orbit || '')}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<span class="lt-read">Light</span><em class="m3h">Drag a ring or the sun to move the light · drag elsewhere to turn · <a href="#" class="lt-reset">reset light</a></em></figcaption></figure></div>`); return; }
+          if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3 ${esc(e.m3)}"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${mva(e)} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           const big = e.vid || e.note;
           const html = `<div class="sp-e">${node}<figure class="sg ${big ? 'big' : ''}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`;
           if (big) { flush(); out.push(html); return; }
@@ -318,6 +320,7 @@ const needsViewer = [];
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
+  if (document.querySelector('.lt[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-light.js'; document.head.appendChild(sc); }
   if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
 }
 
