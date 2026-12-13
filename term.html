@@ -3,8 +3,13 @@
 layout: term
 title: Term one · Frame, Rules, Presence
 summary: A one-term portfolio of Mum, The Unmeasured and Rhapsody de Juan. Three wheels (project, lens, entry) combine like a perpetual calendar into one day of the process archive.
+# weeks without a project, shown as gaps on the calendar scale
+breaks:
+  - { label: Reading week, from: '2026-11-09', to: '2026-11-15' }
 projects:
 - key: mum
+  from: '2026-10-02'      # first day of the project (YYYY-MM-DD); the calendar spreads its entries up to "to"
+  to: '2026-10-16'
   slug: mum
   bridge: 'What Mum taught me about the frame, The Unmeasured had to turn into a rule: if a camera can argue by composition, a level can argue by what it lets a body do.'
   lenses:
@@ -124,6 +129,8 @@ projects:
       - { img: /assets/img/term/mum/p/818866a3.jpg, r: 1.19 }
       - { img: /assets/img/term/mum/p/a3d2487c.jpg, r: 1.9 }
 - key: unmeasured
+  from: '2026-10-23'      # first day of the project (YYYY-MM-DD); the calendar spreads its entries up to "to"
+  to: '2026-11-06'
   slug: the-unmeasured
   bridge: The Unmeasured gave the player a borrowed body, a drop of water. Rhapsody de Juan takes the idea into VR, where the body that borrows is the viewer’s own.
   lenses:
@@ -307,6 +314,8 @@ projects:
       m3: fin
       note: 'The same model at the end, now in its concrete materials: the building the player finally moves through as a drop. Light matters here, so the sun is yours to move.'
 - key: juan
+  from: '2026-11-16'      # first day of the project (YYYY-MM-DD); the calendar spreads its entries up to "to"
+  to: '2026-11-27'
   slug: rhapsody
   bridge: 'Three projects, one question: what does a frame, a rule or a body ask of the person inside it?'
   lenses:
@@ -521,7 +530,7 @@ projects:
 {%- for group in page.projects -%}
   {%- assign project_url = '/projects/' | append: group.slug | append: '.html' -%}
   {%- assign project = site.projects | where: 'url', project_url | first -%}
-  {"key":{{ group.key | jsonify }},"bridge":{{ group.bridge | jsonify }},"study":{{ site.data.term_studies.projects[group.key] | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"video":{{ project.video | jsonify }},"poster":{{ project.poster | jsonify }},"lenses":[
+  {"key":{{ group.key | jsonify }},"bridge":{{ group.bridge | jsonify }},"study":{{ site.data.term_studies.projects[group.key] | jsonify }},"name":{{ project.title | jsonify }},"category":{{ project.category | jsonify }},"summary":{{ project.summary | jsonify }},"tagline":{{ project.tagline | jsonify }},"role":{{ project.role | jsonify }},"tools":{{ project.tools | jsonify }},"deliverables":{{ project.deliverables | jsonify }},"year":{{ project.year | jsonify }},"url":{{ project.url | jsonify }},"hero":{{ project.hero | jsonify }},"from":{{ group.from | jsonify }},"to":{{ group.to | jsonify }},"video":{{ group.video | default: project.video | jsonify }},"poster":{{ group.poster | default: project.poster | jsonify }},"lenses":[
   {%- for lens in group.lenses -%}
     {"key":{{ lens.key | jsonify }},"label":{{ lens.label | jsonify }},"title":{{ lens.title | jsonify }},"reflection":{{ lens.reflection | jsonify }},"entries":[
     {%- for image_index in lens.images -%}
@@ -536,7 +545,7 @@ projects:
   {%- endfor -%}
   ]}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
-],"roles":{{ site.data.term_studies.roles | jsonify }}}
+],"roles":{{ site.data.term_studies.roles | jsonify }},"breaks":{{ page.breaks | jsonify }}}
 {%- endcapture -%}
 <script id="term-data" type="application/json">{{ term_json }}</script>
 
@@ -561,6 +570,7 @@ projects:
       <div class="rl" id="ruler" aria-label="Day scale, drag sideways"><div class="rt" id="rt"></div><div class="cm"></div></div>
       <div class="tx"><div class="tick"><span id="dn"></span><u id="infoBtn" role="button" tabindex="0">Info</u></div><div class="fm" id="fm"></div></div>
       <div class="cap" id="cap"></div>
+      <div class="kd" id="kd"></div>
       <div class="ml" id="ml"></div>
     </div>
   </div>

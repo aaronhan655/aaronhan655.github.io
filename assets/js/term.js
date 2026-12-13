@@ -9,6 +9,14 @@ const raw = JSON.parse(dataEl.textContent);
 const BASE = (document.documentElement.dataset.base || '').replace(/\/$/, '');
 const abs = u => !u ? '' : /^(https?:)?\/\//.test(u) ? u : BASE + (u[0] === '/' ? u : '/' + u);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const VER = ((document.querySelector('script[src*="/term.js"]') || {}).src || '').replace(/^[^?]*/, '');
+const MODS = {};
+const loadMod = name => MODS[name] || (MODS[name] = new Promise(res => {
+  const g = name === 'bake' ? 'TermBake' : 'TermLight'; if (window[g]) return res(window[g]);
+  let sc = document.querySelector(`script[src*="/term-${name}.js"]`);
+  if (!sc) { sc = document.createElement('script'); sc.type = 'module'; sc.src = `/assets/js/term-${name}.js` + VER; document.head.appendChild(sc); }
+  const t = setInterval(() => { if (window[g]) { clearInterval(t); res(window[g]); } }, 60);
+}));
 
 const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
@@ -19,6 +27,27 @@ const PR = raw.projects.map(p => ({
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
 const dayIndex = (p, l, e) => days.findIndex(d => d[0] === p && d[1] === l && d[2] === e);
+/* ---------- real dates: each project's entries spread across its own weeks (from / to in term.html) ---------- */
+const DAY = 864e5, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const pd = v => { const m = String(v || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) : null; };
+const T0 = Math.min(...PR.map(p => pd(p.from)).filter(x => x !== null), Infinity);
+const DOFF = new Array(N).fill(0); {
+  let seq = 0;
+  PR.forEach((p, pi) => {
+    const idx = days.map((d, i) => d[0] === pi ? i : -1).filter(i => i >= 0), a0 = pd(p.from), b0 = pd(p.to);
+    const a = a0 !== null && isFinite(T0) ? (a0 - T0) / DAY : seq, b = b0 !== null && isFinite(T0) ? (b0 - T0) / DAY : a + idx.length - 1;
+    idx.forEach((i, k) => { DOFF[i] = idx.length > 1 ? a + k * (b - a) / (idx.length - 1) : a; });
+    seq = b + 2;
+  });
+}
+const SPAN = Math.ceil(Math.max(...DOFF)) + 1, CYC = SPAN + 5;
+const BRK = (raw.breaks || []).map(b => ({ label: b.label, a: (pd(b.from) - T0) / DAY, b: (pd(b.to) - T0) / DAY })).filter(b => isFinite(b.a) && isFinite(b.b));
+const dateOf = i => new Date((isFinite(T0) ? T0 : Date.UTC(2026, 9, 2)) + Math.round(DOFF[mod(i, N)]) * DAY);
+const dshort = i => { const d = dateOf(i); return `${pad(d.getUTCDate())} ${MON[d.getUTCMonth()]}`; };
+const dlong = i => { const d = dateOf(i); return `${WD[d.getUTCDay()]} ${pad(d.getUTCDate())} ${MON[d.getUTCMonth()]}`; };
+const absOff = j => Math.floor(j / N) * CYC + DOFF[mod(j, N)];
+const xAt = v => { const i0 = Math.floor(v), f = v - i0; return absOff(i0) + (absOff(i0 + 1) - absOff(i0)) * f; };
+const nearestIdx = x => { const c = Math.floor(x / CYC); let best = 0, bd = Infinity; for (let cc = c - 1; cc <= c + 1; cc++) for (let i = 0; i < N; i++) { const d = Math.abs(cc * CYC + DOFF[i] - x); if (d < bd) { bd = d; best = cc * N + i; } } return best; };
 const near = (to, from, n) => { let d = mod(to - from, n); if (d > n / 2) d -= n; return d; };
 
 /* ---------- state: three wheels, each an unbounded integer position ---------- */
@@ -69,6 +98,7 @@ function paintWheels() {
 }
 
 /* ---------- picture strip: seven pooled slides sliding sideways ---------- */
+const dropMv = sl => { if (sl.m && sl.m._dispose) sl.m._dispose(); sl.si.querySelectorAll('.mv,.mvr').forEach(n => n.remove()); sl.m = null; sl.si.classList.remove('has-mv'); };
 const SL = 7;
 let ARC = 4.6;                                           /* circle radius in slide widths: bigger = gentler curve */
 const slides = Array.from({ length: SL }, () => { const el = document.createElement('div'); el.className = 'sl'; el.innerHTML = '<div class="si"></div><div class="sn"></div>'; strip.appendChild(el); return { el, si: el.firstChild, sn: el.lastChild, j: null, v: null }; });
@@ -78,18 +108,22 @@ function paintStrip() {
     const j = c + k, sl = slides[mod(j, SL)], d = j - dpos, a = Math.abs(d);
     const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
     if (sl.j !== j) {
-      sl.j = j; sl.v = null; sl.m = null; sl.si.classList.remove('has-mv');
+      sl.j = j; sl.v = null; if (sl.m) dropMv(sl); sl.m = null; sl.si.classList.remove('has-mv');
       sl.si.innerHTML = slideHTML(it);
-      sl.sn.textContent = `${pad(mod(j, N) + 1)} · ${PR[p].name}`;
+      sl.sn.textContent = `${dshort(j)} · ${PR[p].name}`;
     }
     const th = d * pitch / R, x = R * Math.sin(th), y = R * (1 - Math.cos(th)), sc = 1 - Math.min(a, 1.4) * .07;
     sl.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${th.toFixed(4)}rad) scale(${sc.toFixed(3)})`;
     sl.el.style.opacity = Math.max(0, 1 - Math.min(a, 2.4) * .38).toFixed(3);
     sl.el.style.zIndex = 10 - Math.round(a);
-    if (it.glb && it.m3 !== 'bake') {                        /* only the centred day turns into a live model */
-      if (a < .35 && !sl.m) { sl.si.insertAdjacentHTML('beforeend', `<model-viewer class="mv" src="${esc(it.glb)}" poster="${esc(it.img)}" ${mva(it)}></model-viewer>`); sl.m = sl.si.lastChild; sl.si.classList.add('has-mv'); }
-      else if (a > .6 && sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
-    } else if (sl.m) { sl.m.remove(); sl.m = null; sl.si.classList.remove('has-mv'); }
+    if (it.glb) {                                            /* only the centred day turns into a live model, the same viewer as in the long read */
+      if (a < .35 && !sl.m) {
+        if (it.m3 === 'bake') { sl.si.insertAdjacentHTML('beforeend', `<div class="bk mv" data-glb="${esc(it.glb)}" data-bake="${esc(it.bake)}"></div>`); const el = sl.si.lastChild; loadMod('bake').then(f => el.isConnected && f(el)); }
+        else if (it.m3 === 'fin') { sl.si.insertAdjacentHTML('beforeend', `<div class="lt mv" data-glb="${esc(it.glb)}" data-orbit="${esc(it.orbit)}"></div><span class="lt-read mvr"></span>`); const el = sl.si.querySelector('.lt.mv'); loadMod('light').then(f => el.isConnected && f(el)); }
+        else sl.si.insertAdjacentHTML('beforeend', `<model-viewer class="mv" src="${esc(it.glb)}" poster="${esc(it.img)}" ${mva(it)}></model-viewer>`);
+        sl.m = sl.si.querySelector('.mv'); sl.si.classList.add('has-mv');
+      } else if (a > .6 && sl.m) dropMv(sl);
+    } else if (sl.m) dropMv(sl);
     if (it.vid) {                                            /* only the centred film plays */
       if (a < .35 && !sl.v) { const v = document.createElement('video'); v.src = it.vid; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; sl.si.appendChild(v); sl.v = v; v.play && v.play().catch(() => {}); }
       else if (a > .6 && sl.v) { sl.v.pause(); sl.v.remove(); sl.v = null; }
@@ -97,31 +131,34 @@ function paintStrip() {
   }
 }
 
-/* ---------- day scale: one tick per day, project and lens starts taller and labelled ---------- */
+/* ---------- day scale: a real calendar, one tick per day, Mondays taller, entries as dots, breaks as gaps ---------- */
 const ticks = [];
 function buildRuler() {
   const rt = $('rt'); let h = '';
-  for (let c = -1; c <= 1; c++) days.forEach(([p, l, e], i) => {
-    const g = c * N + i, it = PR[p].lenses[l].entries[e], first = e === 0;
-    h += `<i class="tk${first && l === 0 ? ' pj' : first ? ' l' : ''}${it.note ? ' pr' : ''}" data-i="${i}" style="left:${g}px"></i>`;
-    if (first) {
-      const len = PR[p].lenses[l].entries.length;
-      if (l === 0) h += `<span class="tl pj" style="left:${g}px;width:${PR[p].lenses.reduce((a, x) => a + x.entries.length, 0)}px;top:5px">${esc(PR[p].name)}</span>`;
-      h += `<span class="tl" style="left:${g}px;width:${len}px;top:18px">${esc(PR[p].lenses[l].label)}</span>`;
+  const projAt = PR.map((p, pi) => { const o = days.map((d, i) => d[0] === pi ? DOFF[i] : null).filter(x => x !== null); return [Math.min(...o), Math.max(...o)]; });
+  for (let c = -1; c <= 1; c++) {
+    for (let k = 0; k < SPAN; k++) {
+      const g = c * CYC + k, wd = new Date(T0 + k * DAY).getUTCDay(), inBrk = BRK.some(b => k >= b.a && k <= b.b);
+      const pj = projAt.some(r => Math.round(r[0]) === k);
+      h += `<i class="tk${pj ? ' pj' : wd === 1 ? ' l' : ''}${inBrk ? ' brk' : ''}" data-k="${k}" style="left:${g}px"></i>`;
+      if (new Date(T0 + k * DAY).getUTCDate() === 1 || k === 0) h += `<span class="mo" style="left:${g}px">${MON[new Date(T0 + k * DAY).getUTCMonth()]}</span>`;
     }
-  });
+    days.forEach((d, i) => { h += `<i class="ed" data-i="${i}" style="left:${c * CYC + DOFF[i]}px"></i>`; });
+    PR.forEach((p, pi) => { const [a0, b0] = projAt[pi]; h += `<span class="tl pj" style="left:${c * CYC + a0}px;width:${b0 - a0 + 1}px;top:5px">${esc(p.name)}</span>`; });
+    BRK.forEach(b => { h += `<span class="tl bk" style="left:${c * CYC + b.a}px;width:${b.b - b.a + 1}px;top:5px">${esc(b.label)}</span>`; });
+  }
   rt.innerHTML = h;
-  rt.querySelectorAll('.tk,.tl').forEach(n => { n._x = parseFloat(n.style.left); if (n.classList.contains('tl')) n._w = parseFloat(n.style.width); });
-  ticks.length = 0; rt.querySelectorAll('.tk').forEach(n => ticks.push(n));
+  rt.querySelectorAll('.tk,.tl,.ed,.mo').forEach(n => { n._x = parseFloat(n.style.left); if (n.classList.contains('tl')) n._w = parseFloat(n.style.width); });
+  ticks.length = 0; rt.querySelectorAll('.ed').forEach(n => ticks.push(n));
   layoutRuler();
 }
 function layoutRuler() {
-  $('rt').querySelectorAll('.tk').forEach(n => { n.style.left = n._x * TW + 'px'; });
+  $('rt').querySelectorAll('.tk,.ed,.mo').forEach(n => { n.style.left = n._x * TW + 'px'; });
   $('rt').querySelectorAll('.tl').forEach(n => { n.style.left = n._x * TW + 'px'; n.style.width = Math.max(10, n._w * TW - 6) + 'px'; });
 }
 let lastTick = -1;
 function paintRuler() {
-  $('rt').style.transform = `translateX(${(-mod(dpos, N) * TW).toFixed(1)}px)`;
+  $('rt').style.transform = `translateX(${(-xAt(dpos) * TW).toFixed(1)}px)`;
   const a = mod(Math.round(dpos), N);
   if (a !== lastTick) { lastTick = a; ticks.forEach(n => n.classList.toggle('on', +n.dataset.i === a)); }
 }
@@ -132,7 +169,7 @@ const STK = ['M2 9C24 1 44 13 94 4C46 10 26 5 2 11Z', 'M2 5C30 12 58 0 94 8C58 5
 const stroke = seed => `<svg class="gd" viewBox="0 0 96 14" aria-hidden="true"><path d="${STK[seed % 3]}"/></svg>`;
 const pic = (q, c) => `<div class="cp-p ${c || ''}" data-r="${+q.r || 1.4}"><img src="${esc(q.img)}" alt="${esc(q.cap || '')}" loading="lazy" decoding="async">${q.cap ? `<span>${esc(q.cap)}</span>` : ''}</div>`;
 const compose = (e, seed, num) => {
-  const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
+  const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), nsup = P.length > 6 ? 2 : 3, sup = rest.slice(0, nsup), more = rest.slice(nsup);
   const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
   return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}"><div class="cp-h">${pic(H, 'lead')}</div>
     <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
@@ -155,12 +192,13 @@ function update() {
   const s = sel(), p = PR[s[0]], l = p.lenses[s[1]], it = l.entries[s[2]], n = dayOf(s) + 1;
   lastKey = s.join('.');
   dtgt += near(n - 1, mod(dtgt, N), N);
-  $('dn').textContent = `[${pad(n)}/${N}]`; $('ctr').textContent = `${pad(n)}/${N}`;
-  $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = Day ${pad(n)}`;
+  $('dn').textContent = dlong(n - 1); $('ctr').textContent = `${dshort(n - 1)} · ${pad(n)}/${N}`;
+  $('fm').textContent = `${p.name} × ${l.label} × ${pad(s[2] + 1)} = ${dlong(n - 1)} 2026`;
   $('cap').textContent = (it.vid ? '▶ ' : it.glb ? '3D · ' : '') + it.cap;
+  $('kd').textContent = it.note || l.title;
   if (s[0] !== lastProj) {
     lastProj = s[0]; const st = p.study || {}, mine = st.mine || [], tm = (st.team || {}).members || [];
-    $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}</p><ul class="mine">${mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${tm.length ? `<p class="nm">${teamLine(st)}</p>` : ''}<p class="hint">Turn a wheel or slide the pictures. Scroll for roles and projects ↓</p>`;
+    $('me').innerHTML = `<p class="k">My part · ${esc(p.name)}${tm.length ? ` <span>· ${teamLine(st)}</span>` : ''}</p><p class="mine">${mine.map(x => `<span>${esc(x)}</span>`).join('')}</p>`;
     $('ml').innerHTML = `<b>My part</b> ${mine.map(esc).join(' · ')}${tm.length ? ` <span>· ${teamLine(st)}</span>` : ''}`;
   }
   $('inf').innerHTML = `<p class="t">${esc(l.title)}</p><p>${esc(l.reflection)}</p>${it.note ? `<p class="nt"><b>${it.vid ? 'Process film' : it.glb ? '3D model' : 'Process drawing'}.</b> ${esc(it.note)}</p>` : ''}<p class="pl">${esc(p.name)} / ${lensLine(p, s[1])}</p>`;
@@ -215,21 +253,29 @@ pool.forEach((w, k) => {
 /* sideways scrubbing: the picture strip and the day scale move the same day position */
 function bindScrub(el, tap) {
   let sd = null;
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.inf,model-viewer')) return; sd = { x: e.clientX, base: dpos, moved: false }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.inf,model-viewer,.bk,.lt')) return; sd = { x: e.clientX, base: dpos, moved: false }; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => {
     if (!sd) return; const dx = e.clientX - sd.x, sc = el === sv ? pitch : TW;
     if (!sd.moved && Math.abs(dx) > 6) { sd.moved = true; scrub = true; kick(); }
-    if (sd.moved) { dpos = sd.base - dx / sc; const r = Math.round(dpos); if (mod(r, N) !== dayOf(sel())) goDay(r); }
+    if (sd.moved) {
+      if (el === sv) { dpos = sd.base - dx / sc; const r = Math.round(dpos); if (mod(r, N) !== dayOf(sel())) goDay(r); }
+      else { const r = nearestIdx(xAt(sd.base) - dx / TW); dpos = r; if (mod(r, N) !== dayOf(sel())) goDay(r); }
+    }
   });
   const end = e => {
     if (!sd) return; const q = sd; sd = null; scrub = false;
-    if (q.moved) { const dx = e.clientX - q.x, sc = el === sv ? pitch : TW; let t = Math.round(q.base - dx / sc); if (t === Math.round(q.base) && Math.abs(dx) > 40) t += dx < 0 ? 1 : -1; goDay(t); kick(); return; }
+    if (q.moved) {
+      const dx = e.clientX - q.x;
+      if (el === sv) { let t = Math.round(q.base - dx / pitch); if (t === Math.round(q.base) && Math.abs(dx) > 40) t += dx < 0 ? 1 : -1; goDay(t); }
+      else goDay(nearestIdx(xAt(q.base) - dx / TW));
+      kick(); return;
+    }
     if (e.type !== 'pointercancel' && !infoOpen) tap(e);
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 bindScrub(sv, e => { const n = e.target.closest && e.target.closest('.sl'), node = n && slides.find(x => x.el === n); if (node && node.j !== Math.round(dpos)) goDay(node.j); else step(1); });
-bindScrub($('ruler'), e => { const r = $('ruler').getBoundingClientRect(); goDay(Math.round(dpos + (e.clientX - r.left - r.width / 2) / TW)); });
+bindScrub($('ruler'), e => { const r = $('ruler').getBoundingClientRect(); goDay(nearestIdx(xAt(dpos) + (e.clientX - r.left - r.width / 2) / TW)); });
 sv.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 30) { e.preventDefault(); step(Math.sign(e.deltaX)); } }, { passive: false });
 $('prevBtn').addEventListener('click', () => step(-1)); $('nextBtn').addEventListener('click', () => step(1));
 addEventListener('keydown', e => {
@@ -246,7 +292,7 @@ $('infoBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
   const peek = $('peek'); let h = '';
   days.forEach(([p, l, e], n) => {
     const P = PR[p], L = P.lenses[l], it = L.entries[e];
-    h += `<a class="row${e === 0 && l === 0 && p ? ' first' : ''}" href="#top" data-n="${n}" data-img="${esc(it.img)}"><span>${pad(n + 1)}</span><span>${esc(P.name)}</span><span>${esc(L.label)}</span><span class="t">${esc(it.cap)}</span></a>`;
+    h += `<a class="row${e === 0 && l === 0 && p ? ' first' : ''}" href="#top" data-n="${n}" data-img="${esc(it.img)}"><span>${dshort(n)}</span><span>${esc(P.name)}</span><span>${esc(L.label)}</span><span class="t">${esc(it.cap)}</span></a>`;
   });
   $('rows').innerHTML = h;
   $('idxSub').textContent = `${N} days · tap a row to jump the calendar there`;
@@ -266,12 +312,22 @@ $('rolegrid').innerHTML = PR.map((p, i) => {
 /* ---------- long read: one board per project ---------- */
 const CUBE = '<svg viewBox="0 0 64 64" class="cube" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>';
 const needsViewer = [];
+const ytId = u => { const m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/); return m ? m[1] : ''; };
+/* a YouTube film plays in place: the still turns into the player on click */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button.yt'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  f.title = b.getAttribute('aria-label') || 'Film'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.className = 'ytf';
+  b.replaceWith(f);
+});
 {
   const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
   $('pjs').innerHTML = PR.map((p, i) => {
     const st = p.study, yt = /youtu/.test(p.video || ''), mp4 = /\.mp4($|\?)/.test(p.video || '');
     const hero = mp4 ? `<video src="${esc(p.video)}" poster="${esc(p.poster)}" controls playsinline preload="none"></video>`
-      : `<img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">${yt ? `<a class="lk" href="${esc(p.video)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}`;
+      : yt ? `<button class="yt" type="button" data-yt="${esc(ytId(p.video))}" aria-label="Play ${esc(p.name)}"><img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy"><i class="yp" aria-hidden="true"></i><span class="lk">Play film</span></button>`
+      : `<img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">`;
     const facts = [['Role', list(p.role).join(' · ')], ['Tools', p.tools], ['Deliverables', p.deliverables]].filter(f => f[1]);
     const team = st.team || { members: [] };
     const pipe = (st.pipeline || []).map(x => { const base = String(x.img || '').split('/').pop(); const d = days.findIndex(([a, b, c]) => a === i && String((PR[a].lenses[b].entries[c].img || '')).split('/').pop() === base); return { ...x, day: d }; });
@@ -291,7 +347,7 @@ const needsViewer = [];
         <section class="jr" aria-label="Design journey of ${esc(p.name)}"><nav class="pbar" aria-label="Steps"><span class="pk">Pipeline</span>${pipe.map((x, k) => `<a class="ps ${x.mine ? 'mine' : ''} ${k ? '' : 'on'}" href="#" data-k="${k}"><i></i><span>${esc(x.step)}</span></a>`).join('')}</nav><div class="jr-in">
           <div class="jr-l"><h3 class="jt">Design journey <span class="jk"><i class="sq"></i> my part <i class="sq g"></i> team</span></h3>
             <ol class="st">${pipe.map((x, k) => `<li class="stg ${x.mine ? 'mine' : ''}" data-k="${k}"><figure class="orb"><img src="${esc(abs(x.img))}" alt="${esc(x.step)}" loading="lazy" decoding="async"></figure>
-              <div class="stx"><h4><span class="no">Step ${k + 1}${x.day >= 0 ? ` · <a class="oc" href="#top" data-n="${x.day}" title="Open calendar day ${pad(x.day + 1)}">Cal. ${pad(x.day + 1)}</a>` : ''}</span>${esc(x.step)}</h4><p>${esc(x.text)}</p>${x.mine ? `<em class="mt"><i class="sq"></i>My part${x.tag ? ' · ' + esc(x.tag) : ''}</em>` : ''}</div></li>`).join('')}</ol></div>
+              <div class="stx"><h4><span class="no">Step ${k + 1}${x.day >= 0 ? ` · <a class="oc" href="#top" data-n="${x.day}" title="Open ${dlong(x.day)} in the calendar">${dshort(x.day)}</a>` : ''}</span>${esc(x.step)}</h4><p>${esc(x.text)}</p>${x.mine ? `<em class="mt"><i class="sq"></i>My part${x.tag ? ' · ' + esc(x.tag) : ''}</em>` : ''}</div></li>`).join('')}</ol></div>
           <div class="jr-big" aria-hidden="true">${pipe.map((x, k) => `<figure class="bg${k ? '' : ' on'}"><img src="${esc(abs(x.img))}" alt="" loading="lazy" decoding="async"><figcaption>Step ${k + 1} · ${esc(x.step)}</figcaption></figure>`).join('')}</div>
           <svg class="jr-path" aria-hidden="true"></svg>
         </div></section>
@@ -304,25 +360,26 @@ const needsViewer = [];
         </div>
       </div>
       ${p.lenses.map(l => `<div class="lens-row spn rv" id="${esc(p.key)}-${esc(l.key)}"><h3>${esc(l.label)} <a class="oc" href="#top" data-n="${dayIndex(i, p.lenses.indexOf(l), 0)}">Open in calendar ↑</a></h3><div class="lh"><p class="stmt">${esc(l.title)}</p><p class="rf">${esc(l.reflection)}</p></div>
-        <div class="grid">${(() => { const out = [], buf = [];
+        <div class="grid">${(() => { const out = [], buf = [], vbuf = [];
+          const vflush = () => { if (vbuf.length === 2) out.push(`<div class="pair vids">${vbuf[0]}${vbuf[1].replace('<i class="sp-n"', '<i class="sp-n lo"').replace('class="oc sp-d"', 'class="oc sp-d lo"').replace('<div class="sp-e">', '<div class="sp-e lo">')}</div>`); else if (vbuf.length) out.push(vbuf[0]); vbuf.length = 0; };
           const flush = () => { if (buf.length === 2) out.push(`<div class="pair">${buf[0]}${buf[1].replace('<i class="sp-n"', '<i class="sp-n lo"').replace('class="oc sp-d"', 'class="oc sp-d lo"').replace('<div class="sp-e">', '<div class="sp-e lo">')}</div>`); else if (buf.length) out.push(buf[0].replace('class="sg ', 'class="sg solo ')); buf.length = 0; };
           l.entries.forEach((e, j) => { const num = pad(j + 1);
-          const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open calendar day ${pad(dn + 1)}">Day ${pad(dn + 1)}</a>`;
+          const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open ${dlong(dn)} in the calendar">${dshort(dn)}</a>`;
           if (e.parts && e.parts.length > 1) { flush(); out.push(`<div class="sp-e">${node}${compose(e, i * 40 + j, num)}</div>`); return; }
           if (e.glb && e.m3 === 'bake') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin baked"><div class="bk" data-glb="${esc(e.glb)}" data-bake="${esc(e.bake)}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<label class="bk-amb"><span>Ambient light</span><input type="range" min="0" max="1.6" step="0.05" aria-label="Ambient light"></label><em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           if (e.glb && e.m3 === 'fin') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin lit"><div class="lt" data-glb="${esc(e.glb)}" data-orbit="${esc(e.orbit || '')}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<span class="lt-read">Light</span><em class="m3h">Drag a ring or the sun to move the light · drag elsewhere to turn · <a href="#" class="lt-reset">reset light</a></em></figcaption></figure></div>`); return; }
           if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3 ${esc(e.m3)}"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${mva(e)} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           const big = e.vid || e.note;
           const html = `<div class="sp-e">${node}<figure class="sg ${big ? 'big' : ''}${e.note ? ' proc' : ''}${/\/term\/juan\//.test(e.img) ? ' free' : ''}">${e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="none"></video>` : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`}<figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`;
-          if (big) { flush(); out.push(html); return; }
-          buf.push(html); if (buf.length === 2) flush(); });
-          flush(); return out.join(''); })()}</div></div>`).join('')}
+          if (e.vid) { flush(); vbuf.push(html); if (vbuf.length === 2) vflush(); return; }    /* devlog films: two to a row */
+          if (big) { flush(); vflush(); out.push(html); return; }
+          vflush(); buf.push(html); if (buf.length === 2) flush(); });
+          flush(); vflush(); return out.join(''); })()}</div></div>`).join('')}
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
-  const VER = ((document.querySelector('script[src*="/term.js"]') || {}).src || '').replace(/^[^?]*/, '');
-  if (document.querySelector('.bk[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-bake.js' + VER; document.head.appendChild(sc); }
-  if (document.querySelector('.lt[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-light.js' + VER; document.head.appendChild(sc); }
+  if (document.querySelector('.bk[data-glb]')) loadMod('bake');
+  if (document.querySelector('.lt[data-glb]')) loadMod('light');
   if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
 }
 
@@ -335,7 +392,7 @@ const needsViewer = [];
     const W = el.clientWidth; if (!W) return;
     const L = el.querySelector('.cp-h .cp-p'), T = el.querySelector('.cp-t'), S = [...el.querySelectorAll('.cp-s .cp-p')];
     const rL = +L.dataset.r || 1.4, rS = S.map(x => +x.dataset.r || 1.4), cL = L.querySelector('span') ? 30 : 0, cS = S.map(x => x.querySelector('span') ? 34 : 0);
-    const fl = el.classList.contains('fl'), G = Math.round(Math.min(40, Math.max(18, W * .026))), maxH = innerHeight * .64;
+    const fl = el.classList.contains('fl'), G = Math.round(Math.min(40, Math.max(18, W * .026))), maxH = innerHeight * .5;
     el.classList.add('cpk');
     const tH = {}, mT = w => { w = Math.round(w); if (!(w in tH)) { T.style.width = w + 'px'; tH[w] = T.offsetHeight; } return tH[w]; };
     /* try every way of sending each supporting picture to the column under the lead or the one under the text, at three sizes; keep the tightest */

@@ -11,6 +11,7 @@ const loader = new GLTFLoader().setDRACOLoader(draco);
 const texLoader = new THREE.TextureLoader();
 
 function setup(el) {
+  if (el._init) return; el._init = true;
   const cfg = JSON.parse(el.dataset.bake || '{}');           /* { maps: [url...], gain: n, exposure: n, orbit: "theta phi", fill: n } */
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -84,7 +85,11 @@ function setup(el) {
   controls.addEventListener('change', () => { moving = 30; kick(); });
   const frame = () => { raf = 0; if (!visible) return; controls.update(); renderer.render(scene, camera); if (moving-- > 0) raf = requestAnimationFrame(frame); };
   const kick = () => { moving = Math.max(moving, 2); if (!raf && visible) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { rootMargin: '120px' }).observe(el);
-  new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); kick(); }).observe(el);
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { rootMargin: '120px' }); io.observe(el);
+  const ro = new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); kick(); }); ro.observe(el);
+  el._dispose = () => { visible = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); controls.dispose();
+    scene.traverse(o => { if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => m.dispose()); });
+    maps.forEach(t => t.dispose()); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); };
 }
+window.TermBake = setup;
 document.querySelectorAll('.bk[data-glb]').forEach(setup);

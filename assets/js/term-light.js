@@ -29,6 +29,7 @@ function makeRing(color, R, opacity, dashedShare = .28, seed = 0) {
 }
 
 function setup(el) {
+  if (el._init) return; el._init = true;
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1)); renderer.setSize(W(), H());
@@ -142,8 +143,12 @@ function setup(el) {
     controls.update(); renderer.render(scene, camera); raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { rootMargin: '120px' }).observe(el);
-  new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); kick(); }).observe(el);
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { rootMargin: '120px' }); io.observe(el);
+  const ro = new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); kick(); }); ro.observe(el);
+  el._dispose = () => { visible = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); controls.dispose();
+    scene.traverse(o => { if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); });
+    renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); };
 }
 
+window.TermLight = setup;
 document.querySelectorAll('.lt[data-glb]').forEach(setup);

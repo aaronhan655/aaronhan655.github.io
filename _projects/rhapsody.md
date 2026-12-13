@@ -12,8 +12,8 @@ year: "2026"
 role: "3D modelling, level building, Unreal Blueprints"
 tools: "Unreal Engine (Blueprints), 3D modelling, stereoscopic VR"
 deliverables: "VR immersive film: monoscopic, stereoscopic and headset versions"
-video: "/assets/video/rhapsody-clip.mp4"
-poster: "/assets/img/rhapsody/clip-poster.jpg"
+video: "/assets/video/rhapsody-final.mp4"
+poster: "/assets/img/rhapsody/final-poster.jpg"
 play: ""
 gallery_columns: 1
 gallery:
