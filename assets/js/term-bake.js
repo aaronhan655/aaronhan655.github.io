@@ -50,6 +50,9 @@ function setup(el) {
       o.material = Array.isArray(o.material) ? next : next[0];
     });
     drop.forEach(o => o.parent && o.parent.remove(o));
+    /* glass with transmission makes three.js draw the whole scene twice; plain see-through glass is enough here */
+    m.traverse(o => { if (!o.isMesh) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(s => { if (s.transmission > 0) { s.transmission = 0; s.transparent = true; s.opacity = Math.min(s.opacity, .55); s.depthWrite = false; s.needsUpdate = true; } }); });
+    m.traverse(o => { o.matrixAutoUpdate = false; o.updateMatrix(); });
     function basic(s, lmTex) {
       return new THREE.MeshBasicMaterial({ name: s.name, map: s.map || null, color: s.color ? s.color.clone() : 0xffffff, lightMap: lmTex, lightMapIntensity: gain,
         transparent: s.transparent, opacity: s.opacity, alphaTest: s.alphaTest, side: s.side });
@@ -77,6 +80,10 @@ function setup(el) {
     el.classList.add('on'); kick();
   }, undefined, () => el.classList.add('err'));
 
+  const PR = Math.min(1.5, devicePixelRatio || 1), PR_MOVE = Math.min(1, PR);
+  let settle = 0;
+  controls.addEventListener('start', () => { clearTimeout(settle); if (renderer.getPixelRatio() !== PR_MOVE) { renderer.setPixelRatio(PR_MOVE); renderer.setSize(W(), H()); } });
+  controls.addEventListener('end', () => { clearTimeout(settle); settle = setTimeout(() => { renderer.setPixelRatio(PR); renderer.setSize(W(), H()); kick(); }, 260); });
   let visible = false, raf = 0, moving = 0;
   controls.addEventListener('change', () => { moving = 30; kick(); });
   const frame = () => { raf = 0; if (!visible) return; controls.update(); renderer.render(scene, camera); if (moving-- > 0) raf = requestAnimationFrame(frame); };

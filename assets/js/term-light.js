@@ -31,9 +31,9 @@ function makeRing(color, R, opacity, dashedShare = .28, seed = 0) {
 function setup(el) {
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(W(), H());
+  renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .85;
@@ -42,6 +42,10 @@ function setup(el) {
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .7;
   renderer.domElement.addEventListener('pointerdown', () => { controls.enableZoom = true; });
   renderer.domElement.addEventListener('pointerleave', () => { controls.enableZoom = false; });
+  const PR = Math.min(1.5, devicePixelRatio || 1); let settle = 0;
+  const lo = () => { clearTimeout(settle); if (renderer.getPixelRatio() !== 1) { renderer.setPixelRatio(1); renderer.setSize(W(), H()); } };
+  const hi = () => { clearTimeout(settle); settle = setTimeout(() => { renderer.setPixelRatio(PR); renderer.setSize(W(), H()); }, 260); };
+  controls.addEventListener('start', lo); controls.addEventListener('end', hi);
 
   const sun = new THREE.DirectionalLight(0xfff4e6, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
   scene.add(sun, sun.target);
@@ -119,11 +123,11 @@ function setup(el) {
   });
   renderer.domElement.addEventListener('pointerdown', e => {
     toNdc(e); const h = hitWhat(); if (!h) return;
-    e.stopPropagation(); controls.enabled = false; renderer.domElement.setPointerCapture(e.pointerId); renderer.domElement.style.cursor = 'grabbing';
+    e.stopPropagation(); lo(); controls.enabled = false; renderer.domElement.setPointerCapture(e.pointerId); renderer.domElement.style.cursor = 'grabbing';
     drag = h.kind === 'sun' ? { kind: 'sun' } : { kind: 'ring', ring: h.ring, axis: axisOf(h.ring), x: e.clientX }; if (drag.axis) drag.v0 = onPlane(drag.axis);
     highlight(h);
   }, true);
-  const end = () => { if (!drag) return; drag = null; controls.enabled = true; highlight(hover); };
+  const end = () => { if (!drag) return; hi(); drag = null; controls.enabled = true; highlight(hover); };
   renderer.domElement.addEventListener('pointerup', end); renderer.domElement.addEventListener('pointercancel', end);
   const reset = el.parentElement.querySelector('.lt-reset');
   if (reset) reset.addEventListener('click', e => { e.preventDefault(); lightDir.set(-.55, .72, .42).normalize(); place(); kick(); });
