@@ -320,8 +320,9 @@ const needsViewer = [];
       ${p.bridge ? `<p class="bridge rv">${esc(p.bridge)}</p>` : ''}
     </article>`;
   }).join('');
-  if (document.querySelector('.bk[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-bake.js'; document.head.appendChild(sc); }
-  if (document.querySelector('.lt[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-light.js'; document.head.appendChild(sc); }
+  const VER = ((document.querySelector('script[src*="/term.js"]') || {}).src || '').replace(/^[^?]*/, '');
+  if (document.querySelector('.bk[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-bake.js' + VER; document.head.appendChild(sc); }
+  if (document.querySelector('.lt[data-glb]')) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/js/term-light.js' + VER; document.head.appendChild(sc); }
   if (needsViewer.length) { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc); }
 }
 
