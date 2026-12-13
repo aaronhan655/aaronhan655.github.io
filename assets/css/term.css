@@ -581,3 +581,5 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .bk.on .lt-po{opacity:0}
 .m3.baked figcaption{pointer-events:none}.m3.baked figcaption .m3h{pointer-events:auto}
 @media(max-width:760px){.bk{height:58vh}}
+.bk-amb{display:flex;align-items:center;gap:10px;margin-top:14px;pointer-events:auto;font:400 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.bk-amb input{width:130px;accent-color:var(--acc);cursor:pointer}

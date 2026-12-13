@@ -513,7 +513,7 @@ projects:
       img: /assets/img/term/juan/hall-model-baked.webp
       glb: /assets/models/juan-hall-baked.glb
       m3: bake
-      bake: '{"maps": ["/assets/models/juan-bake-0.webp", "/assets/models/juan-bake-1.webp", "/assets/models/juan-bake-2.webp", "/assets/models/juan-bake-3.webp"], "mode": "full", "orbit": "0deg 76deg", "bright": 1.08}'
+      bake: '{"maps": ["/assets/models/juan-bake-0.webp", "/assets/models/juan-bake-1.webp", "/assets/models/juan-bake-2.webp", "/assets/models/juan-bake-3.webp"], "mode": "full", "orbit": "0deg 76deg", "bright": 1.08, "ambient": 0.9}'
       note: 'The finished set at night: candles, wall sconces and the warm hall light, computed in Cycles and baked into the model, figures included, so the browser shows the same light the film was rendered in. Drag to look into the hall.'
 ---
 {%- capture term_json -%}
@@ -587,5 +587,5 @@ projects:
   <div class="sh"><span>Index · every day of the calendar</span><span id="idxSub"></span></div>
   <div class="rows" id="rows"></div>
 </section>
-<footer><span>Aaron Han · Interaction &amp; Game Designer · {{ site.email }}</span><span><a href="{{ '/semester.html' | relative_url }}">Term review ↗</a> · <a href="{{ '/' | relative_url }}">Full portfolio ↗</a></span></footer>
+<footer><span>Aaron Han · Interaction &amp; Game Designer · {{ site.email }}</span><span><a href="{{ '/semester.html' | relative_url }}">Earlier term review ↗</a> · <a href="{{ '/' | relative_url }}">Full portfolio ↗</a></span></footer>
 <img id="peek" alt="" aria-hidden="true">

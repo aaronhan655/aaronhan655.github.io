@@ -40,9 +40,6 @@ projects:
       - { step: Colour and compositing, text: "Matching the performer to the set and compositing the layers.", mine: true, img: /assets/img/term/mum/screen-test.jpg }
       - { step: Sound, text: "Voice edit and audio timeline tests.", mine: false, img: /assets/img/term/mum/sound.jpg }
     outcome: ["Short film in production", "Storyboard, 3D set and assets, screen test and audio test completed"]
-    models:
-      - { title: Hero appliance, need: "One appliance with its final material, e.g. the green toaster or the rice pot.", src: "", poster: "" }
-      - { title: The mother becomes the machine, need: "Any model or turntable that shows the performer merging with an appliance, if one exists.", src: "", poster: "" }
 
   unmeasured:
     brief: "Turn an unbuilt architectural model into a playable spatial system. Le Corbusier’s Governor’s Palace (Raj Bhavan) for Chandigarh was designed in 1951–53 but never built; the starting point was the wooden model made by Edward Cullinan Architects in 1987, now held by the V&A. The player is a raindrop."
@@ -63,8 +60,6 @@ projects:
       why: "The palace’s rainwater systems suggested a non-human perspective: gravity, drainage and the environment reveal another way through the building."
       result: "One architectural action has two physical consequences, movement and survival. Indoors the upright maze turns in 90° steps; outdoors the whole site rotates under a fixed sun, so shadow protects the drop from evaporating."
     outcome: ["Two fully designed levels: The Fall and The Crossing", "A playable whitebox prototype in Unreal Engine with materials, a water-drop character study and water VFX"]
-    models:
-      - { title: Level 01 maze, need: "The Level 01 maze mesh (rotating part) with its doors, as one clean mesh.", src: "", poster: "" }
 
   juan:
     brief: "A VR film set beneath the Torrijos Ceiling, now at the V&A. Juan is the lowest-ranking kitchen servant, and the plates come back to him to be washed. A drop of oil draws a rat, and through the rat’s eyes, then a cat’s and a fly’s, he slips into the banquet hall he can never enter."
@@ -84,7 +79,3 @@ projects:
       why: "Animals let the audience observe the ceiling from different heights and angles, and the climb from rat to cat to fly to host mirrors Juan’s desire for power."
       result: "Each animal sees the hall differently, and when it looks up, the ceiling keeps more of its original gold and pattern than the hall below."
     outcome: ["VR immersive film: monoscopic, stereoscopic and headset versions"]
-    models:
-      - { title: The banquet hall, need: "The final banquet hall as one scene, with the ceiling and gallery.", src: "", poster: "" }
-      - { title: The Torrijos ceiling, need: "The ceiling model on its own, with its gold and star pattern.", src: "", poster: "" }
-      - { title: The animals, need: "Rat, cat and fly (low-poly) as a set, or the peacock platter and one piece of furniture.", src: "", poster: "" }
