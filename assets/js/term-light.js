@@ -31,7 +31,7 @@ function makeRing(color, R, opacity, dashedShare = .28, seed = 0) {
 function setup(el) {
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.setSize(W(), H());
+  renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1)); renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   el.appendChild(renderer.domElement);
@@ -39,13 +39,10 @@ function setup(el) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .85;
   const camera = new THREE.PerspectiveCamera(30, W() / H(), .1, 1000);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .7;
+  controls.enableDamping = true; controls.dampingFactor = .14; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .8;
   renderer.domElement.addEventListener('pointerdown', () => { controls.enableZoom = true; });
   renderer.domElement.addEventListener('pointerleave', () => { controls.enableZoom = false; });
-  const PR = Math.min(1.5, devicePixelRatio || 1); let settle = 0;
-  const lo = () => { clearTimeout(settle); if (renderer.getPixelRatio() !== 1) { renderer.setPixelRatio(1); renderer.setSize(W(), H()); } };
-  const hi = () => { clearTimeout(settle); settle = setTimeout(() => { renderer.setPixelRatio(PR); renderer.setSize(W(), H()); }, 260); };
-  controls.addEventListener('start', lo); controls.addEventListener('end', hi);
+  const lo = () => {}, hi = () => {};
 
   const sun = new THREE.DirectionalLight(0xfff4e6, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
   scene.add(sun, sun.target);

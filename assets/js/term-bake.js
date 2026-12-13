@@ -14,14 +14,14 @@ function setup(el) {
   const cfg = JSON.parse(el.dataset.bake || '{}');           /* { maps: [url...], gain: n, exposure: n, orbit: "theta phi", fill: n } */
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.setSize(W(), H());
+  renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1)); renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = cfg.exposure || 1;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = cfg.fill ?? .08;
   const camera = new THREE.PerspectiveCamera(32, W() / H(), .05, 500);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .6;
+  controls.enableDamping = true; controls.dampingFactor = .14; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .75;
   renderer.domElement.addEventListener('pointerdown', () => { controls.enableZoom = true; });
   renderer.domElement.addEventListener('pointerleave', () => { controls.enableZoom = false; });
   el._bk = { scene, camera, renderer, controls };
@@ -80,10 +80,6 @@ function setup(el) {
     el.classList.add('on'); kick();
   }, undefined, () => el.classList.add('err'));
 
-  const PR = Math.min(1.5, devicePixelRatio || 1), PR_MOVE = Math.min(1, PR);
-  let settle = 0;
-  controls.addEventListener('start', () => { clearTimeout(settle); if (renderer.getPixelRatio() !== PR_MOVE) { renderer.setPixelRatio(PR_MOVE); renderer.setSize(W(), H()); } });
-  controls.addEventListener('end', () => { clearTimeout(settle); settle = setTimeout(() => { renderer.setPixelRatio(PR); renderer.setSize(W(), H()); kick(); }, 260); });
   let visible = false, raf = 0, moving = 0;
   controls.addEventListener('change', () => { moving = 30; kick(); });
   const frame = () => { raf = 0; if (!visible) return; controls.update(); renderer.render(scene, camera); if (moving-- > 0) raf = requestAnimationFrame(frame); };
