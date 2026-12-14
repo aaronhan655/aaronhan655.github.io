@@ -34,7 +34,7 @@ projects:
       - { step: Research, text: "Visited and documented the Frankfurt Kitchen, designed in 1926 by Margarete Schütte-Lihotzky to make the kitchen a highly functional space for housewives.", mine: false, img: /assets/img/term/mum/frankfurt-archive.jpg }
       - { step: Theme and look, text: "The woman-in-the-kitchen stereotype, told through a retro-futurist look built from mid-century sci-fi illustration.", mine: false, img: /assets/img/term/mum/retro-moodboard.jpg }
       - { step: Storyboard and script, text: "Storyboard and script proposal, adjusted frame by frame.", mine: false, img: /assets/img/term/mum/storyboard-photoshop.jpg }
-      - { step: 3D set and assets, text: "The kitchen model, an appliance asset library and test renders.", mine: true, img: /assets/img/term/mum/kitchen-3d.jpg }
+      - { step: 3D set and assets, text: "The kitchen model, an appliance asset library and test renders.", mine: false, img: /assets/img/term/mum/kitchen-3d.jpg }
       - { step: Filming, text: "Green-screen shoots with the performer in costume.", mine: true, tag: Camera, img: /assets/img/term/mum/filming-days.jpg }
       - { step: Keying and roto, text: "Separating the performer from the stage so she can be placed inside the 3D kitchen.", mine: true, img: /assets/img/term/mum-post-keying.jpg }
       - { step: Colour and compositing, text: "Matching the performer to the set and compositing the layers.", mine: true, img: /assets/img/term/mum/screen-test.jpg }
@@ -70,8 +70,8 @@ projects:
       - { step: Object research, text: "The ceiling’s history from the palace to the V&A, its timber joinery, interlacing stars, family emblems and the Arabic frieze.", mine: false, img: /assets/img/term/juan/ceiling.jpg }
       - { step: Art direction, text: "Low-poly figures with faces of light and shade, rigid furniture, and gold that draws the eye.", mine: false, img: /assets/img/term/juan/art-style.jpg }
       - { step: Environment and characters, text: "The banquet hall’s tiles, serving cupboard, canopy, chairs, trumpeters’ gallery and peacock platter; the household from lord to servant.", mine: true, img: /assets/img/term/juan/environment-refs.jpg }
-      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: true, tag: Blueprints, img: /assets/img/term/juan/animal-eyes.jpg }
-      - { step: Storyboard and shots, text: "Storyboarded the journey; part of the story and shot design.", mine: true, img: /assets/img/term/juan/storyboard.jpg }
+      - { step: Animal vision, text: "Each animal sees differently: a darting grey-green rat, a slow cool-toned cat, a fly’s spiralling fisheye.", mine: false, img: /assets/img/term/juan/animal-eyes.jpg }
+      - { step: Storyboard and shots, text: "The journey storyboarded shot by shot.", mine: false, img: /assets/img/term/juan/storyboard.jpg }
       - { step: Paths and VR testing, text: "Camera paths implemented, then monoscopic and stereoscopic renders tested in a headset.", mine: true, img: /assets/img/term/juan-test-build.jpg }
     decision:
       q: "How can a servant who is never allowed into the hall experience it?"
