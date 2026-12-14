@@ -734,19 +734,20 @@ footer{margin-top:clamp(48px,6vw,80px)}
 /* calendar slides: every picture is only as big as itself, so no empty frame or shadow box around it */
 .si img,.si img.a,.si img.q,.si img.hw,.si img.ht{box-shadow:none!important;padding:0!important;width:auto!important;height:auto!important;object-fit:fill!important;filter:drop-shadow(0 14px 18px rgba(12,12,12,.22))!important}
 .si img.one{inset:0;margin:auto;max-width:100%;max-height:100%}
-.si img.hw{inset:0 auto 0 0;margin:auto 0;max-width:64%;max-height:100%}
-.si img.ht{inset:0 auto 0 0;margin:auto 0;max-width:48%;max-height:100%}
-.si img.q{inset:auto;max-width:32%;max-height:47%}
-.si img.q0{top:0;right:0}
-.si img.q1{bottom:0;right:4%}
-.si img.q.one{top:auto;bottom:0;right:0;max-height:58%;max-width:34%}
-.si img.ht~img.q{max-width:44%}
-/* the calendar keeps the same hierarchy as the long read: my work full size, the rest a step back, small sets as a contact sheet */
-.si.z-n{inset:5% 6%}
-.si.z-s{inset:8% 12%}
-.si.z-m{inset:-3% -2%}
-.si .sg6{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6% 4%}
-.si .sg6 img{position:static!important;inset:auto;max-height:45%;max-width:30%;filter:drop-shadow(0 8px 10px rgba(12,12,12,.2))!important}
+.si video{inset:0!important;margin:auto;width:auto!important;height:auto!important;max-width:100%;max-height:100%;padding:0!important;object-fit:fill!important;z-index:1}
+.si:has(video)>img{opacity:0}
+/* a loose collage: lead picture on the left, up to three others pinned over its edge, slightly off square */
+.si img.h{z-index:1}
+.si img.hw{inset:0 auto 0 0;margin:auto 0;max-width:62%;max-height:100%}
+.si img.ht{inset:0 auto 0 0;margin:auto 0;max-width:46%;max-height:100%}
+.si img.q{inset:auto;max-width:33%;max-height:48%}
+.si img.q0{top:1%;right:3%;z-index:2;transform:rotate(-1.2deg)}
+.si img.q1{bottom:0;right:17%;max-width:30%;max-height:44%;z-index:3;transform:rotate(.9deg)}
+.si img.q2{bottom:9%;right:0;max-width:20%;max-height:30%;z-index:2;transform:rotate(-.6deg)}
+.si img.q.one{top:auto;bottom:2%;right:2%;max-height:60%;max-width:36%;transform:rotate(1deg)}
+.si img.ht~img.q0{max-width:42%;right:2%}
+.si img.ht~img.q1{max-width:38%;right:12%}
+/* the calendar keeps the long read's weight, gently: my work at full size, the rest a little back, low-density sets smaller */
+.si.z-n{inset:3% 4%}
+.si.z-s{inset:9% 12%}
 .lbx img[src$=".webp"]{box-shadow:none;filter:drop-shadow(0 16px 22px rgba(12,12,12,.22))}
-.si .sg6.n3 img{max-height:62%;max-width:31%}
-.si .sg6.n2 img{max-height:72%;max-width:46%}
