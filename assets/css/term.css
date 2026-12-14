@@ -753,3 +753,8 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .lbx img[src$=".webp"]{box-shadow:none;filter:drop-shadow(0 16px 22px rgba(12,12,12,.22))}
 .sl.sl-me .sn{color:var(--acc)}
 .sl.sl-me .sn i{display:inline-block;width:7px;height:7px;margin-right:6px;background:var(--acc);vertical-align:1px}
+/* the menu stays hidden until the pointer is over its corner (touch screens keep it, they have no hover) */
+@media (hover:hover){
+  .nav,.nav.solid{opacity:0;transition:opacity .25s ease;padding:14px 18px 18px 14px;margin:-8px 0 0 -8px}
+  .nav:hover,.nav:focus-within{opacity:1}
+}
