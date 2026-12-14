@@ -109,6 +109,7 @@ function paintStrip() {
     const [p, l, e] = days[mod(j, N)], it = PR[p].lenses[l].entries[e];
     if (sl.j !== j) {
       sl.j = j; sl.v = null; if (sl.m) dropMv(sl); sl.m = null; sl.si.classList.remove('has-mv');
+      sl.si.className = 'si ' + (it.glb ? 'z-g' : it.size === 's' ? 'z-s' : it.mine ? 'z-m' : 'z-n');
       sl.si.innerHTML = slideHTML(it);
       sl.sn.textContent = `${dshort(j)} · ${PR[p].name}`;
     }
@@ -237,7 +238,8 @@ document.addEventListener('click', e => {
 const MVA0 = 'camera-controls disable-zoom tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" interaction-prompt="none"';
 const mva = e => `${MVA0} camera-orbit="${esc(e.orbit || '135deg 64deg auto')}"`;
 const slideHTML = it => {
-  const P = it.parts; if (!P || P.length < 2) return `<img src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
+  const P = it.parts; if (!P || P.length < 2) return `<img class="one" src="${esc(it.img)}" alt="${esc(it.cap)}" decoding="async" draggable="false">`;
+  if (it.size === 's') return `<div class="sg6 n${Math.min(P.length, 6)}">${P.slice(0, 6).map(q => `<img src="${esc(q.img)}" alt="" decoding="async" draggable="false">`).join('')}</div>`;
   const hi = Math.min(P.length - 1, it.hero || 0), H = P[hi], S = P.filter((_, k) => k !== hi).slice(0, 2);
   const im = (q, c) => `<img class="a ${c}" src="${esc(q.img)}" alt="" decoding="async" draggable="false">`;
   return im(H, 'h ' + (H.r >= 1.2 ? 'hw' : 'ht')) + S.map((q, k) => im(q, 'q q' + k + (S.length === 1 ? ' one' : ''))).join('');
