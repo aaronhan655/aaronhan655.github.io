@@ -111,7 +111,7 @@ function paintStrip() {
       sl.j = j; sl.v = null; if (sl.m) dropMv(sl); sl.m = null; sl.si.classList.remove('has-mv');
       sl.si.className = 'si ' + (it.glb ? 'z-g' : it.size === 's' ? 'z-s' : it.mine ? 'z-m' : 'z-n');
       sl.si.innerHTML = slideHTML(it);
-      sl.sn.textContent = `${dshort(j)} · ${PR[p].name}`;
+      sl.sn.innerHTML = `${it.mine ? '<i></i>My part · ' : ''}${dshort(j)} · ${esc(PR[p].name)}`; sl.el.classList.toggle('sl-me', !!it.mine);
     }
     const th = d * pitch / R, x = R * Math.sin(th), y = R * (1 - Math.cos(th)), sc = 1 - Math.min(a, 1.4) * .07;
     sl.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${th.toFixed(4)}rad) scale(${sc.toFixed(3)})`;

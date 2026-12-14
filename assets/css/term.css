@@ -748,6 +748,8 @@ footer{margin-top:clamp(48px,6vw,80px)}
 .si img.ht~img.q0{max-width:42%;right:2%}
 .si img.ht~img.q1{max-width:38%;right:12%}
 /* the calendar keeps the long read's weight, gently: my work at full size, the rest a little back, low-density sets smaller */
-.si.z-n{inset:3% 4%}
+.si.z-n,.si.z-m{inset:3% 4%}
 .si.z-s{inset:9% 12%}
 .lbx img[src$=".webp"]{box-shadow:none;filter:drop-shadow(0 16px 22px rgba(12,12,12,.22))}
+.sl.sl-me .sn{color:var(--acc)}
+.sl.sl-me .sn i{display:inline-block;width:7px;height:7px;margin-right:6px;background:var(--acc);vertical-align:1px}
