@@ -24,12 +24,14 @@ projects:
       glb: /assets/models/mum-kitchen.glb
       note: 'The finished set as one object, before any shot is taken. Everything that follows (the archive, the site visit, the moodboard, the modelling, the storyboard) takes this room apart again. Drag to turn it.'
     - cap: 'Research: the Frankfurt Kitchen, 1926'
+      size: s
       img: /assets/img/term/mum/frankfurt-archive.jpg
       parts:
       - { img: /assets/img/term/mum/p/a6f6099a.jpg, r: 1.38 }
       - { img: /assets/img/term/mum/p/c149c175.jpg, r: 1.33 }
       note: 'Margarete Schütte-Lihotzky’s kitchen redesigned the room as a tightly planned workspace to ease the daily labour of housewives. It became the first frame of the film: a room built for efficiency that also confines.'
     - cap: 'Site visit: standing inside the kitchen'
+      size: s
       img: /assets/img/term/mum/site-visit.jpg
       parts:
       - { img: /assets/img/term/mum/p/85e123d0.jpg, r: 1.33 }
@@ -39,6 +41,7 @@ projects:
       - { img: /assets/img/term/mum/p/cea5c603.jpg, r: 1.33 }
       - { img: /assets/img/term/mum/p/14c88477.jpg, r: 0.75 }
     - cap: Retro-futurism moodboard
+      size: s
       img: /assets/img/term/mum/retro-moodboard.jpg
       parts:
       - { img: /assets/img/term/mum/p/18b5a7cc.jpg, r: 0.81 }
@@ -50,11 +53,15 @@ projects:
       - { img: /assets/img/term/mum/p/9d4565a4.jpg, r: 0.76 }
       - { img: /assets/img/term/mum/p/b6b048b6.jpg, r: 1.03 }
     - cap: Storyboard in Photoshop, frame 023
+      size: s
       img: /assets/img/term/mum/storyboard-photoshop.jpg
       note: 'The film in one paragraph: a housewife in a retro-futuristic kitchen answers her family’s growing demands until her legs become a robotic swivel stool. The voices were audio triggers, the kitchen a productivity simulation; the camera pulls back to rows of identical box kitchens.'
     - cap: 'Storyboard: adjusting the sequence'
+      size: s
       img: /assets/img/term/mum/storyboard-sequence.jpg
     - cap: 'On set: filming day 3'
+      mine: true
+      why: 'I ran the camera on the green-screen days. Framing was locked to the storyboard so each plate would line up with the 3D kitchen camera later, and the green was lit flat and apart from the performer, which is what makes a clean key possible in post.'
       vid: /assets/video/term/mum-filming-day-3.mp4
       img: /assets/img/term/mum-filming-day-3.jpg
       note: The frame is built physically before it is built digitally. On the green-screen stage the camera, lights and costume are set up so the kitchen can later be composed around the performer.
@@ -79,6 +86,7 @@ projects:
       - { img: /assets/img/term/mum/p/cdc898db.jpg, r: 1.78 }
       - { img: /assets/img/term/mum/p/b9dae237.jpg, r: 1.78 }
     - cap: The kitchen as a 3D set, six views
+      size: s
       img: /assets/img/term/mum/kitchen-3d.jpg
       parts:
       - { img: /assets/img/term/mum/p/28b52fc0.jpg, r: 1.04 }
@@ -96,14 +104,38 @@ projects:
       - { img: /assets/img/term/mum/p/261ef7aa.jpg, r: 1.78 }
       - { img: /assets/img/term/mum/p/8bc1e5dd.jpg, r: 1.78 }
     - cap: 'Screen test: performer keyed into the 3D set'
+      mine: true
       img: /assets/img/term/mum/screen-test.jpg
       parts:
       - { img: /assets/img/term/mum/p/7e57ff11.jpg, r: 1.8 }
       - { img: /assets/img/term/mum/p/e825960e.jpg, r: 1.68 }
     - cap: 'Post: keying the performer'
+      mine: true
+      diagram: post
+      why: 'Keying, colour grading and compositing were my part of post. The diagram is the order I settled on; the forks are the two decisions that shaped it.'
       vid: /assets/video/term/mum-post-keying.mp4
       img: /assets/img/term/mum-post-keying.jpg
       note: In post the same frame is rebuilt as layers. Keying and matte views separate the performer from the stage, which is what lets repetition, speed and merging become editable rules.
+    - cap: 'Keying: Keylight in After Effects, the matte as its own pass'
+      mine: true
+      vid: /assets/video/term/mum-keying-ae.mp4
+      img: /assets/img/term/mum/devlog/mum-keying-ae.jpg
+      note: The green-screen plate is keyed with Keylight, cleaned with masks around the hands and the knife, and rendered twice, once as colour and once as a black-and-white matte.
+      why: I kept the matte as a separate file instead of baking transparency into the footage, so the edge can be tightened or softened later in Blender without going back to the key.
+    - cap: 'Colour grading and masking: a turnaround as the test'
+      mine: true
+      vid: /assets/video/term/mum-grade-mask.mp4
+      img: /assets/img/term/mum/devlog/mum-grade-mask.jpg
+      note: A turnaround of the performer on black, used to check skin tone, green spill on the sweater and the edge of the hair before the real shots.
+      why: Testing on a plain turnaround first meant the grade could be judged without the kitchen behind it, so a colour problem was a footage problem, not a set problem.
+    - cap: 'Compositing in Blender: the matte on a plane inside the 3D kitchen'
+      mine: true
+      vid: /assets/video/term/mum-composite-blender.mp4
+      img: /assets/img/term/mum/devlog/mum-composite-blender.jpg
+      still: /assets/img/term/mum/devlog/composite-kitchen-test.jpg
+      stillcap: The test in the kitchen set, seen through the scene camera.
+      note: "The colour plate and its matte are joined in Blender's shader nodes on a plane, placed in the kitchen and lined up with the scene camera."
+      why: Compositing inside the 3D scene, rather than on top of a finished render, lets the performer sit between real objects. The counter can pass in front of her, and the set's light falls on the same plane she stands on.
   - key: presence
     label: Presence
     images: []
@@ -111,6 +143,7 @@ projects:
     reflection: Immersion is also emotional and sonic. Close camera positions, mechanical rhythms and escalating domestic sound make invisible labour feel physical. The aim is not to observe her from a safe distance, but to inhabit the tempo that consumes her.
     extras:
     - cap: 'Filming days: green screen, blocking, props, review'
+      mine: true
       size: s
       img: /assets/img/term/mum/filming-days.jpg
       parts:
@@ -119,6 +152,7 @@ projects:
       - { img: /assets/img/term/mum/p/17f636d8.jpg, r: 0.75 }
       - { img: /assets/img/term/mum/p/561060b2.jpg, r: 0.75 }
     - cap: 'Costume: the red and black plaid apron'
+      size: s
       img: /assets/img/term/mum/costume.jpg
     - cap: 'The crew: Spilled Milk Studio'
       size: s
@@ -128,6 +162,13 @@ projects:
       - { img: /assets/img/term/mum/p/434a5749.jpg, r: 1.33 }
       - { img: /assets/img/term/mum/p/12b8ae96.jpg, r: 1.33 }
       - { img: /assets/img/term/mum/p/1e203c9e.jpg, r: 1.78 }
+    - cap: 'Sound: first-week test, the kitchen built from layers'
+      mine: true
+      audio: /assets/video/term/mum-sound-test-week1.mp3
+      img: /assets/img/term/mum/devlog/sound-timeline-week1.jpg
+      diagram: sound
+      note: A first pass at the soundscape. Room tone, a constant hum, dishes, breaths, a door, a crowd outside and footsteps, each on its own track.
+      why: Building the room from separate layers means the hum and the dishes can be pushed forward as the mother is drawn into the machines, while the outside world is pulled back.
     - cap: 'Sound: voice edit and timeline'
       size: s
       img: /assets/img/term/mum/sound.jpg
@@ -564,7 +605,7 @@ projects:
     {%- endfor -%}
     ],"extras":[
     {%- for x in lens.extras -%}
-      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }},"orbit":{{ x.orbit | jsonify }},"m3":{{ x.m3 | jsonify }},"bake":{{ x.bake | jsonify }},"size":{{ x.size | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {"img":{{ x.img | jsonify }},"vid":{{ x.vid | jsonify }},"cap":{{ x.cap | jsonify }},"note":{{ x.note | jsonify }},"parts":{{ x.parts | jsonify }},"hero":{{ x.hero | default: 0 | jsonify }},"glb":{{ x.glb | jsonify }},"orbit":{{ x.orbit | jsonify }},"m3":{{ x.m3 | jsonify }},"bake":{{ x.bake | jsonify }},"size":{{ x.size | jsonify }},"mine":{{ x.mine | jsonify }},"why":{{ x.why | jsonify }},"diagram":{{ x.diagram | jsonify }},"audio":{{ x.audio | jsonify }},"still":{{ x.still | jsonify }},"stillcap":{{ x.stillcap | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}

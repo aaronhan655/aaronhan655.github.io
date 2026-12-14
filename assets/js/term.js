@@ -22,7 +22,7 @@ const ROLES = raw.roles || { rows: [], projects: [], tools: [] };
 const PR = raw.projects.map(p => ({
   ...p, study: p.study || {}, hero: abs(p.hero), poster: abs(p.poster), url: abs(p.url),
   video: p.video && !/^https?:/.test(p.video) ? abs(p.video) : p.video,
-  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', orbit: x.orbit || '', m3: x.m3 || '', bake: x.bake || '', size: x.size || '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
+  lenses: p.lenses.map(l => ({ ...l, entries: [...l.entries.map(e => ({ img: abs(e.img), cap: e.cap })), ...(l.extras || []).map(x => ({ img: abs(x.img), vid: x.vid ? abs(x.vid) : '', glb: x.glb ? abs(x.glb) : '', orbit: x.orbit || '', m3: x.m3 || '', bake: x.bake || '', size: x.size || '', mine: !!x.mine, why: x.why || '', diagram: x.diagram || '', audio: x.audio ? abs(x.audio) : '', still: x.still ? abs(x.still) : '', stillcap: x.stillcap || '', cap: x.cap, note: x.note || '', parts: (x.parts || []).map(q => ({ img: abs(q.img), r: q.r || 1.5, cap: q.cap || '' })) }))] }))
 }));
 const days = []; PR.forEach((p, pi) => p.lenses.forEach((l, li) => l.entries.forEach((e, ei) => days.push([pi, li, ei]))));
 const N = days.length;
@@ -171,10 +171,51 @@ const pic = (q, c) => `<div class="cp-p ${c || ''}" data-r="${+q.r || 1.4}"><img
 const compose = (e, seed, num) => {
   const P = e.parts, hi = Math.min(P.length - 1, e.hero || 0), H = P[hi], rest = P.filter((_, k) => k !== hi), sup = rest.slice(0, 3), more = rest.slice(3);
   const lay = H.r > 1.9 ? 'top' : H.r < .9 ? 'tall' : 'side';
-  return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}"><div class="cp-h">${pic(H, 'lead')}</div>
-    <div class="cp-r"><figcaption class="cp-t"><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption>
+  return `<figure class="cp ${lay}${seed % 2 ? ' fl' : ''} k${sup.length}${e.mine ? ' is-mine' : ''}"><div class="cp-h">${pic(H, 'lead')}</div>
+    <div class="cp-r"><figcaption class="cp-t">${e.mine ? '<p class="mn-k"><i></i>My part</p>' : ''}<b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}${e.why ? `<span class="why"><em>Why</em>${esc(e.why)}</span>` : ''}</figcaption>
     <div class="cp-s">${sup.map((q, k) => pic(q, 'q' + k)).join('')}</div></div>
     ${more.length ? `<details class="cp-m"><summary>+ ${more.length} more</summary><div class="cp-mg">${more.map(q => pic(q)).join('')}</div></details>` : ''}</figure>`;
+};
+/* ---------- my part: bigger media, the reasoning, and a diagram where the reasoning has a shape ---------- */
+const forkRow = (q, a, b, y) => `<g transform="translate(0,${y})"><text x="0" y="40" class="dq">${esc(q)}</text>
+  <path d="M190 36 C 230 36, 236 12, 276 12" class="da"/><path d="M190 36 C 230 36, 236 60, 276 60" class="db"/>
+  <circle cx="288" cy="12" r="11" class="ca"/><text x="288" y="16" class="la">A</text><text x="310" y="17" class="ta">${esc(a)}</text>
+  <circle cx="288" cy="60" r="11" class="cb"/><text x="288" y="64" class="lb">B</text><text x="310" y="65" class="tb">${esc(b)}</text><text x="${314 + b.length * 7.1}" y="65" class="ch">Chosen</text></g>`;
+const DIAG = {
+  post: () => {
+    const steps = ['Green-screen plate', 'Key', 'Matte + colour', 'Plane in Blender', '3D kitchen + camera', 'Grade'];
+    const w = 760, gx = (w - 20) / (steps.length - 1);
+    return `<svg class="dg" viewBox="0 0 ${w} 250" role="img" aria-label="Post-production pipeline and the two decisions that shaped it">
+      <line x1="10" y1="22" x2="${w - 10}" y2="22" class="dl"/>
+      ${steps.map((t, k) => `<rect x="${10 + k * gx - 5}" y="17" width="10" height="10" class="dn"/><text x="${10 + k * gx}" y="48" class="dt" text-anchor="${k === 0 ? 'start' : k === steps.length - 1 ? 'end' : 'middle'}">${esc(t)}</text>`).join('')}
+      ${forkRow('Where to key?', 'Inside Blender, on the render', 'Keylight in After Effects, matte as its own pass', 82)}
+      ${forkRow('Where to composite?', 'On top of a finished render', 'Inside the 3D scene, on a plane', 166)}
+    </svg>`;
+  },
+  sound: () => {
+    const T = 180, w = 760, x0 = 160, sx = (w - x0 - 10) / T, t = v => { const [m, ss] = v.split(':'); return +m * 60 + +ss; };
+    const lanes = [
+      ['Room', 'kitchen tone', [['0:00', '1:00'], ['1:04', '2:05']]], ['', 'hum', [['0:00', '2:32']], 1],
+      ['Action', 'dishes', [['0:45', '1:42']]], ['', 'door', [['0:24', '0:30'], ['0:33', '0:35']]], ['', 'footsteps', [['0:00', '0:13'], ['0:17', '0:27'], ['0:30', '0:47'], ['0:50', '1:03'], ['1:07', '1:20']]],
+      ['Body', 'breath', [['0:17', '0:20'], ['0:26', '0:28'], ['1:42', '1:58']]],
+      ['Outside', 'crowd', [['0:45', '1:17'], ['1:20', '1:47']]]];
+    let y = 34, h = '';
+    for (let k = 0; k <= T; k += 20) h += `<line x1="${x0 + k * sx}" y1="18" x2="${x0 + k * sx}" y2="${k % 60 ? 22 : 26}" class="dl"/>${k % 60 ? '' : `<text x="${x0 + k * sx}" y="12" class="dt" text-anchor="middle">${k / 60}:00</text>`}`;
+    lanes.forEach(([g, n, segs, hot]) => {
+      if (g) { y += 8; h += `<text x="0" y="${y + 9}" class="dg-g">${g}</text>`; }
+      h += `<text x="${x0 - 8}" y="${y + 9}" class="dt" text-anchor="end">${n}</text>` + segs.map(([a, b]) => `<rect x="${x0 + t(a) * sx}" y="${y + 2}" width="${Math.max(2, (t(b) - t(a)) * sx)}" height="8" class="${hot ? 'sh' : 'sb'}"/>`).join('');
+      y += 16;
+    });
+    return `<svg class="dg" viewBox="0 0 ${w} ${y + 6}" role="img" aria-label="Sound layers of the first-week test over three minutes"><line x1="${x0}" y1="22" x2="${w - 10}" y2="22" class="dl"/>${h}</svg>`;
+  },
+};
+const mineBlock = (e, num) => {
+  const media = e.vid ? `<video src="${esc(e.vid)}" poster="${esc(e.img)}" controls playsinline preload="metadata"></video>`
+    : e.audio ? `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy"><audio src="${esc(e.audio)}" controls preload="none"></audio>`
+    : `<img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy">`;
+  return `<figure class="mn"><div class="mn-m">${media}${e.still ? `<div class="mn-s"><img src="${esc(e.still)}" alt="${esc(e.stillcap)}" loading="lazy"><span>${esc(e.stillcap)}</span></div>` : ''}</div>
+    <figcaption class="mn-t"><p class="mn-k"><i></i>My part</p><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<p class="nt">${esc(e.note)}</p>` : ''}${e.why ? `<p class="why"><em>Why</em>${esc(e.why)}</p>` : ''}</figcaption>
+    ${e.diagram && DIAG[e.diagram] ? `<div class="mn-d">${DIAG[e.diagram]()}</div>` : ''}</figure>`;
 };
 /* low-density sets (size: s in term.html): a contact sheet, caption on the left, small pictures in rows */
 const sheet = (e, num) => {
@@ -381,7 +422,10 @@ document.addEventListener('click', e => {
           const flush = () => { if (buf.length === 2) out.push(`<div class="pair">${buf[0]}${buf[1].replace('<i class="sp-n"', '<i class="sp-n lo"').replace('class="oc sp-d"', 'class="oc sp-d lo"').replace('<div class="sp-e">', '<div class="sp-e lo">')}</div>`); else if (buf.length) out.push(buf[0].replace('class="sg ', 'class="sg solo ')); buf.length = 0; };
           l.entries.forEach((e, j) => { const num = pad(j + 1);
           const dn = dayIndex(i, p.lenses.indexOf(l), j), node = `<i class="sp-n" aria-hidden="true"></i><a class="oc sp-d" href="#top" data-n="${dn}" title="Open ${dlong(dn)} in the calendar">${dshort(dn)}</a>`;
-          if (e.parts && e.parts.length > 1) { flush(); vflush(); out.push(`<div class="sp-e">${node}${e.size === 's' ? sheet(e, num) : compose(e, i * 40 + j, num)}</div>`); return; }
+          const nodeM = e.mine ? node.replace('class="sp-n"', 'class="sp-n mine"').replace('class="oc sp-d"', 'class="oc sp-d mine"') : node;
+          if (e.mine && !(e.parts && e.parts.length > 1)) { flush(); vflush(); out.push(`<div class="sp-e">${nodeM}${mineBlock(e, num)}</div>`); return; }
+          if (e.parts && e.parts.length > 1) { flush(); vflush(); out.push(`<div class="sp-e">${nodeM}${e.size === 's' && !e.mine ? sheet(e, num) : compose(e, i * 40 + j, num)}</div>`); return; }
+          if (e.size === 's' && !e.vid) { flush(); vflush(); out.push(`<div class="sp-e">${node}<figure class="sg sm"><img src="${esc(e.img)}" alt="${esc(e.cap)}" loading="lazy"><figcaption><b>${num}</b>${esc(e.cap)}${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}</figcaption></figure></div>`); return; }
           if (e.glb && e.m3 === 'bake') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin baked"><div class="bk" data-glb="${esc(e.glb)}" data-bake="${esc(e.bake)}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<label class="bk-amb"><span>Ambient light</span><input type="range" min="0" max="1.6" step="0.05" aria-label="Ambient light"></label><em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
           if (e.glb && e.m3 === 'fin') { flush(); out.push(`<div class="sp-e">${node}<figure class="m3 fin lit"><div class="lt" data-glb="${esc(e.glb)}" data-orbit="${esc(e.orbit || '')}"><img class="lt-po" src="${esc(e.img)}" alt="${esc(e.cap)}"></div><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<span class="lt-read">Light</span><em class="m3h">Drag a ring or the sun to move the light · drag elsewhere to turn · <a href="#" class="lt-reset">reset light</a></em></figcaption></figure></div>`); return; }
           if (e.glb) { flush(); needsViewer.push(1); out.push(`<div class="sp-e">${node}<figure class="m3 ${esc(e.m3)}"><model-viewer src="${esc(e.glb)}" poster="${esc(e.img)}" alt="${esc(e.cap)}" ${mva(e)} loading="lazy"></model-viewer><figcaption><b>${num}</b><h4>${esc(e.cap)}</h4>${e.note ? `<span class="nt">${esc(e.note)}</span>` : ''}<em class="m3h">Drag to turn · click, then scroll to zoom</em></figcaption></figure></div>`); return; }
