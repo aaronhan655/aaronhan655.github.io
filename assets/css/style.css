@@ -164,7 +164,7 @@ video.media{display:block;background:#000}
 .te-why b{display:block;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
 .te-m>a,.te-m>video,.te-m>model-viewer,.te-m>img{display:block;width:100%;border-radius:6px;overflow:hidden;background:var(--tile)}
 .te-m img,.te-m video{width:100%;height:auto;display:block}
-.te-m model-viewer{aspect-ratio:4/3;height:auto;--poster-color:transparent}
+.te-m model-viewer{aspect-ratio:4/3;height:auto;--poster-color:transparent;--progress-bar-color:transparent;cursor:grab}
 .te-m audio{width:100%;margin-top:10px}
 .te-dg{margin-top:12px;background:transparent!important}
 .te-still{margin:12px 0 0}.te-still figcaption,.te-parts figcaption{font-size:12px;color:var(--mute);margin-top:4px}

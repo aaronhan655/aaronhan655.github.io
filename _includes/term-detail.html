@@ -21,7 +21,7 @@
 <article class="te{% if x.mine %} mine{% endif %}{% if x.size == 's' %} sm{% endif %}">
 <div class="te-m">
 {%- if x.glb -%}{%- assign has3d = true -%}
-<model-viewer src="{{ x.glb | relative_url }}" poster="{{ x.img | relative_url }}" alt="{{ x.cap }}" camera-controls auto-rotate shadow-intensity="1" interaction-prompt="none" loading="lazy"></model-viewer>
+<model-viewer src="{{ x.glb | relative_url }}" poster="{{ x.img | relative_url }}" alt="{{ x.cap }}" camera-controls auto-rotate tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" interaction-prompt="none" camera-orbit="{{ x.orbit | default: '135deg 64deg auto' }}" loading="lazy"></model-viewer>
 {%- elsif x.vid -%}
 <video src="{{ x.vid | relative_url }}" poster="{{ x.img | relative_url }}" controls muted playsinline preload="none"></video>
 {%- elsif x.parts and x.parts.size > 1 -%}
