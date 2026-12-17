@@ -162,18 +162,29 @@ video.media{display:block;background:#000}
 .te h3{margin:0 0 10px;font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;font-size:20px;line-height:1.25;color:var(--ink)}
 .te p{font-size:15px!important;margin:0 0 10px!important}
 .te-why b{display:block;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
-.te-m>a,.te-m>video,.te-m>model-viewer,.te-m>img{display:block;width:100%;border-radius:6px;overflow:hidden;background:var(--tile)}
+.te-m>a,.te-m>video,.te-m>model-viewer,.te-m>img{display:block;width:100%;border-radius:6px;overflow:hidden;background:transparent}
 .te-m img,.te-m video{width:100%;height:auto;display:block}
 .te-m model-viewer{aspect-ratio:4/3;height:auto;--poster-color:transparent;--progress-bar-color:transparent;cursor:grab}
 .te-m audio{width:100%;margin-top:10px}
 .te-dg{margin-top:12px;background:transparent!important}
 .te-still{margin:12px 0 0}.te-still figcaption,.te-parts figcaption{font-size:12px;color:var(--mute);margin-top:4px}
-.te-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.te-parts figure{margin:0}.te-parts a{display:block;border-radius:4px;overflow:hidden;background:var(--tile)}
-.te-parts img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.te-parts{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.te-parts figure{margin:0;min-width:0}.te-parts a{display:block;border-radius:4px;overflow:hidden;background:transparent}
+.te-parts img{width:100%;height:auto;display:block}
 .jy{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 20px}
 .jy-s{margin:0}.jy-s img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--tile);display:block;margin-bottom:12px}
 .jy-s.mine img{box-shadow:0 0 0 2px var(--accent)}
 .jy-s h4{margin:0 0 6px;font-family:"Inter Tight",Inter,sans-serif;font-weight:500;font-size:17px;color:var(--ink)}
 .jy-s p{font-size:14px!important;margin:0!important}
 @media (max-width:760px){.te,.te.sm{grid-template-columns:1fr}}
+
+/* lit model (movable sun) and baked model, as on the term page */
+.te-m .lt,.te-m .bk{position:relative;width:100%;aspect-ratio:1/1;max-height:78vh;touch-action:none;cursor:grab}
+.te-m .lt canvas,.te-m .bk canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.te-m .lt-po{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s ease;pointer-events:none}
+.te-m .lt.on .lt-po,.te-m .bk.on .lt-po{opacity:0}
+.te-m .m3h{display:block;margin-top:8px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.te-m .lt-read{display:block;margin-top:10px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.te-m .lt-reset{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.te-m .bk-amb{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.te-m .bk-amb input{width:140px;accent-color:var(--accent);cursor:pointer}

@@ -3,7 +3,7 @@
 {%- assign tg = tpage.projects | where: "slug", page.slug | first -%}
 {%- if tg -%}
 {%- assign st = site.data.term_studies.projects[tg.key] -%}
-{%- assign has3d = false -%}
+{%- assign has3d = false -%}{%- assign haslt = false -%}{%- assign hasbk = false -%}
 {%- if st.pipeline -%}
 <section class="cs-sec"><h2 class="display"><small>Pipeline</small>Design journey</h2><div>
 <div class="jy">
@@ -20,12 +20,18 @@
 {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
 <article class="te{% if x.mine %} mine{% endif %}{% if x.size == 's' %} sm{% endif %}">
 <div class="te-m">
-{%- if x.glb -%}{%- assign has3d = true -%}
+{%- if x.glb and x.m3 == 'fin' -%}{%- assign haslt = true -%}
+<div class="lt" data-glb="{{ x.glb | relative_url }}" data-orbit="{{ x.orbit }}"><img class="lt-po" src="{{ x.img | relative_url }}" alt="{{ x.cap }}"></div>
+<span class="lt-read">Light</span><em class="m3h">Drag a ring or the sun to move the light · drag elsewhere to turn · <a href="#" class="lt-reset">reset light</a></em>
+{%- elsif x.glb and x.m3 == 'bake' -%}{%- assign hasbk = true -%}
+<div class="bk" data-glb="{{ x.glb | relative_url }}" data-bake="{{ x.bake | escape }}"><img class="lt-po" src="{{ x.img | relative_url }}" alt="{{ x.cap }}"></div>
+<label class="bk-amb"><span>Ambient light</span><input type="range" min="0" max="1.6" step="0.05" aria-label="Ambient light"></label><em class="m3h">Drag to turn · click, then scroll to zoom</em>
+{%- elsif x.glb -%}{%- assign has3d = true -%}
 <model-viewer src="{{ x.glb | relative_url }}" poster="{{ x.img | relative_url }}" alt="{{ x.cap }}" camera-controls auto-rotate tone-mapping="aces" exposure="1" shadow-intensity="0.9" environment-image="legacy" interaction-prompt="none" camera-orbit="{{ x.orbit | default: '135deg 64deg auto' }}" field-of-view="22deg" loading="lazy"></model-viewer>
 {%- elsif x.vid -%}
 <video src="{{ x.vid | relative_url }}" poster="{{ x.img | relative_url }}" controls muted playsinline preload="none"></video>
 {%- elsif x.parts and x.parts.size > 1 -%}
-<div class="te-parts">{%- for q in x.parts -%}<figure><a href="{{ q.img | relative_url }}" target="_blank" rel="noopener"><img src="{{ q.img | relative_url }}" alt="{{ q.cap | default: x.cap }}" loading="lazy"></a>{% if q.cap %}<figcaption>{{ q.cap }}</figcaption>{% endif %}</figure>{%- endfor -%}</div>
+<div class="te-parts">{%- for q in x.parts -%}{%- assign r = q.r | default: 1.5 -%}<figure style="flex:{{ r }} 1 {{ r | times: 110 }}px;max-width:{{ r | times: 300 }}px"><a href="{{ q.img | relative_url }}" target="_blank" rel="noopener"><img src="{{ q.img | relative_url }}" alt="{{ q.cap | default: x.cap }}" loading="lazy"></a>{% if q.cap %}<figcaption>{{ q.cap }}</figcaption>{% endif %}</figure>{%- endfor -%}</div>
 {%- else -%}
 <a href="{{ x.img | relative_url }}" target="_blank" rel="noopener"><img src="{{ x.img | relative_url }}" alt="{{ x.cap }}" loading="lazy"></a>
 {%- endif -%}
@@ -41,5 +47,7 @@
 {%- if tg.bridge -%}
 <section class="cs-sec"><h2 class="display"><small>Looking ahead</small>What it taught me</h2><div><p class="te-stmt">{{ tg.bridge }}</p><p><a href="{{ '/term.html' | relative_url }}" style="text-decoration:underline">See the whole term as a calendar ↗</a></p></div></section>
 {%- endif -%}
+{%- if haslt -%}<script type="module" src="{{ '/assets/js/term-light.js' | relative_url }}"></script>{%- endif -%}
+{%- if hasbk -%}<script type="module" src="{{ '/assets/js/term-bake.js' | relative_url }}"></script>{%- endif -%}
 {%- if has3d -%}<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>{%- endif -%}
 {%- endif -%}
