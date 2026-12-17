@@ -3,6 +3,9 @@
 {%- assign tg = tpage.projects | where: "slug", page.slug | first -%}
 {%- if tg -%}
 {%- assign st = site.data.term_studies.projects[tg.key] -%}
+{%- assign nall = 0 -%}{%- for l in tg.lenses -%}{%- assign nall = nall | plus: l.extras.size -%}{%- endfor -%}
+{%- assign t0 = tg.from | date: '%s' | plus: 0 -%}{%- assign t1 = tg.to | date: '%s' | plus: 0 -%}
+{%- assign dspan = t1 | minus: t0 | divided_by: 86400.0 -%}{%- assign nm1 = nall | minus: 1 | at_least: 1 -%}{%- assign k = 0 -%}
 {%- assign has3d = false -%}{%- assign haslt = false -%}{%- assign hasbk = false -%}
 {%- if st.pipeline -%}
 <section class="cs-sec"><h2 class="display"><small>Pipeline</small>Design journey</h2><div>
@@ -15,10 +18,14 @@
 {%- for lens in tg.lenses -%}
 <section class="cs-sec te-lens" id="{{ lens.key }}"><h2 class="display"><small>Lens {{ forloop.index }} of 3</small>{{ lens.label }}</h2><div>
 <p class="te-stmt">{{ lens.title }}</p>
-<p>{{ lens.reflection }}</p>
+<p>{{ lens.reflection }}</p></div>
+<div class="te-list">
 {%- for x in lens.extras -%}
+{%- assign dd = k | times: dspan | divided_by: nm1 | round -%}{%- assign ts = dd | times: 86400 | plus: t0 -%}{%- assign k = k | plus: 1 -%}
 {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
 <article class="te{% if x.mine %} mine{% endif %}{% if x.size == 's' %} sm{% endif %}">
+<div class="te-d"><i class="te-node" aria-hidden="true"></i><time datetime="{{ ts | date: '%Y-%m-%d' }}">{{ ts | date: '%a %d %b' }}</time></div>
+<div class="te-b">
 <div class="te-m">
 {%- if x.glb and x.m3 == 'fin' -%}{%- assign haslt = true -%}
 <div class="lt" data-glb="{{ x.glb | relative_url }}" data-orbit="{{ x.orbit }}"><img class="lt-po" src="{{ x.img | relative_url }}" alt="{{ x.cap }}"></div>
@@ -40,6 +47,7 @@
 {%- if x.diagram -%}<img class="te-dg" src="{{ '/assets/img/term/mum/diagram-' | append: x.diagram | append: '.png' | relative_url }}" alt="{{ x.diagram }} diagram" loading="lazy">{%- endif -%}
 </div>
 <div class="te-t"><span class="te-n">{{ num }}{% if x.mine %} · <i>My part</i>{% endif %}</span><h3>{{ x.cap }}</h3>{% if x.note %}<p>{{ x.note }}</p>{% endif %}{% if x.why %}<p class="te-why"><b>Why</b>{{ x.why }}</p>{% endif %}</div>
+</div>
 </article>
 {%- endfor -%}
 </div></section>

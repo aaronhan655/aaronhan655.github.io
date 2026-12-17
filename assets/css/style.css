@@ -157,8 +157,7 @@ video.media{display:block;background:#000}
 .te-n{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .te-n i{font-style:normal;color:var(--ink)}
 .mine .te-n i::before,.jy-s.mine .te-n i::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--accent);vertical-align:1px}
-.te{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 28px;padding:28px 0;border-top:1px solid var(--line);margin-top:28px}
-.te.sm{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+
 .te h3{margin:0 0 10px;font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;font-size:20px;line-height:1.25;color:var(--ink)}
 .te p{font-size:15px!important;margin:0 0 10px!important}
 .te-why b{display:block;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
@@ -188,3 +187,29 @@ video.media{display:block;background:#000}
 .te-m .lt-reset{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .te-m .bk-amb{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .te-m .bk-amb input{width:140px;accent-color:var(--accent);cursor:pointer}
+
+/* entries on the term timeline: date column on a turquoise rail */
+.te-list{grid-column:1/-1;margin-top:12px}
+.te{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);column-gap:64px}
+.te-b{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 28px;padding:34px 0;border-top:1px solid var(--line)}
+.te.sm .te-b{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.te-d{position:relative}
+.te-d::before{content:"";position:absolute;right:-32px;top:0;bottom:0;width:1px;background:var(--accent)}
+.te-d::after{content:"";position:absolute;right:-36px;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to bottom,rgba(72,209,204,.5) 0 1px,transparent 1px 12px)}
+.te-list .te:first-child .te-d::before,.te-list .te:first-child .te-d::after{top:40px}
+.te-list .te:last-child .te-d::before,.te-list .te:last-child .te-d::after{bottom:auto;height:46px}
+.te-node{position:absolute;right:-39px;top:40px;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent);box-shadow:0 0 0 4px var(--paper);z-index:1}
+.te.mine .te-node{background:var(--accent)}
+.te-d time{display:block;text-align:right;padding-top:38px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
+.te-d time::after{content:"";display:inline-block;width:20px;height:1px;margin-left:12px;vertical-align:middle;background:var(--accent)}
+.te.mine .te-d time{color:var(--ink)}
+@media (max-width:760px){
+ .te{grid-template-columns:1fr}
+ .te-d{padding-left:26px}
+ .te-d::before{right:auto;left:6px;top:0!important;bottom:0;height:auto!important}
+ .te-d::after{display:none}
+ .te-node{right:auto;left:0;top:30px}
+ .te-d time{text-align:left;padding-top:28px}
+ .te-d time::after{display:none}
+ .te-b,.te.sm .te-b{grid-template-columns:1fr;margin-left:26px;padding-top:16px;border-top:0}
+}
