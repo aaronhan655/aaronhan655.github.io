@@ -24,7 +24,7 @@
 {%- assign dd = k | times: dspan | divided_by: nm1 | round -%}{%- assign ts = dd | times: 86400 | plus: t0 -%}{%- assign k = k | plus: 1 -%}
 {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
 <article class="te{% if x.mine %} mine{% endif %}{% if x.size == 's' %} sm{% endif %}">
-<div class="te-d"><i class="te-node" aria-hidden="true"></i><time datetime="{{ ts | date: '%Y-%m-%d' }}">{{ ts | date: '%a %d %b' }}</time></div>
+<div class="te-d">{% if forloop.first %}<i class="te-cap" aria-hidden="true"></i>{% endif %}<i class="te-link" aria-hidden="true"></i><i class="te-node" aria-hidden="true"></i>{% if forloop.last %}<i class="te-end" aria-hidden="true"></i>{% endif %}<time datetime="{{ ts | date: '%Y-%m-%d' }}">{{ ts | date: '%a %d %b' }}</time></div>
 <div class="te-b">
 <div class="te-m">
 {%- if x.glb and x.m3 == 'fin' -%}{%- assign haslt = true -%}
