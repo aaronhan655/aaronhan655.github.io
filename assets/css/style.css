@@ -319,3 +319,13 @@ video.media{display:block;background:#000}
  .tb-num{font-size:56px}
 }
 .pd .te-m>a>img{max-height:620px;width:auto;max-width:100%}
+/* Portfolio sheets from the PDF: each block is an inline SVG of the original elements */
+.pf{padding:24px 0 40px}
+.pf-sheet{display:grid;gap:56px;padding:56px 0;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.pf-row{display:flex;gap:48px;align-items:flex-start}
+.pf-b{margin:0;flex:var(--w) 1 0;min-width:0;max-width:calc(var(--w) * 1.7px)}
+.pf-b.dk{background:var(--bg)}
+.pf-svg{display:block;width:100%;height:auto}
+.pf-svg .tx text{fill:transparent;font-family:"IBM Plex Serif",Georgia,serif}
+.pf-svg .tx text::selection{fill:var(--ink);background:rgba(72,209,204,.35)}
+@media(max-width:760px){.pf-row{flex-direction:column;gap:32px}.pf-b{max-width:none;width:100%}.pf-sheet{gap:36px;padding:36px 0}}

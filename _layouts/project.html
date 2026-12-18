@@ -51,7 +51,7 @@ layout: default
 
 {% include term-detail.html %}
 {% include project-detail.html %}
-{% assign pdx = site.data.project_details[page.slug] %}
+{% assign pdx = site.data.project_pf[page.slug] %}
 {% assign tpg = site.pages | where: "name", "term.html" | first %}{% assign tgx = tpg.projects | where: "slug", page.slug | first %}
 {% if page.gallery and page.gallery.size > 0 and tgx == nil and pdx == nil %}
 <section class="gallery{% if page.gallery_columns == 2 %} cols{% endif %}">
