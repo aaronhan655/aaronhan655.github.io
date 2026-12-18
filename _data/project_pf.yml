@@ -4,15 +4,18 @@ labels:
   key: false
   rows:
   - - f: pf/labels/p11-0.svg
+      w: 301.0
+      h: 343.7
+    - f: pf/labels/p11-1.svg
       w: 310.0
-      h: 749.7
-  - - f: pf/labels/p11-1.svg
+      h: 394.5
+  - - f: pf/labels/p11-2.svg
       w: 910.0
       h: 800.0
-  - - f: pf/labels/p11-2.svg
+  - - f: pf/labels/p11-3.svg
       w: 433.0
       h: 706.4
-    - f: pf/labels/p11-3.svg
+    - f: pf/labels/p11-4.svg
       w: 275.3
       h: 689.0
 - when: '2025.08'
@@ -21,11 +24,14 @@ labels:
   rows:
   - - f: pf/labels/p12-0.svg
       w: 312.0
-      h: 732.7
-  - - f: pf/labels/p12-1.svg
+      h: 360.7
+    - f: pf/labels/p12-1.svg
+      w: 302.0
+      h: 362.7
+  - - f: pf/labels/p12-2.svg
       w: 790.0
       h: 748.2
-  - - f: pf/labels/p12-2.svg
+  - - f: pf/labels/p12-3.svg
       w: 774.0
       h: 728.6
 - when: '2025.11'
@@ -33,12 +39,15 @@ labels:
   key: false
   rows:
   - - f: pf/labels/p13-0.svg
-      w: 582.9
-      h: 772.2
+      w: 558.9
+      h: 756.1
   - - f: pf/labels/p13-1.svg
       w: 378.6
-      h: 750.7
+      h: 421.9
     - f: pf/labels/p13-2.svg
+      w: 356.5
+      h: 282.7
+  - - f: pf/labels/p13-3.svg
       w: 867.0
       h: 685.0
       im: true
@@ -47,9 +56,12 @@ labels:
   key: true
   rows:
   - - f: pf/labels/p14-0.svg
-      w: 390.1
-      h: 736.7
-  - - f: pf/labels/p14-1.svg
+      w: 383.1
+      h: 541.2
+    - f: pf/labels/p14-1.svg
+      w: 379.1
+      h: 183.5
+  - - f: pf/labels/p14-2.svg
       w: 1595.0
       h: 800.0
       im: true
@@ -78,15 +90,27 @@ intrusive-thoughts:
   key: false
   rows:
   - - f: pf/intrusive-thoughts/p07-0.svg
-      w: 334.2
-      h: 740.5
+      w: 326.3
+      h: 384.5
     - f: pf/intrusive-thoughts/p07-1.svg
-      w: 275.3
-      h: 659.0
-  - - f: pf/intrusive-thoughts/p07-2.svg
-      w: 303.7
-      h: 656.2
+      w: 323.8
+      h: 279.9
+    - f: pf/intrusive-thoughts/p07-2.svg
+      w: 272.9
+      h: 340.9
+      im: true
   - - f: pf/intrusive-thoughts/p07-3.svg
+      w: 269.8
+      h: 295.1
+      im: true
+    - f: pf/intrusive-thoughts/p07-4.svg
+      w: 303.7
+      h: 290.6
+    - f: pf/intrusive-thoughts/p07-5.svg
+      w: 271.9
+      h: 358.6
+      im: true
+  - - f: pf/intrusive-thoughts/p07-6.svg
       w: 934.1
       h: 700.7
 - when: '2025.03'
@@ -125,31 +149,43 @@ dilution:
       w: 822.6
       h: 633.8
   - - f: pf/dilution/p02-3.svg
-      w: 277.9
-      h: 627.3
+      w: 264.5
+      h: 287.5
+    - f: pf/dilution/p02-4.svg
+      w: 274.8
+      h: 339.4
 - when: '2023.12'
   title: How it happened
   key: false
   rows:
   - - f: pf/dilution/p03-0.svg
-      w: 375.5
-      h: 587.2
+      w: 368.7
+      h: 290.4
     - f: pf/dilution/p03-1.svg
-      w: 434.1
-      h: 610.5
+      w: 374.1
+      h: 282.8
   - - f: pf/dilution/p03-2.svg
-      w: 810.1
+      w: 434.1
+      h: 431.4
+    - f: pf/dilution/p03-3.svg
+      w: 427.8
+      h: 163.5
+  - - f: pf/dilution/p03-4.svg
+      w: 796.4
       h: 617.4
-  - - f: pf/dilution/p03-3.svg
-      w: 279.1
-      h: 591.7
+  - - f: pf/dilution/p03-5.svg
+      w: 272.7
+      h: 370.7
+    - f: pf/dilution/p03-6.svg
+      w: 273.3
+      h: 214.1
 - when: '2024.02'
   title: Message creation
   key: false
   rows:
   - - f: pf/dilution/p04-0.svg
-      w: 460.0
-      h: 628.4
+      w: 434.1
+      h: 585.6
       im: true
     - f: pf/dilution/p04-1.svg
       w: 513.1
@@ -177,17 +213,17 @@ dilution:
       w: 466.4
       h: 728.4
   - - f: pf/dilution/p31-1.svg
-      w: 531.5
-      h: 410.8
+      w: 519.6
+      h: 393.5
   - - f: pf/dilution/p31-2.svg
       w: 587.3
-      h: 382.8
+      h: 365.5
   - - f: pf/dilution/p31-3.svg
-      w: 528.2
-      h: 407.8
+      w: 515.9
+      h: 390.5
     - f: pf/dilution/p31-4.svg
       w: 572.6
-      h: 376.3
+      h: 365.5
       im: true
   - - f: pf/dilution/p31-5.svg
       w: 559.3
@@ -195,7 +231,7 @@ dilution:
       im: true
     - f: pf/dilution/p31-6.svg
       w: 502.0
-      h: 376.3
+      h: 365.5
 - when: '2024.04'
   title: Game display
   key: true
@@ -229,12 +265,15 @@ political-depression:
   rows:
   - - f: pf/political-depression/s1-0.svg
       w: 301.2
-      h: 689.2
-  - - f: pf/political-depression/s1-1.svg
+      h: 410.2
+    - f: pf/political-depression/s1-1.svg
+      w: 300.0
+      h: 259.0
+  - - f: pf/political-depression/s1-2.svg
       w: 855.0
       h: 699.4
-  - - f: pf/political-depression/s1-2.svg
-      w: 687.5
+  - - f: pf/political-depression/s1-3.svg
+      w: 635.2
       h: 681.8
 - when: '2025.10'
   title: References & city
@@ -242,23 +281,26 @@ political-depression:
   rows:
   - - f: pf/political-depression/s2-0.svg
       w: 305.0
-      h: 741.4
+      h: 363.5
     - f: pf/political-depression/s2-1.svg
-      w: 407.0
-      h: 779.0
+      w: 305.0
+      h: 358.5
   - - f: pf/political-depression/s2-2.svg
+      w: 398.4
+      h: 753.0
+  - - f: pf/political-depression/s2-3.svg
       w: 616.5
       h: 683.0
-  - - f: pf/political-depression/s2-3.svg
-      w: 706.0
-      h: 770.0
+  - - f: pf/political-depression/s2-4.svg
+      w: 633.1
+      h: 743.0
 - when: '2025.11'
   title: System & interface
   key: false
   rows:
   - - f: pf/political-depression/s3-0.svg
       w: 1122.0
-      h: 774.5
+      h: 769.5
   - - f: pf/political-depression/s3-1.svg
       w: 810.0
       h: 722.3
@@ -268,7 +310,7 @@ political-depression:
   rows:
   - - f: pf/political-depression/s4-0.svg
       w: 432.0
-      h: 752.9
+      h: 714.4
     - f: pf/political-depression/s4-1.svg
       w: 702.0
       h: 755.9
