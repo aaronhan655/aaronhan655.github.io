@@ -318,3 +318,4 @@ video.media{display:block;background:#000}
  .tb-row{grid-template-columns:1fr 1fr}
  .tb-num{font-size:56px}
 }
+.pd .te-m>a>img{max-height:620px;width:auto;max-width:100%}

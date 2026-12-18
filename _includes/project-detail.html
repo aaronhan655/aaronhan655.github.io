@@ -13,7 +13,7 @@
 <section class="cs-sec te-lens" id="{{ ch.key }}"><h2 class="display"><small>Part {{ forloop.index }} of {{ pd.chapters.size }}</small>{{ ch.label }}</h2><div>
 <p class="te-stmt">{{ ch.title }}</p>
 <p>{{ ch.text }}</p></div>
-<div class="te-list">
+<div class="te-list pd">
 {%- for x in ch.entries -%}
 {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
 <article class="te{% if x.key %} mine{% endif %}">

@@ -734,7 +734,7 @@ political-depression:
           - k: If ignore ≥ 4
             t: The Observer
             d: The quiet majority · high fog density
-          - k: Voice ≥ 3
+          - k: Voice ≥ 3 and voice + ignore ≥ 5
             t: The Stabiliser
             d: The system aligner · structured city
           - k: Else, mixed
