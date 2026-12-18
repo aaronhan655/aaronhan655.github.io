@@ -97,11 +97,11 @@ intrusive-thoughts:
       h: 279.9
     - f: pf/intrusive-thoughts/p07-2.svg
       w: 272.9
-      h: 340.9
+      h: 304.0
       im: true
   - - f: pf/intrusive-thoughts/p07-3.svg
       w: 269.8
-      h: 295.1
+      h: 354.5
       im: true
     - f: pf/intrusive-thoughts/p07-4.svg
       w: 303.7
@@ -118,8 +118,8 @@ intrusive-thoughts:
   key: false
   rows:
   - - f: pf/intrusive-thoughts/p08-0.svg
-      w: 793.9
-      h: 702.7
+      w: 853.9
+      h: 846.3
   - - f: pf/intrusive-thoughts/p08-1.svg
       w: 1229.8
       h: 803.0
@@ -171,13 +171,13 @@ dilution:
       w: 427.8
       h: 163.5
   - - f: pf/dilution/p03-4.svg
-      w: 796.4
+      w: 810.1
       h: 617.4
   - - f: pf/dilution/p03-5.svg
       w: 272.7
       h: 370.7
     - f: pf/dilution/p03-6.svg
-      w: 273.3
+      w: 279.1
       h: 214.1
 - when: '2024.02'
   title: Message creation
@@ -227,7 +227,7 @@ dilution:
       im: true
   - - f: pf/dilution/p31-5.svg
       w: 559.3
-      h: 308.3
+      h: 312.8
       im: true
     - f: pf/dilution/p31-6.svg
       w: 502.0
