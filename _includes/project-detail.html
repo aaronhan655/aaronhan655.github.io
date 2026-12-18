@@ -18,7 +18,9 @@
 {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
 <article class="te{% if x.key %} mine{% endif %}">
 <div class="te-d">{% if forloop.first %}<i class="te-cap" aria-hidden="true"></i>{% endif %}<i class="te-link" aria-hidden="true"></i><i class="te-node" aria-hidden="true"></i>{% if forloop.last %}<i class="te-end" aria-hidden="true"></i>{% endif %}<span class="te-w">{{ x.when }}</span></div>
-<div class="te-b">
+{%- assign hasm = false -%}{%- if x.img or x.parts.size > 0 -%}{%- assign hasm = true -%}{%- endif -%}
+<div class="te-b{% unless hasm %} nomedia{% endunless %}">
+{%- if hasm -%}
 <div class="te-m">
 {%- if x.parts and x.parts.size > 1 -%}
 <div class="te-parts">{%- for q in x.parts -%}{%- assign r = q.r | default: 1.5 -%}<figure style="flex:{{ r }} 1 {{ r | times: 110 }}px;max-width:{{ r | times: 300 }}px"><a href="{{ q.img | relative_url }}" target="_blank" rel="noopener"><img src="{{ q.img | relative_url }}" alt="{{ q.cap | default: x.cap }}" loading="lazy"></a>{% if q.cap %}<figcaption>{{ q.cap }}</figcaption>{% endif %}</figure>{%- endfor -%}</div>
@@ -27,7 +29,9 @@
 <a href="{{ im | relative_url }}" target="_blank" rel="noopener"><img src="{{ im | relative_url }}" alt="{{ x.cap }}" loading="lazy"></a>
 {%- endif -%}
 </div>
+{%- endif -%}
 <div class="te-t"><span class="te-n">{{ num }}</span><h3>{{ x.cap }}</h3>{% if x.note %}<p>{{ x.note }}</p>{% endif %}</div>
+{%- if x.blocks -%}<div class="te-x">{% include detail-blocks.html blocks=x.blocks %}</div>{%- endif -%}
 </div>
 </article>
 {%- endfor -%}

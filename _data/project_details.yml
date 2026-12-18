@@ -1,494 +1,1082 @@
-# Detail content for the earlier projects (Labels, Intrusive Thoughts, Political Depression, The Dilution of Internet Memories),
-# cut from the portfolio PDF. Rendered by _includes/project-detail.html on each project page.
+# Detail content for the earlier projects, extracted from the portfolio PDF: pictures only (assets/img/detail/),
+# every word as text, diagrams as blocks drawn by _includes/project-detail.html.
 labels:
   bridge: Pause, reflect, and see beyond the surface of any given label.
   journey:
   - step: Inspiration
-    img: /assets/img/detail/labels/virus.jpg
-    text: 'Pandemic labels, crime reporting and "inspiration porn": how a tag stands in for a person.'
+    img: /assets/img/detail/labels/iamnotvirus.jpg
+    text: 'Pandemic labels, crime reporting and "inspiration porn": a tag standing in for a person.'
   - step: Research
-    img: /assets/img/detail/labels/theory.jpg
-    text: Labelling theory (Becker, Goffman) and a structured questionnaire on being labelled.
-  - step: Concept
-    img: /assets/img/detail/labels/concept.jpg
-    text: 'Scan, flatten, label: three screens for three stages of reduction.'
+    img: /assets/img/detail/labels/outsiders-stigma.jpg
+    text: Labelling theory from Becker and Goffman, and interviews on being labelled.
   - step: Recognition
-    img: /assets/img/detail/labels/td2.jpg
-    text: A YOLO26 model recognises clothing and appearance and talks to TouchDesigner.
+    img: /assets/img/detail/labels/live-test.jpg
+    text: A YOLO26 model reads clothing and appearance and talks to TouchDesigner.
   - step: Label design
-    img: /assets/img/detail/labels/labels.jpg
+    img: /assets/img/detail/labels/label-design.jpg
     text: Hazard-style tags that stack over the body until the person disappears.
   - step: Fabrication
-    img: /assets/img/detail/labels/st3.jpg
-    text: A parametric acrylic head, modelled in Blender, cut from CAD and assembled by hand.
+    img: /assets/img/detail/labels/fab-integration.jpg
+    text: 'A parametric acrylic head: Blender model, CAD cut, assembled by hand.'
   - step: Installation
-    img: /assets/img/detail/labels/onsite.jpg
-    text: Steel frame, acrylic partitions, screens and a printer, built on site.
+    img: /assets/img/detail/labels/installation.jpg
+    text: Steel frame, acrylic, three screens and a printer, built on site.
   chapters:
   - key: research
     label: Research
     title: Labelling quietly reduces human complexity into fixed categories.
-    text: On social media people are judged through tags that flatten identity and erase nuance. Researching this, I saw how marginalised people are turned into simplified symbols. The project questions
-      the urge to classify others too quickly and the quiet violence behind such systems.
+    text: On social media people are judged through tags that flatten identity and erase nuance. Researching this, I saw how marginalised people, disabled people among them, are turned into simplified symbols. The project
+      questions the urge to classify others too quickly, and the quiet violence behind such systems.
     entries:
     - when: Inspiration
       cap: Labels in the news
-      note: During the pandemic Asian people were labelled as virus carriers, leading to discrimination and attacks; media link people of colour to crime; disabled people are reduced to feel-good symbols
-        for the non-disabled.
+      note: During the pandemic Asian people were labelled as virus carriers, leading to widespread discrimination and attacks. Media link people of colour to crime; disabled people are reduced to feel-good symbols for the
+        non-disabled.
       parts:
-      - img: /assets/img/detail/labels/virus.jpg
-        r: 1.279
+      - img: /assets/img/detail/labels/iamnotvirus.jpg
+        r: 1.514
         cap: Asian Americans and Pacific Islanders, still targets of hatred
-      - img: /assets/img/detail/labels/fb.jpg
-        r: 1.212
+      - img: /assets/img/detail/labels/police-facebook.jpg
+        r: 1.34
         cap: Police Facebook pages over-represent Black suspects
-      - img: /assets/img/detail/labels/porn.jpg
-        r: 1.303
+      - img: /assets/img/detail/labels/inspiration-porn.jpg
+        r: 1.381
         cap: 'Beyond inspiration: a new narrative'
     - when: Theory
       cap: What is labelling? Label theory in society
-      note: 'From Becker’s Outsiders and Goffman’s Stigma: a minor act is labelled as deviant, society reacts, and the person loses their complexity. Goffman shows how labelled people manage, conceal or
-        internalise a "spoiled identity".'
-      img: /assets/img/detail/labels/theory.jpg
-    - when: Cases
-      cap: 'Why it matters: how it starts, develops and ends'
-      note: Labelling seems harmless but reinforces everyday prejudice; TikTok’s labels promote neo-Nazi content and aid real-world recruitment; at the extreme, people become symbols and are physically
-        attacked.
+      note: In Stigma, Erving Goffman shows how society imposes "spoiled identities" through labels such as disability, mental illness or deviance, and how labelled people manage, conceal or internalise them.
       parts:
-      - img: /assets/img/detail/labels/case1.jpg
-        r: 1.341
-        cap: How it starts
-      - img: /assets/img/detail/labels/case2.jpg
-        r: 1.318
-        cap: How it develops
-      - img: /assets/img/detail/labels/case3.jpg
-        r: 1.307
-        cap: How it ends
+      - img: /assets/img/detail/labels/outsiders-stigma.jpg
+        r: 1.029
+        cap: Becker, Outsiders; Goffman, Stigma
+      blocks:
+      - type: steps
+        items:
+        - k: Step 1
+          t: Minor act
+        - k: Step 2
+          t: Labelled as deviant
+        - k: Step 3
+          t: Social reaction
+        - k: Step 4
+          t: Losing complexity
+    - when: Cases
+      cap: Why it matters
+      note: Three cases trace a label from a joke to an attack.
+      parts:
+      - img: /assets/img/detail/labels/case-free-markets.jpg
+        r: 1.329
+      - img: /assets/img/detail/labels/case-tiktok.jpg
+        r: 1.378
+      - img: /assets/img/detail/labels/case-cosplayer.jpg
+        r: 1.328
+      blocks:
+      - type: steps
+        items:
+        - k: How it starts
+          t: Harmless-looking tags
+          d: Labelling seems harmless, but it quietly reinforces bias and prejudice in everyday settings.
+        - k: How it develops
+          t: Algorithms amplify
+          d: TikTok’s labels promote neo-Nazi content and aid extremist recruitment and real-world mobilisation.
+        - k: How it ends
+          t: People become symbols
+          d: Extreme labelling causes real emotional and social harm, as in the attack on a cosplayer.
     - when: Interviews
       cap: 'Interviews: being labelled in daily life'
-      note: 'A structured questionnaire on emotional resonance: have you been labelled, what can a label do to a person, can it change? Answers ranged from "makes people doubt themselves" to "society has
-        always worked this way".'
-      img: /assets/img/detail/labels/interviews.jpg
+      note: A structured questionnaire testing emotional resonance and labelling effects on the target group.
+      blocks:
+      - type: qa
+        questions:
+        - Have you ever experienced being labelled in daily life?
+        - What do you think labelling can do to a person?
+        - Do you think this phenomenon can change?
+        people:
+        - img: /assets/img/detail/labels/interviewee-1.jpg
+          who: SUB_01
+          meta: Age 21 · Female
+          answers:
+          - Yes. Called “cold” because I’m quiet, but I’m just comfortable in small circles.
+          - Makes people doubt themselves and internalise judgements.
+          - Hard to eliminate, but education and media can help.
+        - img: /assets/img/detail/labels/interviewee-2.jpg
+          who: SUB_02
+          meta: Age 20 · Male
+          answers:
+          - Occasionally called a “nerd”, but I don’t really care.
+          - Labels are just first impressions. If you don’t care, they have little effect.
+          - I don’t think it needs to change; society has always worked this way.
     - when: Mind map
-      cap: 'Mind map: from inspiration to concept'
-      note: 'Inspiration, research and concept lead to one line, "experience the labelling process": scan (loss of agency), flatten (3D to 2D silhouette), label (AI appearance stacking).'
       key: true
-      img: /assets/img/detail/labels/mindmap.jpg
+      cap: From inspiration to concept
+      note: 'One line came out of the research: let visitors experience the labelling process themselves.'
+      blocks:
+      - type: tree
+        root: Labels
+        branches:
+        - label: Inspiration
+          items:
+          - Social media
+          - Labelling effect
+          - Reduction of human complexity into simple tags
+        - label: Research
+          items:
+          - 'Labelling theory: anti-Asian Covid labelling, racial stereotypes, "inspiration porn"'
+          - 'Invisible violence: implicit exclusion, erasing diversity'
+        - label: Concept
+          items:
+          - 'Scan: loss of agency'
+          - 'Flatten: 3D to 2D silhouette'
+          - 'Label: AI appearance stacking'
+        - label: Significance
+          items:
+          - Reveal the limitations of labels
+          - Visualise invisible social violence
+          - Reflect on digital definition
+        end: Experience the labelling process
   - key: design
     label: Design
     title: Three sets of screens, three stages of being reduced.
-    text: Through an interactive, immersive installation, the work shows how labelling compresses and distorts detailed information, leading to misreadings of reality and weaker connections between people.
-      Each screen visualises one stage with its own visual language.
+    text: Through an interactive, immersive installation, the work shows how labelling compresses and distorts detailed information, leading to misreadings of reality and weaker connections between people. Each set of screens
+      visualises one stage in its own visual language.
     entries:
     - when: References
-      cap: 'Visual references: installations and materials'
-      note: 'Inspired by An Interesting World, Installation II and Framing Electric Dreams. Acrylic boxes separate fragmented human forms: people are multi-faceted, and the work invites viewers to see the
-        depth beyond a surface label.'
+      cap: Installations and materials
+      note: 'Inspired by An Interesting World, Installation II and Framing Electric Dreams: interactive media and spatial framing used not for spectacle but to provoke reflection on identity and perception. Acrylic boxes separate
+        fragmented human forms: people are multi-faceted, and the work asks viewers to see the depth beyond a surface label.'
       parts:
-      - img: /assets/img/detail/labels/ideas.jpg
-        r: 2.342
-        cap: Installation ideas
-      - img: /assets/img/detail/labels/elements.jpg
-        r: 2.07
-        cap: Acrylic, severed, fragmented
-    - when: Concept
-      cap: 'System: body input, matching tags, render, visual ID'
-      note: The camera reads the body, the system matches tags, renders the flattened figure and returns a visual ID in a feedback loop.
-      img: /assets/img/detail/labels/concept.jpg
+      - img: /assets/img/detail/labels/ref-interesting-world.jpg
+        r: 1.497
+        cap: An Interesting World, Installation II
+      - img: /assets/img/detail/labels/ref-framing-electric-dreams.jpg
+        r: 1.365
+        cap: Framing Electric Dreams
+      - img: /assets/img/detail/labels/ref-acrylic.jpg
+        r: 0.707
+        cap: Acrylic
+      - img: /assets/img/detail/labels/ref-severed.jpg
+        r: 0.667
+        cap: Severed
+      - img: /assets/img/detail/labels/ref-fragmented.jpg
+        r: 0.772
+        cap: Fragmented
+    - when: System
+      cap: How the installation reads a body
+      note: The camera takes the body as input, the system matches tags, renders the flattened figure and returns a visual ID, which feeds back into the next reading.
+      blocks:
+      - type: steps
+        items:
+        - k: SYS.01
+          t: Body input
+          d: Camera scan
+        - k: SYS.02
+          t: Matching tags
+          d: Clothing and appearance
+        - k: SYS.03
+          t: Render
+          d: Flattened figure
+        - k: SYS.04
+          t: Visual ID
+          d: Feedback loop
     - when: Recognition
       cap: 'Training recognition: YOLO26 and TouchDesigner'
-      note: I trained a YOLO26 object-recognition model to identify simple features such as a person’s clothing and appearance, and connected its output to TouchDesigner, which drives the screens.
+      note: I trained a YOLO26 object-recognition model to identify simple features such as a person’s clothing and appearance, and sent its output to TouchDesigner, which drives the screens.
       parts:
-      - img: /assets/img/detail/labels/chart.jpg
-        r: 2.115
-        cap: Model comparison
-      - img: /assets/img/detail/labels/code.jpg
-        r: 1.488
+      - img: /assets/img/detail/labels/yolo-benchmark.jpg
+        r: 2.283
+        cap: YOLO model benchmark
+      - img: /assets/img/detail/labels/yolo-classes.jpg
+        r: 1.506
         cap: Person-related classes
-      - img: /assets/img/detail/labels/td1.jpg
-        r: 2.048
+      - img: /assets/img/detail/labels/touchdesigner.jpg
+        r: 2.035
         cap: Recognition inside TouchDesigner
-      - img: /assets/img/detail/labels/td2.jpg
-        r: 1.83
+      - img: /assets/img/detail/labels/live-test.jpg
+        r: 1.835
         cap: Live test
     - when: Labels
-      cap: Label design
-      note: Labels directly show how society simplifies and categorises people. Brief, fixed descriptions in the style of hazard and shipping tags pile up on the body, until nuance and individuality are
-        lost.
       key: true
-      img: /assets/img/detail/labels/labels.jpg
+      cap: Label design
+      note: Labels show directly how society simplifies and categorises people. Brief, fixed descriptions in the style of hazard and shipping tags pile up on the body, until nuance and individuality are lost.
+      parts:
+      - img: /assets/img/detail/labels/label-design.jpg
+        r: 1.185
   - key: making
     label: Making
     title: A steel frame, echoing the coldness of algorithmic judgement.
-    text: The steel frame was chosen for its industrial, rigid look. Acrylic partitions and display screens give transparency while reinforcing the sense of being examined and segmented; a printer turns
-      the digital experience into a physical artefact the visitor keeps.
+    text: The steel frame was chosen for its industrial, rigid look. Acrylic partitions and screens give transparency while reinforcing the sense of being examined and segmented; a printer turns the digital experience into
+      a physical artefact the visitor keeps.
     entries:
     - when: Sculpture
-      cap: 'Parametric sculpture: model, CAD, final object'
-      note: I modelled the contour sculpture in Blender, converted it into CAD drawings for the factory to cut, and assembled the acrylic layers. Light refracting through them confirms the voxel geometry.
-      img: /assets/img/detail/labels/sculpt.jpg
+      cap: Parametric sculpture
+      note: Light refracting through the acrylic layers confirms the voxel geometry of the original model.
+      parts:
+      - img: /assets/img/detail/labels/sculpture-model.jpg
+        r: 0.718
+        cap: Blender model
+      - img: /assets/img/detail/labels/sculpture-final.jpg
+        r: 0.758
+        cap: Final object
+      blocks:
+      - type: steps
+        items:
+        - k: 01 · 3D model
+          t: Blender
+          d: Modelled and rendered the contour sculpture.
+        - k: 02 · CAD
+          t: Graph paper
+          d: Converted into CAD drawings for the factory to cut.
+        - k: 03 · Material
+          t: Final object
+          d: Acrylic layers assembled into the head.
     - when: Sequence A
       cap: Component assembly
-      note: Sorting the raw acrylic, layering the blue core, combining shell and core, and finishing the head module ready for mounting.
       parts:
-      - img: /assets/img/detail/labels/st1.jpg
-        r: 0.857
+      - img: /assets/img/detail/labels/fab-sorting.jpg
+        r: 0.814
         cap: 01 Material sorting
-      - img: /assets/img/detail/labels/st2.jpg
-        r: 0.882
+      - img: /assets/img/detail/labels/fab-structuring.jpg
+        r: 1.078
         cap: 02 Internal structuring
-      - img: /assets/img/detail/labels/st3.jpg
-        r: 0.909
+      - img: /assets/img/detail/labels/fab-integration.jpg
+        r: 0.786
         cap: 03 Layer integration
-      - img: /assets/img/detail/labels/st4.jpg
-        r: 0.882
+      - img: /assets/img/detail/labels/fab-module.jpg
+        r: 0.813
         cap: 04 Final module
+      note: Sorting the raw acrylic, layering the blue core for structure, combining shell and core, and finishing the head module ready for mounting.
     - when: Sequence B
       cap: On-site installation
-      note: The frame, screens, camera and acrylic modules built up in the room, from the empty corner to the final installation.
+      note: From an empty corner to the frame, screens, camera and acrylic modules in place.
       parts:
-      - img: /assets/img/detail/labels/onsite.jpg
-        r: 1.977
-        cap: Final installation overview
-      - img: /assets/img/detail/labels/ph1.jpg
-        r: 1.296
-      - img: /assets/img/detail/labels/ph2.jpg
-        r: 1.296
-      - img: /assets/img/detail/labels/ph3.jpg
-        r: 1.963
+      - img: /assets/img/detail/labels/onsite-1.jpg
+        r: 1.3
+      - img: /assets/img/detail/labels/onsite-2.jpg
+        r: 1.311
+      - img: /assets/img/detail/labels/onsite-3.jpg
+        r: 1.95
     - when: Experience
-      cap: 'Installation display: scan, flatten and label, print'
-      note: '1. Scanning: visitors are scanned without control or consent. 2. Flattening and labelling: a 3D model of the visitor is compressed into a flat silhouette and overlaid with AI labels until the
-        person is obscured. 3. Output: the labelled image is printed and handed over, asking whether these identities are fair.'
       key: true
-      img: /assets/img/detail/labels/display.jpg
+      cap: Installation display
+      note: 'An abstract social phenomenon turned into something tangible: visitors leave holding the label the machine gave them.'
+      parts:
+      - img: /assets/img/detail/labels/installation.jpg
+        r: 1.946
+      - img: /assets/img/detail/labels/display-modules.jpg
+        r: 1.58
+      - img: /assets/img/detail/labels/display-scan.jpg
+        r: 1.811
+      - img: /assets/img/detail/labels/display-labelled.jpg
+        r: 1.905
+      - img: /assets/img/detail/labels/display-frame.jpg
+        r: 1.902
+      blocks:
+      - type: list
+        items:
+        - t: Scanning
+          d: 'On entering, visitors are scanned without control or consent: the loss of agency in how they are perceived.'
+        - t: Flattening and labelling
+          d: A 3D model of the visitor is compressed into a flat silhouette and overlaid with AI labels based on appearance and clothing, until the person is fully obscured.
+        - t: Output and reflection
+          d: The labelled image is printed and handed over, asking whether these imposed identities are accurate or fair.
 intrusive-thoughts:
   bridge: Intrusive thoughts are not expressions of who we are, only passing mental events.
   journey:
   - step: Research
-    img: /assets/img/detail/intrusive-thoughts/types.jpg
-    text: Aggressive, sexual and religious intrusions; 93.5% of 683 participants report at least one.
-  - step: Mind map
-    img: /assets/img/detail/intrusive-thoughts/mindmap.jpg
-    text: Impact, intervention (CBT, exposure therapy) and creative healing arts.
+    img: /assets/img/detail/intrusive-thoughts/aggressive.jpg
+    text: Aggressive, sexual and religious intrusions, and how common they are.
   - step: Key elements
-    img: /assets/img/detail/intrusive-thoughts/step1.jpg
+    img: /assets/img/detail/intrusive-thoughts/trigger-glitch.jpg
     text: Glitch, bitmap and emboss to trigger; pastel and quiet lines to instruct.
-  - step: Video and TouchDesigner
-    img: /assets/img/detail/intrusive-thoughts/step3.jpg
-    text: Edited clips, then video effects, a neuro-web and blob tracking.
-  - step: Exhibition design
-    img: /assets/img/detail/intrusive-thoughts/step4.jpg
+  - step: Video
+    img: /assets/img/detail/intrusive-thoughts/violence-2.jpg
+    text: 'Three edited sequences: violence, sexual, religious.'
+  - step: TouchDesigner
+    img: /assets/img/detail/intrusive-thoughts/td-video-effects.jpg
+    text: Video effects, a neuro-web and blob tracking.
+  - step: Exhibition
+    img: /assets/img/detail/intrusive-thoughts/exhibition-sketch.jpg
     text: 'Three spheres: triggering video, interactive walls, a better self.'
   - step: Model-building
-    img: /assets/img/detail/intrusive-thoughts/stages.jpg
-    text: From irregular turbulence to calm geometry, in three forms.
+    img: /assets/img/detail/intrusive-thoughts/form-stage-2.jpg
+    text: From irregular turbulence to calm geometry.
   chapters:
   - key: research
     label: Research
     title: Intrusive thoughts are common, unwanted and rarely discussed.
-    text: Intrusive thoughts are unwanted mental intrusions that can cause anxiety, shame and emotional distress. Often linked to OCD or trauma, they are hard to control and seldom talked about, which leaves
-      people feeling isolated.
+    text: Intrusive thoughts are unwanted mental intrusions that can cause anxiety, shame and emotional distress. Often linked to OCD or trauma, they are hard to control and seldom talked about, which leaves people feeling
+      isolated.
     entries:
     - when: Inspiration
-      cap: 'Inspiration: unwanted, involuntary ideas'
-      note: They arrive without warning, from trivial distractions to irrational fears, and can affect anyone regardless of their mental health.
+      cap: Unwanted, involuntary ideas
+      note: Intrusive thoughts can disrupt daily life and emotional well-being. They appear without warning, from trivial distractions to irrational fears, and can affect anyone regardless of their mental health.
       parts:
-      - img: /assets/img/detail/intrusive-thoughts/book.jpg
-        r: 0.892
-        cap: Desire-intrusive thoughts, Carol Edwards
-      - img: /assets/img/detail/intrusive-thoughts/in2.jpg
-        r: 1.568
-      - img: /assets/img/detail/intrusive-thoughts/in3.jpg
-        r: 1.486
+      - img: /assets/img/detail/intrusive-thoughts/book-cover.jpg
+        r: 0.891
+        cap: Desire-Intrusive Thoughts, Carol Edwards
+      - img: /assets/img/detail/intrusive-thoughts/inspiration-2.jpg
+        r: 1.583
+      - img: /assets/img/detail/intrusive-thoughts/inspiration-3.jpg
+        r: 1.5
     - when: Categories
       cap: Aggressive, sexual, religious
-      note: Aggressive thoughts involve violent impulses, sexual thoughts taboo imagery, religious thoughts blasphemy or moral fear. Their misreading causes anxiety and compulsive behaviour, which is why
-        regulation and intervention matter.
-      img: /assets/img/detail/intrusive-thoughts/types.jpg
-    - when: Evidence
-      cap: Common, troubling and treatable
-      note: 93.5% (639 of 683) of participants confess to at least one type; untreated, they lead to anxiety, break-ups, self-doubt and self-destruction. Instruction works better than suppression, and CBT
-        and exposure therapy have proven effective.
+      note: Aggressive thoughts involve violent or harmful impulses; sexual thoughts, taboo or unwanted imagery; religious thoughts, blasphemy or moral fear. Though common, their misreading causes anxiety and compulsive behaviour.
       parts:
-      - img: /assets/img/detail/intrusive-thoughts/common.jpg
-        r: 2.667
-        cap: Quite common
-      - img: /assets/img/detail/intrusive-thoughts/troubles.jpg
-        r: 3.412
-        cap: Troubles that come along
-      - img: /assets/img/detail/intrusive-thoughts/suppress.jpg
-        r: 1.679
-        cap: Instruction and suppression
-      - img: /assets/img/detail/intrusive-thoughts/intervene.jpg
-        r: 2.148
-        cap: Effective intervention
+      - img: /assets/img/detail/intrusive-thoughts/aggressive.jpg
+        r: 2.797
+        cap: Aggressive
+      - img: /assets/img/detail/intrusive-thoughts/sexual.jpg
+        r: 3.319
+        cap: Sexual
+      - img: /assets/img/detail/intrusive-thoughts/religious.jpg
+        r: 2.855
+        cap: Religious
+    - when: Evidence
+      cap: Common, troubling, treatable
+      note: Left alone, intrusive thoughts can lead to deeper problems. Studies show that instruction works better than suppression, and that cognitive behavioural therapy and exposure therapy are effective.
+      blocks:
+      - type: stat
+        value: 93.5%
+        label: of participants (639 of 683) confess to at least one type of intrusive thought
+        fill: 0.935
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/anxiety.jpg
+        r: 1.551
+        cap: Anxiety
+      - img: /assets/img/detail/intrusive-thoughts/break-up.jpg
+        r: 1.571
+        cap: Break-up
+      - img: /assets/img/detail/intrusive-thoughts/self-doubt.jpg
+        r: 1.571
+        cap: Self-doubt
+      - img: /assets/img/detail/intrusive-thoughts/self-destruction.jpg
+        r: 1.531
+        cap: Self-destruction
+      - img: /assets/img/detail/intrusive-thoughts/instruction-suppression.jpg
+        r: 2.178
+        cap: Instruction against suppression
+      - img: /assets/img/detail/intrusive-thoughts/journal.jpg
+        r: 0.725
+        cap: Behavior Therapy and Experimental Psychiatry
     - when: Mind map
-      cap: Mind map and final concept
-      note: An interactive installation that visualises intrusive thoughts and guides users to meet their "better self", through mindfulness and exposure therapy, so they can face and accept these thoughts.
       key: true
-      img: /assets/img/detail/intrusive-thoughts/mindmap.jpg
+      cap: Mind map
+      note: 'Final concept: an interactive installation that visualises intrusive thoughts and guides users to meet their "better self", through mindfulness and exposure therapy, so they can face and accept these thoughts.'
+      blocks:
+      - type: tree
+        root: Intrusive thoughts
+        branches:
+        - label: Research
+          items:
+          - Aggressive
+          - Sexual
+          - Religious
+        - label: Impact on individuals
+          items:
+          - Anxiety
+          - Self-doubt
+          - Relationship crisis
+          - Self-destructive
+        - label: Intervention
+          items:
+          - Cognitive behavioural therapy
+          - Exposure therapy
+        - label: Creative healing arts
+          items:
+          - Therapeutic techniques built into interactive and generative art, for emotional processing and cognitive restructuring
+        end: An installation that visualises intrusive thoughts
   - key: design
     label: Design
     title: 'Trigger, guidance, healing: one journey through three spaces.'
-    text: Each stage is a distinct spatial environment reflecting a step in the emotional process of confronting intrusive thoughts. Video narratives and interactive installation encourage self-awareness,
-      emotional engagement and inner relief.
+    text: Each stage is a distinct spatial environment reflecting a step in the emotional process of confronting intrusive thoughts. Video narratives and interactive installation encourage self-awareness, emotional engagement
+      and inner relief.
     entries:
     - when: Step 1
       cap: Locking down key elements
-      note: To trigger, glitch, blur and twitch effects with imagery of violence, sexuality and blasphemy create unease. To instruct, rational lines and soft colours show that intrusive thoughts are fleeting
-        ideas with no real significance.
-      img: /assets/img/detail/intrusive-thoughts/step1.jpg
+      note: 'To trigger: glitch, blur and twitch effects, with imagery carrying metaphors of violence, sexuality and blasphemy, create unease. To instruct: rational lines and soft colours show that intrusive thoughts are fleeting
+        ideas with no real significance, against their chaotic nature.'
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/trigger-glitch.jpg
+        r: 0.957
+        cap: Trigger · glitch
+      - img: /assets/img/detail/intrusive-thoughts/trigger-bitmap.jpg
+        r: 1.652
+        cap: Trigger · bitmap
+      - img: /assets/img/detail/intrusive-thoughts/trigger-emboss.jpg
+        r: 0.978
+        cap: Trigger · emboss
+      - img: /assets/img/detail/intrusive-thoughts/instruct-pastel.jpg
+        r: 0.957
+        cap: Instruct · pastel
+      - img: /assets/img/detail/intrusive-thoughts/instruct-lines.jpg
+        r: 1.957
+        cap: Instruct · uniform lines
+      - img: /assets/img/detail/intrusive-thoughts/instruct-neuro.jpg
+        r: 0.936
+        cap: Instruct · neuro-like
     - when: Step 2
       cap: Editing the videos
-      note: Three edited sequences, violence, sexual and religious, built from the trigger language.
-      img: /assets/img/detail/intrusive-thoughts/step2.jpg
+      note: Three sequences built from the trigger language.
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/violence-1.jpg
+        r: 1.85
+        cap: Violence
+      - img: /assets/img/detail/intrusive-thoughts/violence-2.jpg
+        r: 1.85
+        cap: Violence
+      - img: /assets/img/detail/intrusive-thoughts/sexual-1.jpg
+        r: 1.805
+        cap: Sexual
+      - img: /assets/img/detail/intrusive-thoughts/sexual-2.jpg
+        r: 1.805
+        cap: Sexual
+      - img: /assets/img/detail/intrusive-thoughts/religious-1.jpg
+        r: 1.119
+        cap: Religious
+      - img: /assets/img/detail/intrusive-thoughts/religious-2.jpg
+        r: 1.2
+        cap: Religious
+      - img: /assets/img/detail/intrusive-thoughts/religious-3.jpg
+        r: 1.129
+        cap: Religious
     - when: Step 3
       cap: TouchDesigner project
       note: 'Some triggering clips were further edited in TouchDesigner, in three parts: video effects, a neuro-web effect and blob tracking.'
-      img: /assets/img/detail/intrusive-thoughts/step3.jpg
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/td-overview.jpg
+        r: 2.231
+        cap: Project overview
+      - img: /assets/img/detail/intrusive-thoughts/td-video-effects.jpg
+        r: 2.541
+        cap: Video effects
+      - img: /assets/img/detail/intrusive-thoughts/td-neuro-web.jpg
+        r: 4.632
+        cap: Neuro-web
+      - img: /assets/img/detail/intrusive-thoughts/td-blob-tracking.jpg
+        r: 2.658
+        cap: Blob tracking
     - when: Step 4
-      cap: Exhibition design
-      note: 'Stage 1, a triggering video deliberately elicits intrusive thoughts. Stage 2, interactive walls: following undulating lines and sound prompts dissolves the emotions they stirred. Stage 3, the
-        visitor meets a virtual better self, a reminder that these thoughts are not their true identity.'
       key: true
-      img: /assets/img/detail/intrusive-thoughts/step4.jpg
+      cap: Exhibition design
+      note: The visitor walks up through three connected spheres.
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/exhibition-sketch.jpg
+        r: 1.163
+      blocks:
+      - type: list
+        items:
+        - t: Stage 1 · Triggering video
+          d: Emotionally intense video content deliberately elicits intrusive thoughts.
+        - t: Stage 2 · Interactive walls
+          d: Watching the softly undulating lines and following sound prompts dissolves the negative emotions the thoughts stirred.
+        - t: Stage 3 · A better self
+          d: The visitor meets a virtual self, a reminder that intrusive thoughts are not their true identity but transient events, and breaks free from their grip.
   - key: form
     label: Form
     title: From emotional turbulence to calm, told in geometry.
     text: 'The forms carry the emotional arc: irregular and fragmented at first, then stabilising, and finally clean, smooth and fully geometric.'
     entries:
     - when: Step 5
-      cap: 'Model-building: three stages of form'
-      note: 'Stage 1, irregular form and emotional turbulence. Stage 2, a transition: geometry grows coherent, like cognitive regulation restoring control. Stage 3, geometric shapes and calm: clarity and
-        equilibrium reached through guided healing.'
-      img: /assets/img/detail/intrusive-thoughts/stages.jpg
+      cap: Model-building in three stages
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/form-stage-1.jpg
+        r: 1.066
+        cap: Stage 1
+      - img: /assets/img/detail/intrusive-thoughts/form-stage-2.jpg
+        r: 1.161
+        cap: Stage 2
+      - img: /assets/img/detail/intrusive-thoughts/form-stage-3.jpg
+        r: 0.632
+        cap: Stage 3
+      blocks:
+      - type: list
+        items:
+        - t: Irregular form · emotional turbulence
+          d: Fragmented, asymmetric, loosely built forms convey mental unrest and the unstable nature of intrusive thoughts.
+        - t: Transition state
+          d: 'The forms stabilise: traces of irregularity remain, but the geometry grows coherent, like cognitive regulation restoring control.'
+        - t: Geometric shapes · calmness
+          d: 'Clean, smooth and fully geometric: emotional clarity, equilibrium and the resolution reached through guided healing.'
     - when: Composition
       cap: Scattered elements
       note: Smaller pieces throughout the scene echo the main forms, extending their language, enriching the spatial rhythm and holding the composition together.
-      img: /assets/img/detail/intrusive-thoughts/render.jpg
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/render-white.jpg
+        r: 0.95
     - when: Details
-      cap: Model details and interior design
-      note: Close views of the spheres and the interiors the visitor passes through.
-      img: /assets/img/detail/intrusive-thoughts/details.jpg
+      cap: Model details and interiors
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/model-1.jpg
+        r: 1.653
+        cap: Model
+      - img: /assets/img/detail/intrusive-thoughts/model-2.jpg
+        r: 1.471
+        cap: Model
+      - img: /assets/img/detail/intrusive-thoughts/interior-1.jpg
+        r: 1.749
+        cap: Interior
+      - img: /assets/img/detail/intrusive-thoughts/interior-2.jpg
+        r: 1.556
+        cap: Interior
+      - img: /assets/img/detail/intrusive-thoughts/interior-3.jpg
+        r: 1.759
+        cap: Interior
+      - img: /assets/img/detail/intrusive-thoughts/interior-4.jpg
+        r: 1.565
+        cap: Interior
     - when: Final
-      cap: Final result
-      note: 'Three linked spheres: triggering video, interactive walls and the visualisation of a better self.'
       key: true
-      img: /assets/img/detail/intrusive-thoughts/final.jpg
+      cap: Final result
+      note: Three linked spheres, from the triggering video at the base, through the interactive walls, to the visualisation of a better self at the top.
+      parts:
+      - img: /assets/img/detail/intrusive-thoughts/render-hero.jpg
+        r: 1.791
+      - img: /assets/img/detail/intrusive-thoughts/stage-1-video.jpg
+        r: 0.992
+        cap: Stage 1 · triggering video
+      - img: /assets/img/detail/intrusive-thoughts/stage-2-walls.jpg
+        r: 0.988
+        cap: Stage 2 · interactive walls
+      - img: /assets/img/detail/intrusive-thoughts/stage-3-self.jpg
+        r: 0.985
+        cap: Stage 3 · a better self
 political-depression:
   bridge: 'From silence and helplessness to speaking your mind: the game asks for a stance, not a score.'
   journey:
   - step: Observed phenomena
-    img: /assets/img/detail/political-depression/observed.jpg
+    img: /assets/img/detail/political-depression/sources-collage.jpg
     text: Covid isolation, far-right populism, ironic youth politics, amplified emotion.
   - step: Analysis
-    img: /assets/img/detail/political-depression/analysis.jpg
-    text: How social bonds fragment, escalate, and end in expressive fatigue.
+    img: /assets/img/detail/political-depression/news-ends.jpg
+    text: Social bonds fragment, debate escalates, agency ends in fatigue.
+  - step: References
+    img: /assets/img/detail/political-depression/ref-climate-game.jpg
+    text: Interactive journalism and glitched news interfaces.
   - step: Condensed city
-    img: /assets/img/detail/political-depression/city.jpg
-    text: 'One vertical megastructure: top layer, construction area, foundation.'
-  - step: System logic
-    img: /assets/img/detail/political-depression/flow.jpg
-    text: 'Voice, repost or ignore: each choice moves the score and the fog.'
-  - step: Interface
-    img: /assets/img/detail/political-depression/ui.jpg
-    text: Glitch aesthetics and non-linear navigation for digital disorientation.
+    img: /assets/img/detail/political-depression/city-tower.webp
+    text: One vertical megastructure in three layers.
+  - step: System and interface
+    img: /assets/img/detail/political-depression/screen-welcome.jpg
+    text: Voice, repost or ignore, in a glitching, non-linear interface.
   - step: Final outcome
-    img: /assets/img/detail/political-depression/ph3.jpg
+    img: /assets/img/detail/political-depression/report-signal-bearer.jpg
     text: Introduction, critical choices and a profile of the player.
   chapters:
   - key: research
     label: Research
     title: Widespread helplessness and disconnection defining the era.
-    text: '"Political depression" describes emotional responses to long-term political failure and systemic injustice. Thinkers such as Mark Fisher, Byung-Chul Han and Ann Cvetkovich frame depression as
-      a political emotion, not a purely medical condition.'
+    text: The concept of "political depression" grows out of emotional responses to long-term political failure and systemic injustice. Thinkers such as Mark Fisher, Byung-Chul Han and Ann Cvetkovich frame depression as a
+      political emotion, not a purely medical condition.
     entries:
     - when: Inspiration
-      cap: The concept of political depression
+      cap: Depression as a political emotion
       note: Fisher speaks of "left melancholy" under capitalist realism; Han critiques the self-exploitation of neoliberal burnout; Cvetkovich reframes depression as a public, not private, feeling.
       parts:
-      - img: /assets/img/detail/political-depression/insp1.jpg
-        r: 1.391
-        cap: 'The CMP dictionary: Political Depression'
-      - img: /assets/img/detail/political-depression/insp2.jpg
-        r: 2.119
-        cap: Is political polarisation bad for your health?
+      - img: /assets/img/detail/political-depression/cmp-dictionary.jpg
+        r: 1.403
+        cap: 'The CMP Dictionary: Political Depression'
+      - img: /assets/img/detail/political-depression/nature-medicine.jpg
+        r: 2.096
+        cap: 'Nature Medicine, 2024: is political polarisation bad for your health?'
     - when: Phenomena
       cap: Observed phenomena
-      note: Covid-19 intensified social atomisation; identity crises fed far-right populism; youth politics became ironic or depoliticised; social media amplified emotional extremes.
-      img: /assets/img/detail/political-depression/observed.jpg
+      note: '"Widespread helplessness and disconnection defining the era."'
+      parts:
+      - img: /assets/img/detail/political-depression/sources-collage.jpg
+        r: 1.353
+        cap: 'Sources: Why Europe can’t tame the far right; Irony politics and Gen Z; APSR cross-national study'
+      blocks:
+      - type: cards
+        items:
+        - k: Covid-19 impact
+          d: Intensified social atomisation and isolation.
+        - k: Identity crisis
+          d: Rise of far-right populism and neo-Nazism.
+        - k: Youth politics
+          d: Expressions becoming ironic or depoliticised.
+        - k: Social media
+          d: Amplifies emotional extremes.
     - when: Analysis
       cap: How it starts, develops and ends
-      note: Initial fragmentation of social bonds leads to isolation; diversity becomes a battleground and emotion replaces policy; it ends in expressive fatigue and a total paralysis of agency.
-      img: /assets/img/detail/political-depression/analysis.jpg
+      parts:
+      - img: /assets/img/detail/political-depression/news-starts.jpg
+        r: 1.816
+      - img: /assets/img/detail/political-depression/news-develops.jpg
+        r: 1.931
+      - img: /assets/img/detail/political-depression/news-ends.jpg
+        r: 1.829
+      blocks:
+      - type: steps
+        items:
+        - k: Initiation
+          t: How it starts
+          d: The initial fragmentation of social bonds leads to isolation.
+        - k: Escalation
+          t: How it develops
+          d: Diversity becomes a battleground; emotion replaces policy.
+        - k: Outcome
+          t: How it ends
+          d: Expressive fatigue and a total paralysis of agency.
     - when: Mind map
-      cap: A vicious cycle, and why it matters
-      note: 'Individualism, far-right populism and identity politics feed one another: emotion displaces political appeal, and expressive fatigue disables agency. My main goal is to help Generation Z understand
-        the hidden impact of silence in public debates.'
       key: true
-      img: /assets/img/detail/political-depression/mindmap.jpg
+      cap: A vicious cycle
+      note: In a world where social atomisation, polarisation and unjust voices dominate, many young people fall into what I call political depression. My main goal is to help Generation Z understand the hidden impact of silence
+        in public debates; the project challenges that mindset and encourages active engagement.
+      blocks:
+      - type: cycle
+        items:
+        - Individualism
+        - Far-right populism
+        - Identity politics
+        center: Vicious cycle
+        out:
+        - k: Symptom 01
+          d: Emotion displaces political appeal.
+        - k: Symptom 02
+          d: Expressive fatigue disables agency.
   - key: world
     label: World
     title: 'A condensed city: one vertical stack, three layers of fate.'
-    text: Glitch news interfaces show the instability of digital information, while an isometric vertical city stands for the psychological pressure and density of modern urban life. Interactive journalism
-      such as The Climate Game and Bad News shows participatory design making complex issues tangible.
+    text: Glitch news interfaces show the instability of digital information, while an isometric vertical city stands for the psychological pressure and density of modern urban life. Interactive journalism such as The Climate
+      Game and Bad News shows how participatory design engages audiences as active decision-makers.
     entries:
     - when: References
-      cap: Visual references
-      note: 'Webpage references (Bad News, The Climate Game) and visual elements: glitched news, the vertical city, surveillance.'
-      img: /assets/img/detail/political-depression/refs.jpg
+      cap: Webpages and visual elements
+      parts:
+      - img: /assets/img/detail/political-depression/ref-bad-news.jpg
+        r: 1.386
+        cap: Bad News
+      - img: /assets/img/detail/political-depression/ref-climate-game.jpg
+        r: 1.386
+        cap: The Climate Game
+      - img: /assets/img/detail/political-depression/ref-glitched-news.jpg
+        r: 1.0
+        cap: Glitched news
+      - img: /assets/img/detail/political-depression/ref-vertical-city.jpg
+        r: 0.709
+        cap: Vertical city
+      - img: /assets/img/detail/political-depression/ref-surveillance.jpg
+        r: 0.927
+        cap: Surveillance
     - when: City
       cap: Condensed city design
-      note: A vertical megastructure integrating residential, commercial and industrial zones. The top layer is a research and communications hub; the construction area is a maglev loop for movement; the
-        foundation evokes the density of traditional cyberpunk cities.
-      img: /assets/img/detail/political-depression/city.jpg
-    - when: Layers
-      cap: The haze, the beacon, the assembly
-      note: The haze of injustice, a smog that blinds the city to its own decay; the beacon, a flickering signal of hope; the assembly, intertwined fates, where the weight of one rests on the shoulders
-        of all.
+      note: A vertical megastructure designed to solve urban density, integrating residential, commercial and industrial zones.
       parts:
-      - img: /assets/img/detail/political-depression/layers.jpg
-        r: 0.92
-      - img: /assets/img/detail/political-depression/tower.webp
+      - img: /assets/img/detail/political-depression/city-white-model.jpg
+        r: 0.353
+        cap: Massing model
+      blocks:
+      - type: cards
+        items:
+        - k: The top layer
+          t: Research and communications hub
+          d: 'The brain of the city: quantum computing arrays, atmospheric sensors and long-range communication spires.'
+          m: Altitude 850 m · −12 °C · solar
+        - k: Construction area
+          t: Logistics and mobility
+          d: A high-speed maglev loop encircles the core for rapid transit between vertical sectors.
+          m: 50k / hr · Mach 2 · maglev
+        - k: Foundation
+          t: Residential and commercial
+          d: 'The density of traditional cyberpunk cities: housing modules and neon-lit marketplaces.'
+          m: 24k residents · mixed · 99% stable
+    - when: Layers
+      key: true
+      cap: The haze, the beacon, the assembly
+      parts:
+      - img: /assets/img/detail/political-depression/city-tower.webp
         r: 0.52
-        cap: The tower on its own
+      blocks:
+      - type: cards
+        items:
+        - k: Layer 01
+          t: The haze
+          d: 'The haze of injustice: a suffocating smog that erodes truth, blinding the city to its own decay above.'
+        - k: Layer 02
+          t: The beacon
+          d: A flickering signal of hope. Like the human heart, it wavers in the darkness yet refuses to be extinguished.
+        - k: Layer 03
+          t: The assembly
+          d: 'Intertwined fates. We are not islands: the vertical stack proves that the weight of one rests upon the shoulders of all.'
   - key: system
     label: System
     title: No score, only stances that build a signal map.
-    text: An interactive online experience rooted in fictional news scenarios, in which players move through a psychological change, from silence and helplessness to speaking their minds, through a visual
-      journey.
+    text: An interactive online experience rooted in fictional news scenarios, in which players move through a psychological change, from silence and helplessness to speaking their minds, through a visual journey.
     entries:
     - when: Logic
       cap: System logic and flow
-      note: 'Welcome, intro, then six scenarios. Each asks to voice, repost or ignore, changing a hidden score and the density of the fog. The choice history decides one of four profiles: the Amplifier,
-        the Observer, the Stabiliser, the Wanderer.'
-      img: /assets/img/detail/political-depression/flow.jpg
+      note: Every scenario asks for an action. Each action moves a hidden score and the density of the fog over the city; the history of choices decides the profile.
+      blocks:
+      - type: flow
+        rows:
+        - - k: State · welcome
+            t: 'User interaction: ENTER_SIMULATION'
+        - - k: State · intro
+            t: Sequential text reveal, four stages
+            d: Continue >
+        - - k: State · scenario 0–5
+            t: Render the scenario, the building state and the fog layer
+        - - k: Option A · voice
+            t: Score −1
+            d: Fog −0.1, clearer
+          - k: Option B · repost
+            t: Score +1
+            d: Fog +0.05, slight haze
+          - k: Option C · ignore
+            t: Score −0.5
+            d: Fog +0.15, denser
+        - - k: State · results
+            t: Analyse the choice history
+            d: Repeat until index = 6
+        - - k: If repost ≥ 4
+            t: The Amplifier
+            d: The signal bearer · high visibility
+          - k: If ignore ≥ 4
+            t: The Observer
+            d: The quiet majority · high fog density
+          - k: Voice ≥ 3
+            t: The Stabiliser
+            d: The system aligner · structured city
+          - k: Else, mixed
+            t: The Wanderer
+            d: The drifter · balanced stats
     - when: Interface
       cap: Webpage interface
-      note: 'A surveillance grid of isometric city views, text distortion and chromatic aberration for information decay, and deceptive UX: Ignore, Speak Up, Endorse, choices that reflect the illusion of
-        agency.'
+      note: 'An interactive narrative about political depression and surveillance capitalism. Glitch aesthetics and non-linear navigation simulate digital disorientation: a surveillance grid of isometric city views with tracking
+        overlays, text distortion and chromatic aberration for information decay, and deceptive UX, where Ignore, Speak Up and Endorse reflect the illusion of agency in controlled systems.'
       parts:
-      - img: /assets/img/detail/political-depression/ui.jpg
-        r: 1.133
-      - img: /assets/img/detail/political-depression/welcome.jpg
-        r: 1.637
+      - img: /assets/img/detail/political-depression/screen-welcome.jpg
+        r: 1.638
         cap: Welcome sequence
-      - img: /assets/img/detail/political-depression/scenario.jpg
-        r: 1.643
-        cap: 'A scenario: far-right party gains power'
+      - img: /assets/img/detail/political-depression/screen-scenario.jpg
+        r: 1.644
+        cap: A scenario
+      - img: /assets/img/detail/political-depression/ui-surveillance-grid.jpg
+        r: 3.667
+        cap: Surveillance grid
+      - img: /assets/img/detail/political-depression/ui-signal-corruption.jpg
+        r: 2.79
+        cap: Signal corruption
     - when: Phase I
-      cap: 'Final outcome: introduction'
-      note: 'The journey begins in the shadow of the structure: players meet the oppressive atmosphere and the hidden mechanics of the city.'
-      img: /assets/img/detail/political-depression/ph1.jpg
+      cap: Introduction
+      note: 'The journey begins in the shadow of the structure: players meet the oppressive atmosphere and the hidden mechanics of the city. There are no scores, only what you can see: fog that shifts, routes that open or
+        close, lights that breathe in and out.'
+      parts:
+      - img: /assets/img/detail/political-depression/screen-start.jpg
+        r: 2.057
+        cap: Scene 01 · start
+      - img: /assets/img/detail/political-depression/screen-welcome.jpg
+        r: 1.638
+        cap: Scene 02 · context
     - when: Phase II
       cap: Critical choices
-      note: Six fictional headlines, from a transit fare boycott to nurses walking out, each with Ignore, Speak Up or Endorse.
-      img: /assets/img/detail/political-depression/ph2.jpg
+      note: Six fictional headlines, each answered with Ignore, Speak Up or Endorse.
+      parts:
+      - img: /assets/img/detail/political-depression/scenario-transit.jpg
+        r: 1.591
+        cap: Transit fare jump sparks boycott
+      - img: /assets/img/detail/political-depression/scenario-surveillance.jpg
+        r: 1.575
+        cap: Mass surveillance expansion
+      - img: /assets/img/detail/political-depression/scenario-refuge.jpg
+        r: 1.616
+        cap: Refuge support centre loses lease
+      - img: /assets/img/detail/political-depression/scenario-healthcare.jpg
+        r: 1.6
+        cap: Healthcare crisis deepens
+      - img: /assets/img/detail/political-depression/scenario-water.jpg
+        r: 1.591
+        cap: Water meters installed without notice
+      - img: /assets/img/detail/political-depression/scenario-nurses.jpg
+        r: 1.575
+        cap: Nurses walk out over staffing
     - when: Phase III
-      cap: Profiling
-      note: 'The signal bearer, the quiet majority, the system aligner, the drifter: the city reads back the stance you took.'
       key: true
-      img: /assets/img/detail/political-depression/ph3.jpg
+      cap: Profiling
+      note: The city reads back the stance you took.
+      parts:
+      - img: /assets/img/detail/political-depression/report-signal-bearer.jpg
+        r: 1.724
+        cap: The signal bearer
+      - img: /assets/img/detail/political-depression/report-quiet-majority.jpg
+        r: 1.724
+        cap: The quiet majority
+      - img: /assets/img/detail/political-depression/report-system-aligner.jpg
+        r: 1.724
+        cap: The system aligner
+      - img: /assets/img/detail/political-depression/report-drifter.jpg
+        r: 1.724
+        cap: The drifter
+      blocks:
+      - type: cards
+        items:
+        - k: Archetype A
+          t: The signal bearer
+          d: You chose to speak even when the outcome was uncertain. Your actions consistently cut through the haze.
+        - k: Archetype B
+          t: The quiet majority
+          d: You often chose to stay quiet. Not because you didn’t care, but because the cost felt unclear.
+        - k: Archetype C
+          t: The system aligner
+          d: You tended to trust authority and existing order. Stability mattered more than contestation.
+        - k: Type D
+          t: The drifter
+          d: Your choices shifted over time. You were testing the space between silence and action.
 dilution:
   bridge: Keep voicing for social events, even if the voices might not get through.
   journey:
   - step: Inspiration
-    img: /assets/img/detail/dilution/insp.jpg
-    text: Hot topics come and go; the crimes behind them are left unsettled.
+    img: /assets/img/detail/dilution/unsettled.jpg
+    text: Hot topics come and go; the crimes behind them stay unsettled.
   - step: Events
-    img: /assets/img/detail/dilution/events.jpg
+    img: /assets/img/detail/dilution/news-trafficking.jpg
     text: Three incidents, months between outcry and official notice.
   - step: Board-game experiment
-    img: /assets/img/detail/dilution/experiment.jpg
-    text: A card game about the Thought Police, played with friends to test the theory.
-  - step: How it happens
-    img: /assets/img/detail/dilution/how.jpg
-    text: 'Audit, effectiveness, interaction, opinion leading: four steps that close the public realm.'
+    img: /assets/img/detail/dilution/boardgame-cards.jpg
+    text: A card game about the Thought Police, tested on friends.
   - step: Framework
     img: /assets/img/detail/dilution/framework.jpg
-    text: A level shaped after the logo of the most active social media, Sina Weibo.
+    text: A level shaped after the logo of Sina Weibo.
+  - step: Gameplay
+    img: /assets/img/detail/dilution/level-map.jpg
+    text: Message-balls, bubbles, slot machines and minion censors.
   - step: Game flow
-    img: /assets/img/detail/dilution/flow.jpg
-    text: Initial state, slot and bubble, inspectors, props, growth, levitation.
+    img: /assets/img/detail/dilution/flow-inspectors.jpg
+    text: Six moments from entering the scene to levitating out.
   chapters:
   - key: research
     label: Research
     title: Hot topics come and go; the crimes behind them stay unsettled.
-    text: A series of internet hot topics raised heated argument on Chinese social media, yet left little impact on the crimes themselves. What bothers me most is that once-scandalous news now seems forgotten.
+    text: A series of internet hot topics raised heated argument on Chinese social media, yet left little impact on the crimes themselves. Many were left unsettled; what bothers me most is that once-scandalous news now seems
+      forgotten.
     entries:
     - when: Inspiration
       cap: Unsettled, yet forgotten
-      note: It is disturbing that these things happen under our noses; more frustrating, we seem used to it, and there is not much we can do.
-      img: /assets/img/detail/dilution/insp.jpg
+      note: It is disturbing that these things happen under our noses. More frustrating, we seem used to it, and there is not much we can do.
+      parts:
+      - img: /assets/img/detail/dilution/unsettled.jpg
+        r: 2.738
     - when: Events
       cap: Three incidents, months apart
-      note: 'The chained woman (2022), the Soft Spot incident during the lockdown, the Beijinianyu incident (2023): each time it took five to seven months, or more, before an official notice, by which time
-        attention had moved on.'
-      img: /assets/img/detail/dilution/events.jpg
+      parts:
+      - img: /assets/img/detail/dilution/news-trafficking.jpg
+        r: 1.145
+        cap: Nine-year sentence for trafficking
+      - img: /assets/img/detail/dilution/news-weibo.jpg
+        r: 1.433
+        cap: Complaints to the 12345 hotline
+      - img: /assets/img/detail/dilution/news-notice.jpg
+        r: 1.405
+        cap: An official notice
+      blocks:
+      - type: timeline
+        items:
+        - y: '2022'
+          t: The chained woman
+          d: A trafficked woman who had borne eight children was found in Fengxian, in poor condition and chained by a man who claimed to be her husband.
+          gap: 7 months
+        - y: '2022.11'
+          t: The Soft Spot incident
+          d: During the lockdown, four community workers in charge of it used the safety of complainers’ children and elders, their "soft spot", to threaten them.
+          gap: 5 months
+        - y: '2023'
+          t: The Beijinianyu incident
+          d: A girl claimed online that her family was rich because her grandfather, a government dignitary, was corrupt. Public anger rose, but an official notice came only six months later; the punishment was minor, and
+            the family had already moved abroad.
+          gap: '? months'
     - when: Mind map
-      cap: Why is information diluting so fast on the internet?
-      note: Rapid dispersal, high information replacement, platform intervention, authority’s public-opinion steering, frustration from being unable to act.
       key: true
-      img: /assets/img/detail/dilution/mindmap.jpg
+      cap: Why is information diluting so fast on the internet?
+      blocks:
+      - type: tree
+        root: Why is information diluting fast?
+        branches:
+        - label: Rapid dispersal
+          items:
+          - High information replacement rate
+          - Hard to stay informed
+          - Untrue or misleading information
+        - label: Platform’s intervention
+          items:
+          - Power to close users’ accounts
+          - Banning topics easily
+          - Audit mechanism
+        - label: Authority’s public-opinion leading
+          items:
+          - Closed comment sections
+          - Authority’s posts stay on top
+        - label: Frustration from being unable
+          items:
+          - Weakens public supervision
+        end: The dilution of internet memories
   - key: experiment
     label: Experiment
     title: A board game first, to test the theory on players.
-    text: To confirm the theory I designed a set of board games and studied how players reacted. The rules were inspired by the blocking systems of social media, which prevent certain posts and sources
-      of information from being seen.
+    text: To confirm the theory I designed a set of board games and studied how players reacted. The rules were inspired by the blocking systems of social media, which keep certain posts and sources of information from being
+      seen.
     entries:
     - when: Game design
-      cap: Board-game design
-      note: The logo draws on the phenakistoscope; the eyes on the periphery stand for "Big Brother" in 1984. The black text on the cards quotes famous historical slogans, the ochre text the versions altered
-        by the Ministry of Truth.
-      img: /assets/img/detail/dilution/experiment.jpg
-    - when: Mechanisms
-      cap: Blocking and comment-classifying mechanisms
-      note: Four to six players; in each round an action phase and an inspection phase. If all cards on the screen are spades or clubs the people win; if all are red, the Thought Police win. During inspection
-        most testers felt rattled by fear of being busted.
-      img: /assets/img/detail/dilution/mech.jpg
+      cap: Designing the board game
+      parts:
+      - img: /assets/img/detail/dilution/boardgame-cards.jpg
+        r: 2.369
+        cap: Cards
+      - img: /assets/img/detail/dilution/boardgame-logo.jpg
+        r: 1.043
+        cap: Logo
+      - img: /assets/img/detail/dilution/boardgame-coin.jpg
+        r: 1.026
+        cap: Token
+      - img: /assets/img/detail/dilution/boardgame-piece.jpg
+        r: 0.688
+        cap: Chess piece
+      blocks:
+      - type: list
+        items:
+        - t: Logo
+          d: Draws on the phenakistoscope’s surreal repetition, a hallucinatory sense of both truth and falsehood. The eyes on the periphery are the omnipresent surveillance of "Big Brother" in 1984; the lips inside, opening
+            and closing, are people hesitating to speak the truth.
+        - t: Cards
+          d: Black text quotes famous historical political slogans; ochre text gives versions altered by the Ministry of Truth.
+        - t: Chess piece
+          d: Reflects the Thought Police blindly adhering to authoritarianism.
+    - when: Rules
+      cap: Rules and mechanisms
+      parts:
+      - img: /assets/img/detail/dilution/boardgame-rounds.jpg
+        r: 1.662
+        cap: Rounds of play
+      blocks:
+      - type: list
+        items:
+        - t: Players
+          d: Four to six players. Each draws five cards; the rest form the deck. Each round has an action phase and an inspection phase.
+        - t: Action phase
+          d: Place any number of cards face down for inspection by the Thought Police, or replace a card on the screen with one from your hand.
+        - t: Victory
+          d: When the deck runs out the player with the most points wins. If every card on the screen is a spade or a club, the people win together; if every card is red, the Thought Police win.
+      - type: cards
+        items:
+        - k: Before posted
+          t: Censorship
+          d: Things that can’t be posted in the first place.
+        - k: After posted
+          t: Blocking system
+          d: Things that stay at the bottom of a topic.
+        - k: After posted
+          t: Classified comments
+          d: Only selected comments are shown, making different voices harder to hear.
+    - when: Reaction
+      cap: Players’ reaction
+      note: I gathered friends to test the demo and recorded their thoughts. During the inspection phase most testers felt rattled for fear of being busted. When I explained that the game is a metaphor for today’s social media,
+        most said they related to it, and shared their concerns about freedom of speech and public surveillance.
+      parts:
+      - img: /assets/img/detail/dilution/players.jpg
+        r: 2.333
     - when: Public realm
-      cap: How did it happen?
-      note: 'For Hannah Arendt, being seen and heard by everyone constructs the public realm. Today’s platforms prevent it in four steps: an audit mechanism that creates poor media, posts drowned by volume,
-        closed and classified comments, and official accounts leading opinion.'
       key: true
-      img: /assets/img/detail/dilution/how.jpg
+      cap: How did it happen?
+      note: 'For Hannah Arendt, everything that appears in public can be seen and heard by everyone: that is the public realm, and it brings us closer to the truth. Today’s social media prevents it from forming, deliberately.'
+      parts:
+      - img: /assets/img/detail/dilution/human-condition.jpg
+        r: 1.275
+        cap: Hannah Arendt, The Human Condition
+      blocks:
+      - type: steps
+        items:
+        - k: Step 1
+          t: Audit mechanism
+          d: Platforms can easily block or delete posts they don’t want discussed, creating "poor media".
+        - k: Step 2
+          t: Effectiveness
+          d: Floods of posts at the same time make important information hard to grasp.
+        - k: Step 3
+          t: Interaction
+          d: Closed and classified comment sections make it hard to speak or resonate with others.
+        - k: Step 4
+          t: Opinion leading
+          d: Official accounts stay on top, hiding the other side of the story.
   - key: game
     label: Game
     title: Message-balls must make their way to be seen.
-    text: Each scene represents a step of information moving through social media. Red message-balls, less sensitive information, pass easily; black ones need far more care to slip past the minion inspectors,
-      and even then they float lower and are less likely to be seen.
+    text: Each scene of the game represents a step of information moving through social media. Red message-balls, less sensitive information, pass easily; black ones need far more care to slip past the minion inspectors, and
+      even then they float lower and are less likely to be seen.
     entries:
     - when: Framework
-      cap: 'Output: an experimental game'
-      note: The frame takes the shape of the Sina Weibo logo; inside it, a structure abstracts today’s censorship and blocking system. Minions are the concrete form of censorship.
-      img: /assets/img/detail/dilution/framework.jpg
+      cap: An experimental game
+      note: The frame takes the shape of the logo of Sina Weibo, the most active social media. Inside it lies a structure that abstracts today’s censorship and blocking system; the minions are the concrete form of censorship.
+      parts:
+      - img: /assets/img/detail/dilution/framework.jpg
+        r: 0.575
+        cap: Framework
+      - img: /assets/img/detail/dilution/minion-inspector.jpg
+        r: 1.331
+        cap: Minion inspector
+      - img: /assets/img/detail/dilution/bubble-machine.jpg
+        r: 1.735
+        cap: Bubble machine
+      - img: /assets/img/detail/dilution/message-bubble.jpg
+        r: 1.074
+        cap: Message bubble
     - when: How to play
       cap: How to play
-      note: The message centre produces balls; the slot machine sets their colour; the bubble machine lets players (A and D) catch them in bubbles to levitate; likes and comments enlarge bubbles; balls
-        that miss fall into the void, piling up as a record of what was blocked.
       parts:
-      - img: /assets/img/detail/dilution/play.jpg
-        r: 1.954
-      - img: /assets/img/detail/dilution/display.jpg
-        r: 3.729
-        cap: Level views
+      - img: /assets/img/detail/dilution/level-map.jpg
+        r: 1.116
+        cap: The level
+      blocks:
+      - type: cards
+        items:
+        - t: Message centre
+          d: Produces the message-balls; a screen foretells the next colour, and every eight seconds the minion operator turns one black ball red.
+        - t: Slot machine
+          d: Sets the colour of the balls released; press F on the keyboard to let them out.
+        - t: Bubble machine
+          d: Press A and D to move it and catch the balls in bubbles, so they levitate and can be seen.
+        - t: Like, comment, heart
+          d: Props that enlarge bubbles on contact, as real feeds push content; they do not work on black bubbles.
+        - t: Minion censors
+          d: Censors and booby-traps keep black bubbles from getting out; players must avoid them.
+        - t: The void
+          d: 'Balls that never become bubbles fall into the void and pile up: a record of how many messages were blocked.'
     - when: Game flow
       cap: Game flow
-      note: Initial state, slot and bubble, minion inspectors, props acquisition, bubble growth, bubble levitation.
-      img: /assets/img/detail/dilution/flow.jpg
-    - when: Unity
-      cap: Unity coding
-      note: C# scripts for ball spawning, colour changes on trigger, enabling and disabling components, and the floating motion of bubbles.
-      img: /assets/img/detail/dilution/code.jpg
-    - when: Final
-      cap: Game display
-      note: The finished level, seen whole and from the player’s view.
-      key: true
+      note: 'Written in Unity with C#: ball spawning, colour changes on trigger, enabling and disabling components, and the floating motion of bubbles.'
       parts:
-      - img: /assets/img/detail/dilution/final.jpg
-        r: 1.727
-      - img: /assets/img/detail/dilution/r1.jpg
-        r: 1.301
-      - img: /assets/img/detail/dilution/r2.jpg
-        r: 1.397
+      - img: /assets/img/detail/dilution/flow-initial.jpg
+        r: 2.096
+        cap: 01 Initial state
+      - img: /assets/img/detail/dilution/flow-slot-bubble.jpg
+        r: 2.826
+        cap: 02 Slot and bubble
+      - img: /assets/img/detail/dilution/flow-inspectors.jpg
+        r: 2.25
+        cap: 03 Minion inspectors
+      - img: /assets/img/detail/dilution/flow-props.jpg
+        r: 2.773
+        cap: 04 Props acquisition
+      - img: /assets/img/detail/dilution/flow-growth.jpg
+        r: 2.059
+        cap: 05 Bubble growth
+      - img: /assets/img/detail/dilution/flow-levitation.jpg
+        r: 2.795
+        cap: 06 Bubble levitation
+    - when: Final
+      key: true
+      cap: Game display
+      note: The message-balls must make their way to be seen, or be buried deep down.
+      parts:
+      - img: /assets/img/detail/dilution/level-final.jpg
+        r: 1.731
+      - img: /assets/img/detail/dilution/overview-1.jpg
+        r: 1.304
+      - img: /assets/img/detail/dilution/overview-2.jpg
+        r: 1.401
+      - img: /assets/img/detail/dilution/game-1.jpg
+        r: 1.798
+      - img: /assets/img/detail/dilution/game-2.jpg
+        r: 1.489
+      - img: /assets/img/detail/dilution/game-3.jpg
+        r: 1.724
+      - img: /assets/img/detail/dilution/game-4.jpg
+        r: 1.428
