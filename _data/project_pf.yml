@@ -8,7 +8,7 @@ labels:
       h: 800.0
   - - f: pf/labels/p11-2.svg
       w: 433.0
-      h: 705.4
+      h: 706.4
     - f: pf/labels/p11-3.svg
       w: 275.3
       h: 689.0
@@ -17,37 +17,36 @@ labels:
       w: 312.0
       h: 732.7
     - f: pf/labels/p12-1.svg
-      w: 752.5
-      h: 731.2
+      w: 790.0
+      h: 748.2
   - - f: pf/labels/p12-2.svg
-      w: 782.0
-      h: 772.2
+      w: 774.0
+      h: 728.6
 - rows:
   - - f: pf/labels/p13-0.svg
       w: 582.9
       h: 772.2
     - f: pf/labels/p13-1.svg
       w: 378.6
-      h: 753.2
+      h: 750.7
   - - f: pf/labels/p13-2.svg
-      w: 863.5
-      h: 684.2
+      w: 867.0
+      h: 685.0
 - rows:
   - - f: pf/labels/p14-0.svg
-      w: 368.0
-      h: 574.2
-      bg: '#212121'
+      w: 390.1
+      h: 736.7
   - - f: pf/labels/p14-1.svg
       w: 1535.0
       h: 800.0
 intrusive-thoughts:
 - rows:
   - - f: pf/intrusive-thoughts/p06-0.svg
-      w: 400.4
+      w: 399.8
       h: 738.1
   - - f: pf/intrusive-thoughts/p06-1.svg
-      w: 1070.0
-      h: 265.9
+      w: 1061.0
+      h: 263.9
   - - f: pf/intrusive-thoughts/p06-2.svg
       w: 450.3
       h: 466.7
@@ -59,11 +58,11 @@ intrusive-thoughts:
       h: 701.2
 - rows:
   - - f: pf/intrusive-thoughts/p07-0.svg
-      w: 334.4
+      w: 334.2
       h: 740.5
     - f: pf/intrusive-thoughts/p07-1.svg
-      w: 275.4
-      h: 659.1
+      w: 275.3
+      h: 659.0
     - f: pf/intrusive-thoughts/p07-2.svg
       w: 303.7
       h: 656.2
@@ -73,10 +72,10 @@ intrusive-thoughts:
 - rows:
   - - f: pf/intrusive-thoughts/p08-0.svg
       w: 780.0
-      h: 809.0
+      h: 702.7
   - - f: pf/intrusive-thoughts/p08-1.svg
       w: 1170.0
-      h: 809.0
+      h: 803.1
 - rows:
   - - f: pf/intrusive-thoughts/p09-0.svg
       w: 628.1
@@ -161,50 +160,63 @@ dilution:
       h: 728.0
 political-depression:
 - rows:
-  - - f: pf/political-depression/p16-0.svg
-      w: 301.2
-      h: 685.2
+  - - f: pf/political-depression/s0-0.svg
+      w: 486.3
+      h: 370.5
       bg: '#42587a'
-  - - f: pf/political-depression/p16-1.svg
+    - f: pf/political-depression/s0-1.svg
+      w: 518.0
+      h: 800.0
+      bg: '#42587a'
+  - - f: pf/political-depression/s0-2.svg
+      w: 686.0
+      h: 784.5
+      bg: '#42587a'
+- rows:
+  - - f: pf/political-depression/s1-0.svg
+      w: 325.0
+      h: 746.0
+      bg: '#42587a'
+  - - f: pf/political-depression/s1-1.svg
       w: 855.0
       h: 722.0
       bg: '#42587a'
-  - - f: pf/political-depression/p16-2.svg
-      w: 740.0
-      h: 761.0
+  - - f: pf/political-depression/s1-2.svg
+      w: 687.5
+      h: 725.0
       bg: '#42587a'
 - rows:
-  - - f: pf/political-depression/p16-3.svg
-      w: 305.0
-      h: 723.4
+  - - f: pf/political-depression/s2-0.svg
+      w: 276.0
+      h: 741.4
       bg: '#6f84a7'
-  - - f: pf/political-depression/p16-4.svg
-      w: 900.0
-      h: 746.0
-      bg: '#42587a'
-  - - f: pf/political-depression/p16-5.svg
-      w: 747.0
-      h: 791.0
-      bg: '#42587a'
-- rows:
-  - - f: pf/political-depression/p16-6.svg
-      w: 1106.0
+  - - f: pf/political-depression/s2-1.svg
+      w: 953.0
       h: 779.0
       bg: '#42587a'
-  - - f: pf/political-depression/p16-7.svg
-      w: 833.6
-      h: 755.0
+  - - f: pf/political-depression/s2-2.svg
+      w: 706.0
+      h: 778.0
       bg: '#42587a'
 - rows:
-  - - f: pf/political-depression/p16-8.svg
+  - - f: pf/political-depression/s3-0.svg
+      w: 1116.0
+      h: 774.5
+      bg: '#42587a'
+  - - f: pf/political-depression/s3-1.svg
+      w: 810.0
+      h: 722.3
+      bg: '#42587a'
+- rows:
+  - - f: pf/political-depression/s4-0.svg
       w: 432.0
-      h: 721.0
+      h: 752.9
       bg: '#42587a'
-  - - f: pf/political-depression/p16-9.svg
+  - - f: pf/political-depression/s4-1.svg
       w: 702.0
-      h: 678.9
+      h: 755.9
       bg: '#42587a'
-  - - f: pf/political-depression/p16-10.svg
-      w: 638.0
-      h: 677.7
+  - - f: pf/political-depression/s4-2.svg
+      w: 637.0
+      h: 755.2
       bg: '#42587a'
