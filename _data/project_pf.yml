@@ -1,10 +1,13 @@
 labels:
-- rows:
+- when: '2025.05'
+  title: Inspiration & research
+  key: false
+  rows:
   - - f: pf/labels/p11-0.svg
       w: 310.0
       h: 749.7
-    - f: pf/labels/p11-1.svg
-      w: 790.0
+  - - f: pf/labels/p11-1.svg
+      w: 910.0
       h: 800.0
   - - f: pf/labels/p11-2.svg
       w: 433.0
@@ -12,211 +15,248 @@ labels:
     - f: pf/labels/p11-3.svg
       w: 275.3
       h: 689.0
-- rows:
+- when: '2025.08'
+  title: Concept & label design
+  key: false
+  rows:
   - - f: pf/labels/p12-0.svg
       w: 312.0
       h: 732.7
-    - f: pf/labels/p12-1.svg
+  - - f: pf/labels/p12-1.svg
       w: 790.0
       h: 748.2
   - - f: pf/labels/p12-2.svg
       w: 774.0
       h: 728.6
-- rows:
+- when: '2025.11'
+  title: Fabrication
+  key: false
+  rows:
   - - f: pf/labels/p13-0.svg
       w: 582.9
       h: 772.2
-    - f: pf/labels/p13-1.svg
+  - - f: pf/labels/p13-1.svg
       w: 378.6
       h: 750.7
   - - f: pf/labels/p13-2.svg
       w: 867.0
       h: 685.0
-- rows:
+- when: '2026.02'
+  title: Installation display
+  key: true
+  rows:
   - - f: pf/labels/p14-0.svg
       w: 390.1
       h: 736.7
   - - f: pf/labels/p14-1.svg
-      w: 1535.0
+      w: 1595.0
       h: 800.0
 intrusive-thoughts:
-- rows:
+- when: '2024.11'
+  title: Inspiration & research
+  key: false
+  rows:
   - - f: pf/intrusive-thoughts/p06-0.svg
       w: 399.8
       h: 738.1
   - - f: pf/intrusive-thoughts/p06-1.svg
-      w: 1061.0
+      w: 1068.7
       h: 263.9
   - - f: pf/intrusive-thoughts/p06-2.svg
       w: 450.3
       h: 466.7
-    - f: pf/intrusive-thoughts/p06-3.svg
-      w: 572.0
+  - - f: pf/intrusive-thoughts/p06-3.svg
+      w: 575.0
       h: 451.0
   - - f: pf/intrusive-thoughts/p06-4.svg
       w: 430.8
       h: 701.2
-- rows:
+- when: '2025.01'
+  title: Design process
+  key: false
+  rows:
   - - f: pf/intrusive-thoughts/p07-0.svg
       w: 334.2
       h: 740.5
     - f: pf/intrusive-thoughts/p07-1.svg
       w: 275.3
       h: 659.0
-    - f: pf/intrusive-thoughts/p07-2.svg
+  - - f: pf/intrusive-thoughts/p07-2.svg
       w: 303.7
       h: 656.2
   - - f: pf/intrusive-thoughts/p07-3.svg
       w: 934.1
       h: 700.7
-- rows:
+- when: '2025.03'
+  title: Model-building
+  key: false
+  rows:
   - - f: pf/intrusive-thoughts/p08-0.svg
-      w: 780.0
+      w: 793.9
       h: 702.7
   - - f: pf/intrusive-thoughts/p08-1.svg
-      w: 1170.0
-      h: 803.1
-- rows:
+      w: 1229.8
+      h: 803.0
+- when: '2025.05'
+  title: Final result
+  key: true
+  rows:
   - - f: pf/intrusive-thoughts/p09-0.svg
       w: 628.1
       h: 704.1
   - - f: pf/intrusive-thoughts/p09-1.svg
-      w: 1262.0
-      h: 809.0
+      w: 1322.1
+      h: 808.9
 dilution:
-- rows:
+- when: '2023.10'
+  title: Research & experiment
+  key: false
+  rows:
   - - f: pf/dilution/p02-0.svg
       w: 264.9
       h: 588.6
-    - f: pf/dilution/p02-1.svg
-      w: 600.0
+  - - f: pf/dilution/p02-1.svg
+      w: 649.1
       h: 615.8
   - - f: pf/dilution/p02-2.svg
-      w: 811.0
+      w: 822.6
       h: 633.8
-    - f: pf/dilution/p02-3.svg
+  - - f: pf/dilution/p02-3.svg
       w: 277.9
       h: 627.3
-- rows:
+- when: '2023.12'
+  title: How it happened
+  key: false
+  rows:
   - - f: pf/dilution/p03-0.svg
-      w: 385.8
-      h: 587.3
-    - f: pf/dilution/p03-1.svg
+      w: 375.5
+      h: 587.2
+  - - f: pf/dilution/p03-1.svg
       w: 434.1
       h: 610.5
   - - f: pf/dilution/p03-2.svg
-      w: 811.1
+      w: 810.1
       h: 617.4
-    - f: pf/dilution/p03-3.svg
+  - - f: pf/dilution/p03-3.svg
       w: 279.1
       h: 591.7
-- rows:
+- when: '2024.02'
+  title: Message creation
+  key: false
+  rows:
   - - f: pf/dilution/p04-0.svg
-      w: 400.0
-      h: 661.0
+      w: 460.0
+      h: 628.4
   - - f: pf/dilution/p04-1.svg
       w: 1045.2
-      h: 274.8
+      h: 274.5
   - - f: pf/dilution/p04-2.svg
       w: 533.7
-      h: 250.3
+      h: 250.1
   - - f: pf/dilution/p04-3.svg
-      w: 628.2
-      h: 300.0
+      w: 659.5
+      h: 300.5
   - - f: pf/dilution/p04-4.svg
-      w: 510.0
-      h: 238.0
-    - f: pf/dilution/p04-5.svg
-      w: 431.6
+      w: 525.4
+      h: 237.7
+  - - f: pf/dilution/p04-5.svg
+      w: 460.9
       h: 259.0
-- rows:
+- when: '2024.03'
+  title: Game flow
+  key: false
+  rows:
   - - f: pf/dilution/p31-0.svg
-      w: 450.0
+      w: 466.4
       h: 728.4
-    - f: pf/dilution/p31-1.svg
-      w: 480.0
-      h: 340.0
+  - - f: pf/dilution/p31-1.svg
+      w: 531.5
+      h: 410.8
   - - f: pf/dilution/p31-2.svg
-      w: 500.0
-      h: 284.0
-    - f: pf/dilution/p31-3.svg
-      w: 495.4
-      h: 340.0
+      w: 587.3
+      h: 382.8
+  - - f: pf/dilution/p31-3.svg
+      w: 528.2
+      h: 407.8
   - - f: pf/dilution/p31-4.svg
-      w: 505.0
-      h: 330.0
-    - f: pf/dilution/p31-5.svg
-      w: 478.3
-      h: 328.0
+      w: 572.6
+      h: 376.3
+  - - f: pf/dilution/p31-5.svg
+      w: 559.3
+      h: 312.8
   - - f: pf/dilution/p31-6.svg
-      w: 498.6
-      h: 330.0
-- rows:
+      w: 502.0
+      h: 376.3
+- when: '2024.04'
+  title: Game display
+  key: true
+  rows:
   - - f: pf/dilution/p32-0.svg
-      w: 710.0
-      h: 800.0
+      w: 750.0
+      h: 757.4
   - - f: pf/dilution/p32-1.svg
-      w: 1255.2
-      h: 728.0
+      w: 1254.0
+      h: 726.8
 political-depression:
-- rows:
+- when: '2025.09'
+  title: Overview
+  key: false
+  rows:
   - - f: pf/political-depression/s0-0.svg
       w: 486.3
       h: 370.5
-      bg: '#42587a'
-    - f: pf/political-depression/s0-1.svg
+  - - f: pf/political-depression/s0-1.svg
       w: 518.0
       h: 800.0
-      bg: '#42587a'
   - - f: pf/political-depression/s0-2.svg
       w: 686.0
       h: 784.5
-      bg: '#42587a'
-- rows:
+- when: '2025.09'
+  title: Research
+  key: false
+  rows:
   - - f: pf/political-depression/s1-0.svg
-      w: 325.0
-      h: 746.0
-      bg: '#42587a'
+      w: 301.2
+      h: 689.2
   - - f: pf/political-depression/s1-1.svg
       w: 855.0
-      h: 722.0
-      bg: '#42587a'
+      h: 699.4
   - - f: pf/political-depression/s1-2.svg
       w: 687.5
-      h: 725.0
-      bg: '#42587a'
-- rows:
+      h: 681.8
+- when: '2025.10'
+  title: References & city
+  key: false
+  rows:
   - - f: pf/political-depression/s2-0.svg
-      w: 276.0
+      w: 305.0
       h: 741.4
-      bg: '#6f84a7'
   - - f: pf/political-depression/s2-1.svg
-      w: 953.0
+      w: 952.0
       h: 779.0
-      bg: '#42587a'
   - - f: pf/political-depression/s2-2.svg
       w: 706.0
-      h: 778.0
-      bg: '#42587a'
-- rows:
+      h: 770.0
+- when: '2025.11'
+  title: System & interface
+  key: false
+  rows:
   - - f: pf/political-depression/s3-0.svg
-      w: 1116.0
+      w: 1122.0
       h: 774.5
-      bg: '#42587a'
   - - f: pf/political-depression/s3-1.svg
       w: 810.0
       h: 722.3
-      bg: '#42587a'
-- rows:
+- when: '2025.12'
+  title: Final outcome
+  key: true
+  rows:
   - - f: pf/political-depression/s4-0.svg
       w: 432.0
       h: 752.9
-      bg: '#42587a'
   - - f: pf/political-depression/s4-1.svg
       w: 702.0
       h: 755.9
-      bg: '#42587a'
   - - f: pf/political-depression/s4-2.svg
       w: 637.0
       h: 755.2
-      bg: '#42587a'

@@ -1,11 +1,13 @@
 {%- comment -%} Earlier projects: the portfolio sheets rebuilt from the PDF's own elements
-(vector shapes, glyph outlines with a selectable text layer, separate picture files), backgrounds removed.
-Data: _data/project_pf.yml, blocks: _includes/pf/ {%- endcomment -%}
+(vector shapes, glyph outlines with a selectable text layer, separate picture files), backgrounds removed,
+set on the same timeline as the term projects. Data: _data/project_pf.yml, blocks: _includes/pf/ {%- endcomment -%}
 {%- assign pf = site.data.project_pf[page.slug] -%}
 {%- if pf -%}
-<section class="pf" aria-label="Portfolio sheets">
+<section class="pf" aria-label="Portfolio sheets"><div class="te-list">
 {%- for sh in pf -%}
-<div class="pf-sheet">
+<article class="te{% if sh.key %} mine{% endif %}">
+<div class="te-d">{% if forloop.first %}<i class="te-cap" aria-hidden="true"></i>{% endif %}<i class="te-link" aria-hidden="true"></i><i class="te-node" aria-hidden="true"></i>{% if forloop.last %}<i class="te-end" aria-hidden="true"></i>{% endif %}<time>{{ sh.when }}</time><span class="te-w">{{ sh.title }}</span></div>
+<div class="te-b">
 {%- for row in sh.rows -%}
 <div class="pf-row">
 {%- for it in row -%}
@@ -14,6 +16,7 @@ Data: _data/project_pf.yml, blocks: _includes/pf/ {%- endcomment -%}
 </div>
 {%- endfor -%}
 </div>
+</article>
 {%- endfor -%}
-</section>
+</div></section>
 {%- endif -%}
