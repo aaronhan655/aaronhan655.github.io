@@ -11,7 +11,7 @@ set on the same timeline as the term projects. Data: _data/project_pf.yml, block
 {%- for row in sh.rows -%}
 <div class="pf-row">
 {%- for it in row -%}
-<figure class="pf-b{% if it.bg %} dk{% endif %}" style="--w:{{ it.w }};{% if it.bg %}--bg:{{ it.bg }}{% endif %}">{% include {{ it.f }} %}</figure>
+<figure class="pf-b{% if it.im %} im{% endif %}{% if it.bg %} dk{% endif %}" style="--w:{{ it.w }};{% if it.bg %}--bg:{{ it.bg }}{% endif %}">{% include {{ it.f }} %}</figure>
 {%- endfor -%}
 </div>
 {%- endfor -%}

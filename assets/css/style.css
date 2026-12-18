@@ -319,17 +319,20 @@ video.media{display:block;background:#000}
  .tb-num{font-size:56px}
 }
 .pd .te-m>a>img{max-height:620px;width:auto;max-width:100%}
-/* Portfolio sheets from the PDF: inline SVG blocks of the original elements, on the project timeline */
+/* Portfolio sheets from the PDF: inline SVG blocks of the original elements, on the project timeline.
+   Every block with text is drawn at the same scale (1.2px per source pt) so type sizes stay consistent;
+   picture-only blocks stretch to even out row widths. */
 .pf{padding:24px 0 56px}
-.pf .te{grid-template-columns:170px minmax(0,1fr);column-gap:56px}
-.pf .te-list{--rx:calc(100% + 28px);margin-top:0}
-.pf .te-link{width:calc(20px - var(--ns) / 2 - var(--gap))}
+.pf .te{grid-template-columns:150px minmax(0,1fr);column-gap:48px}
+.pf .te-list{--rx:calc(100% + 24px);margin-top:0}
+.pf .te-link{width:calc(16px - var(--ns) / 2 - var(--gap))}
 .pf .te-d .te-w{padding-top:4px;letter-spacing:.04em;text-transform:none;font-size:13px}
-.pf .te-b{display:flex;flex-direction:column;gap:44px;padding:40px 0 56px;border-top:1px solid var(--line)}
-.pf-row{display:flex;gap:40px;align-items:flex-start}
-.pf-b{margin:0;flex:var(--w) 1 0;min-width:0;max-width:calc(var(--w) * 1.6px)}
+.pf .te-b{display:flex;flex-direction:column;gap:40px;padding:40px 0 56px;border-top:1px solid var(--line)}
+.pf-row{display:flex;gap:32px;align-items:flex-start;justify-content:flex-start}
+.pf-b{margin:0;flex:0 1 auto;width:calc(var(--w) * 1.2px);max-width:100%;min-width:0}
+.pf-b.im{flex:1 1 calc(var(--w) * 1.2px);width:auto;max-width:calc(var(--w) * 2px)}
 .pf-b.dk{background:var(--bg)}
 .pf-svg{display:block;width:100%;height:auto}
 .pf-svg .tx text{fill:transparent;font-family:"IBM Plex Serif",Georgia,serif}
 .pf-svg .tx text::selection{fill:var(--ink);background:rgba(72,209,204,.35)}
-@media(max-width:760px){.pf .te{grid-template-columns:1fr}.pf .te-b{gap:28px;padding-top:16px}.pf-row{flex-direction:column;gap:28px}.pf-b{max-width:none;width:100%}}
+@media(max-width:760px){.pf .te{grid-template-columns:1fr}.pf .te-b{gap:28px;padding-top:16px}.pf-row{flex-direction:column;gap:28px}.pf-b,.pf-b.im{width:100%;max-width:none}}
