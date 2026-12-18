@@ -50,8 +50,10 @@ layout: default
 </div>
 
 {% include term-detail.html %}
+{% include project-detail.html %}
+{% assign pdx = site.data.project_details[page.slug] %}
 {% assign tpg = site.pages | where: "name", "term.html" | first %}{% assign tgx = tpg.projects | where: "slug", page.slug | first %}
-{% if page.gallery and page.gallery.size > 0 and tgx == nil %}
+{% if page.gallery and page.gallery.size > 0 and tgx == nil and pdx == nil %}
 <section class="gallery{% if page.gallery_columns == 2 %} cols{% endif %}">
 {% for g in page.gallery %}
 <figure><a href="{{ g.image | relative_url }}" target="_blank" rel="noopener"><img src="{{ g.image | relative_url }}" alt="{{ g.caption | default: page.title }}" loading="lazy"></a>{% if g.caption and g.caption != "" %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>

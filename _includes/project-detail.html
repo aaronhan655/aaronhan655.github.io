@@ -1,0 +1,39 @@
+{%- comment -%} Detail material for earlier projects, in the same language as the term projects. Source: _data/project_details.yml {%- endcomment -%}
+{%- assign pd = site.data.project_details[page.slug] -%}
+{%- if pd -%}
+{%- if pd.journey -%}
+<section class="cs-sec"><h2 class="display"><small>Process</small>Design journey</h2><div>
+<div class="jy">
+{%- for s in pd.journey -%}
+<figure class="jy-s"><img src="{{ s.img | relative_url }}" alt="{{ s.step }}" loading="lazy"><figcaption><span class="te-n">Step {{ forloop.index }}</span><h4>{{ s.step }}</h4><p>{{ s.text }}</p></figcaption></figure>
+{%- endfor -%}
+</div></div></section>
+{%- endif -%}
+{%- for ch in pd.chapters -%}
+<section class="cs-sec te-lens" id="{{ ch.key }}"><h2 class="display"><small>Part {{ forloop.index }} of {{ pd.chapters.size }}</small>{{ ch.label }}</h2><div>
+<p class="te-stmt">{{ ch.title }}</p>
+<p>{{ ch.text }}</p></div>
+<div class="te-list">
+{%- for x in ch.entries -%}
+{%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+<article class="te{% if x.key %} mine{% endif %}">
+<div class="te-d">{% if forloop.first %}<i class="te-cap" aria-hidden="true"></i>{% endif %}<i class="te-link" aria-hidden="true"></i><i class="te-node" aria-hidden="true"></i>{% if forloop.last %}<i class="te-end" aria-hidden="true"></i>{% endif %}<span class="te-w">{{ x.when }}</span></div>
+<div class="te-b">
+<div class="te-m">
+{%- if x.parts and x.parts.size > 1 -%}
+<div class="te-parts">{%- for q in x.parts -%}{%- assign r = q.r | default: 1.5 -%}<figure style="flex:{{ r }} 1 {{ r | times: 110 }}px;max-width:{{ r | times: 300 }}px"><a href="{{ q.img | relative_url }}" target="_blank" rel="noopener"><img src="{{ q.img | relative_url }}" alt="{{ q.cap | default: x.cap }}" loading="lazy"></a>{% if q.cap %}<figcaption>{{ q.cap }}</figcaption>{% endif %}</figure>{%- endfor -%}</div>
+{%- else -%}
+{%- assign im = x.img | default: x.parts[0].img -%}
+<a href="{{ im | relative_url }}" target="_blank" rel="noopener"><img src="{{ im | relative_url }}" alt="{{ x.cap }}" loading="lazy"></a>
+{%- endif -%}
+</div>
+<div class="te-t"><span class="te-n">{{ num }}</span><h3>{{ x.cap }}</h3>{% if x.note %}<p>{{ x.note }}</p>{% endif %}</div>
+</div>
+</article>
+{%- endfor -%}
+</div></section>
+{%- endfor -%}
+{%- if pd.bridge -%}
+<section class="cs-sec"><h2 class="display"><small>Looking ahead</small>What it taught me</h2><div><p class="te-stmt">{{ pd.bridge }}</p></div></section>
+{%- endif -%}
+{%- endif -%}
